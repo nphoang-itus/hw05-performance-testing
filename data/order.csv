@@ -1,0 +1,501 @@
+cart_product_id,cart_name,cart_price,quantity,total_amount,shipping_address
+327,MacBook Pro M3 Pro 16GB 512GB Silver,60300000,3,180900000,15 Nguyen Hue St District 1 HCMC
+281,MacBook Pro M3 8GB 128GB White,25230000,1,25230000,49 Hai Ba Trung St District 1 HCMC
+102,Samsung Galaxy S24 512GB Blue,33660000,1,33660000,171 Le Loi St District 1 HCMC
+102,Samsung Galaxy S24 512GB Blue,33660000,3,100980000,32 Le Loi St Binh Thanh HCMC
+179,Samsung Galaxy S24 512GB White,29060000,1,29060000,152 Tran Hung Dao St District 1 HCMC
+316,Asus ROG Strix G16 32GB 256GB White,57590000,3,172770000,80 Nguyen Hue St District 5 HCMC
+458,Samsung Galaxy Buds2 Earbuds Black Lite,7620000,1,7620000,292 Pasteur St District 3 HCMC
+145,Oppo A78 128GB Black,28990000,2,57980000,197 Ly Thuong Kiet St Thu Duc HCMC
+151,iPhone 15 Pro 128GB Silver,43670000,1,43670000,74 Cach Mang Thang Tam St Binh Thanh HCMC
+347,Lenovo ThinkPad X1 Carbon 32GB 512GB Black,63300000,2,126600000,258 Vo Van Tan St District 1 HCMC
+97,Samsung Galaxy A54 256GB Black,16210000,3,48630000,3 Le Loi St Binh Thanh HCMC
+453,AirPods 3 Silver Standard,5180000,1,5180000,209 Dien Bien Phu St District 1 HCMC
+212,HP Pavilion 14 8GB 256GB Silver,39420000,1,39420000,277 Vo Van Tan St Binh Thanh HCMC
+401,Logitech G Pro Keyboard White Edition 2024,3740000,1,3740000,200 Ly Thuong Kiet St District 5 HCMC
+341,Asus ROG Zephyrus G14 8GB 512GB Black,55450000,1,55450000,127 Pasteur St District 5 HCMC
+205,Samsung Galaxy Z Flip5 256GB Titanium,7420000,3,22260000,51 Le Loi St District 3 HCMC
+242,Dell XPS 13 16GB 128GB Silver,37070000,3,111210000,216 Hai Ba Trung St District 5 HCMC
+30,iPhone 15 256GB Silver,41610000,3,124830000,167 Hai Ba Trung St District 5 HCMC
+117,Oppo Find X7 512GB Silver,26860000,1,26860000,146 Nguyen Hue St Thu Duc HCMC
+240,Lenovo ThinkPad T14 32GB 256GB Black,34870000,2,69740000,30 Ly Thuong Kiet St District 3 HCMC
+416,AirPods 3 Silver Edition 2024,3020000,2,6040000,47 Le Loi St District 7 HCMC
+91,iPhone 13 512GB Blue,39920000,2,79840000,84 Nguyen Hue St District 1 HCMC
+308,MacBook Air M2 32GB 512GB Blue,27220000,2,54440000,122 Le Loi St Thu Duc HCMC
+54,Oppo Find X7 128GB Titanium,31330000,3,93990000,181 Le Loi St District 5 HCMC
+75,iPhone 15 Pro 512GB White,42740000,3,128220000,119 Nguyen Trai St Thu Duc HCMC
+176,Samsung Galaxy A54 256GB Blue,43770000,3,131310000,180 Tran Hung Dao St District 3 HCMC
+293,MacBook Pro M3 16GB 512GB Silver,55000000,3,165000000,187 Nguyen Trai St District 5 HCMC
+278,MacBook Pro M3 16GB 256GB Black,25440000,1,25440000,266 Le Loi St District 5 HCMC
+385,Sony WH-1000XM5 Headphone Black Edition 2024,1800000,3,5400000,205 Tran Hung Dao St Binh Thanh HCMC
+187,Xiaomi 14 256GB Black,18470000,3,55410000,122 Vo Van Tan St District 1 HCMC
+144,Oppo Reno11 512GB Titanium,20300000,3,60900000,294 Vo Van Tan St District 5 HCMC
+373,Samsung Galaxy Buds2 Earbuds Titanium Standard,680000,3,2040000,298 Hai Ba Trung St Thu Duc HCMC
+331,MacBook Air M1 32GB 256GB Silver,55570000,1,55570000,43 Vo Van Tan St District 3 HCMC
+115,Xiaomi Redmi Note 13 256GB Silver,28930000,2,57860000,72 Nguyen Hue St Phu Nhuan HCMC
+85,Xiaomi 14 128GB Black,34240000,1,34240000,32 Hai Ba Trung St District 7 HCMC
+7,Samsung Galaxy S24 256GB Black,42830000,1,42830000,263 Ly Thuong Kiet St Thu Duc HCMC
+13,Samsung Galaxy S24 Ultra 128GB Silver,25280000,1,25280000,245 Pasteur St District 1 HCMC
+92,iPhone 14 256GB Black,25170000,3,75510000,125 Nguyen Hue St Binh Thanh HCMC
+501,Anker USB-C Cable Black Plus,3050000,2,6100000,95 Cach Mang Thang Tam St District 5 HCMC
+89,Oppo Reno11 512GB Silver,31340000,2,62680000,285 Cach Mang Thang Tam St District 1 HCMC
+52,Samsung Galaxy S24 Ultra 512GB White,44680000,3,134040000,258 Vo Van Tan St Binh Thanh HCMC
+207,MacBook Air M3 8GB 512GB Titanium,37740000,2,75480000,129 Vo Van Tan St District 5 HCMC
+175,Samsung Galaxy A54 512GB Black,10990000,2,21980000,258 Tran Hung Dao St District 7 HCMC
+149,Samsung Galaxy Z Flip5 512GB Titanium,43110000,1,43110000,104 Tran Hung Dao St District 5 HCMC
+473,Samsung Galaxy Buds2 Earbuds Blue Standard,6800000,1,6800000,73 Ly Thuong Kiet St District 7 HCMC
+50,iPhone 15 Pro 256GB Titanium,25120000,1,25120000,251 Le Loi St District 5 HCMC
+55,iPhone 15 128GB Silver,40040000,2,80080000,235 Ly Thuong Kiet St District 3 HCMC
+437,Anker USB-C Cable Black Lite,1400000,2,2800000,24 Dien Bien Phu St District 5 HCMC
+297,MacBook Pro M3 32GB 256GB Titanium,57790000,1,57790000,107 Nguyen Hue St District 7 HCMC
+70,iPhone 14 512GB Titanium,38040000,3,114120000,262 Le Loi St Phu Nhuan HCMC
+480,Logitech MX Master 3S Mouse Blue Standard,740000,1,740000,39 Cach Mang Thang Tam St Phu Nhuan HCMC
+375,AirPods Max Titanium Edition 2023,8920000,2,17840000,5 Le Loi St District 5 HCMC
+128,iPhone 15 Pro 256GB Silver,20480000,1,20480000,203 Nguyen Trai St Thu Duc HCMC
+49,Oppo Find X7 128GB White,9220000,1,9220000,33 Ly Thuong Kiet St District 3 HCMC
+331,MacBook Air M1 32GB 256GB Silver,55570000,2,111140000,35 Cach Mang Thang Tam St District 1 HCMC
+24,Xiaomi 13T 256GB Titanium,7130000,3,21390000,177 Hai Ba Trung St Thu Duc HCMC
+324,MacBook Pro M3 Pro 32GB 512GB Titanium,68860000,2,137720000,156 Nguyen Hue St Phu Nhuan HCMC
+300,MacBook Pro M3 Pro 32GB 256GB Black,28000000,2,56000000,242 Nguyen Hue St District 1 HCMC
+180,iPhone 14 256GB White,41700000,1,41700000,128 Vo Van Tan St District 3 HCMC
+154,iPhone 13 256GB Blue,17570000,1,17570000,52 Dien Bien Phu St Binh Thanh HCMC
+370,Anker 20000mAh Power Bank Black Plus,4620000,2,9240000,59 Le Loi St Binh Thanh HCMC
+112,iPhone 15 Pro Max 512GB Silver,25200000,3,75600000,160 Le Loi St Phu Nhuan HCMC
+197,iPhone 15 512GB Blue,7890000,3,23670000,265 Nguyen Trai St District 3 HCMC
+178,Samsung Galaxy A54 256GB Silver,9390000,1,9390000,211 Vo Van Tan St District 3 HCMC
+124,iPhone 13 256GB Black,39150000,2,78300000,2 Vo Van Tan St District 3 HCMC
+501,Anker USB-C Cable Black Plus,3050000,1,3050000,95 Vo Van Tan St Thu Duc HCMC
+400,AirPods Pro 2 Silver Edition 2023,3710000,3,11130000,108 Nguyen Hue St District 5 HCMC
+420,Keychron Q1 Keyboard White Lite,8960000,1,8960000,234 Tran Hung Dao St Thu Duc HCMC
+374,Logitech MX Master 3S Mouse Titanium Edition 2023,1220000,2,2440000,131 Cach Mang Thang Tam St District 1 HCMC
+388,Keychron Q1 Keyboard Black Plus,3120000,2,6240000,75 Tran Hung Dao St District 3 HCMC
+387,AirPods Max Black Lite,5360000,2,10720000,122 Dien Bien Phu St Binh Thanh HCMC
+312,HP Pavilion 14 32GB 256GB Titanium,62360000,2,124720000,41 Dien Bien Phu St Thu Duc HCMC
+236,Asus ROG Zephyrus G14 8GB 256GB Blue,28390000,3,85170000,142 Nguyen Hue St District 1 HCMC
+61,Oppo A78 128GB Titanium,36360000,3,109080000,224 Nguyen Trai St District 5 HCMC
+328,HP Pavilion 14 8GB 256GB Blue,41280000,1,41280000,226 Dien Bien Phu St District 7 HCMC
+98,iPhone 15 Pro Max 512GB Titanium,22970000,2,45940000,232 Hai Ba Trung St Binh Thanh HCMC
+294,MacBook Pro M3 16GB 256GB Titanium,18800000,3,56400000,52 Vo Van Tan St District 1 HCMC
+418,AirPods Pro 2 White Edition 2024,5140000,1,5140000,155 Le Loi St District 5 HCMC
+425,AirPods 3 Silver Lite,8610000,3,25830000,243 Ly Thuong Kiet St Phu Nhuan HCMC
+62,Samsung Galaxy S24 Ultra 128GB Titanium,38800000,3,116400000,265 Nguyen Hue St Thu Duc HCMC
+487,Keychron Q1 Keyboard White Plus,2010000,1,2010000,38 Hai Ba Trung St Phu Nhuan HCMC
+195,Samsung Galaxy S24 Ultra 128GB White,38630000,1,38630000,159 Vo Van Tan St District 1 HCMC
+9,Oppo Find X7 256GB White,28870000,2,57740000,201 Le Loi St Binh Thanh HCMC
+420,Keychron Q1 Keyboard White Lite,8960000,3,26880000,84 Hai Ba Trung St District 7 HCMC
+347,Lenovo ThinkPad X1 Carbon 32GB 512GB Black,63300000,1,63300000,156 Dien Bien Phu St Thu Duc HCMC
+498,AirPods Pro 2 Black Edition 2024,4690000,2,9380000,273 Ly Thuong Kiet St Phu Nhuan HCMC
+205,Samsung Galaxy Z Flip5 256GB Titanium,7420000,2,14840000,9 Nguyen Trai St Binh Thanh HCMC
+129,iPhone 15 Pro Max 128GB Titanium,26040000,2,52080000,153 Cach Mang Thang Tam St District 7 HCMC
+289,MacBook Pro M3 Pro 32GB 128GB White,44270000,1,44270000,261 Cach Mang Thang Tam St District 5 HCMC
+202,iPhone 15 Pro Max 256GB Blue,7010000,1,7010000,180 Le Loi St Thu Duc HCMC
+187,Xiaomi 14 256GB Black,18470000,2,36940000,286 Cach Mang Thang Tam St District 3 HCMC
+246,MacBook Air M1 32GB 128GB Titanium,39430000,2,78860000,28 Vo Van Tan St Binh Thanh HCMC
+301,Lenovo ThinkPad T14 32GB 256GB Titanium,62590000,1,62590000,266 Tran Hung Dao St Thu Duc HCMC
+30,iPhone 15 256GB Silver,41610000,1,41610000,110 Pasteur St Binh Thanh HCMC
+224,Lenovo ThinkPad X1 Carbon 8GB 256GB Silver,41160000,3,123480000,247 Cach Mang Thang Tam St Phu Nhuan HCMC
+80,Samsung Galaxy S24 256GB White,18510000,2,37020000,253 Hai Ba Trung St District 3 HCMC
+166,iPhone 15 Pro 512GB Blue,41820000,2,83640000,277 Dien Bien Phu St District 7 HCMC
+62,Samsung Galaxy S24 Ultra 128GB Titanium,38800000,2,77600000,184 Vo Van Tan St Binh Thanh HCMC
+90,Samsung Galaxy S24 128GB Blue,28890000,3,86670000,115 Cach Mang Thang Tam St Thu Duc HCMC
+310,HP Pavilion 15 32GB 128GB Silver,28090000,1,28090000,138 Cach Mang Thang Tam St District 5 HCMC
+463,AirPods Pro 2 White Lite,2620000,3,7860000,134 Pasteur St Phu Nhuan HCMC
+434,Anker USB-C Cable Titanium Lite,8390000,3,25170000,40 Tran Hung Dao St District 3 HCMC
+347,Lenovo ThinkPad X1 Carbon 32GB 512GB Black,63300000,2,126600000,50 Le Loi St District 7 HCMC
+310,HP Pavilion 15 32GB 128GB Silver,28090000,3,84270000,200 Vo Van Tan St Phu Nhuan HCMC
+66,Samsung Galaxy A54 128GB White,37510000,3,112530000,69 Nguyen Hue St District 7 HCMC
+261,HP Pavilion 15 16GB 128GB Silver,51580000,3,154740000,263 Le Loi St District 7 HCMC
+42,Samsung Galaxy Z Flip5 128GB White,7660000,3,22980000,127 Tran Hung Dao St Phu Nhuan HCMC
+97,Samsung Galaxy A54 256GB Black,16210000,3,48630000,288 Ly Thuong Kiet St Binh Thanh HCMC
+25,Samsung Galaxy S23 128GB Blue,5340000,1,5340000,280 Pasteur St District 1 HCMC
+24,Xiaomi 13T 256GB Titanium,7130000,3,21390000,263 Dien Bien Phu St District 5 HCMC
+248,Asus ROG Strix G16 8GB 256GB White,47260000,1,47260000,262 Nguyen Hue St District 1 HCMC
+441,Logitech G Pro Keyboard Silver Plus,1050000,3,3150000,233 Hai Ba Trung St Thu Duc HCMC
+408,Logitech C920 Webcam Black Plus,2710000,3,8130000,50 Vo Van Tan St District 7 HCMC
+499,Sony WH-1000XM5 Headphone Silver Standard,8370000,3,25110000,252 Le Loi St Phu Nhuan HCMC
+161,iPhone 15 Pro Max 256GB Titanium,19500000,1,19500000,8 Nguyen Hue St District 7 HCMC
+178,Samsung Galaxy A54 256GB Silver,9390000,2,18780000,37 Cach Mang Thang Tam St District 7 HCMC
+11,Xiaomi Poco X6 256GB Blue,20500000,2,41000000,270 Nguyen Hue St District 1 HCMC
+49,Oppo Find X7 128GB White,9220000,3,27660000,35 Le Loi St District 3 HCMC
+485,Keychron Q1 Keyboard Blue Plus,250000,3,750000,271 Dien Bien Phu St Thu Duc HCMC
+454,Anker 20000mAh Power Bank Silver Lite,1140000,2,2280000,117 Dien Bien Phu St District 3 HCMC
+347,Lenovo ThinkPad X1 Carbon 32GB 512GB Black,63300000,1,63300000,98 Ly Thuong Kiet St District 5 HCMC
+431,Sony WH-1000XM5 Headphone Silver Edition 2023,5980000,1,5980000,48 Dien Bien Phu St District 7 HCMC
+365,Samsung 25W Charger Silver Edition 2023,5900000,1,5900000,70 Nguyen Trai St District 3 HCMC
+417,Samsung 25W Charger Blue Plus,7300000,3,21900000,225 Le Loi St District 5 HCMC
+86,Oppo A78 256GB White,19890000,3,59670000,105 Ly Thuong Kiet St District 5 HCMC
+24,Xiaomi 13T 256GB Titanium,7130000,3,21390000,234 Dien Bien Phu St District 7 HCMC
+464,Sony WF-1000XM5 Earbuds White Standard,8980000,1,8980000,36 Nguyen Trai St Thu Duc HCMC
+388,Keychron Q1 Keyboard Black Plus,3120000,1,3120000,87 Hai Ba Trung St Binh Thanh HCMC
+340,Lenovo ThinkPad X1 Carbon 32GB 512GB Silver,55150000,3,165450000,281 Hai Ba Trung St District 5 HCMC
+480,Logitech MX Master 3S Mouse Blue Standard,740000,2,1480000,111 Dien Bien Phu St District 1 HCMC
+293,MacBook Pro M3 16GB 512GB Silver,55000000,1,55000000,99 Hai Ba Trung St District 1 HCMC
+478,Anker 65W Charger White Edition 2023,8790000,2,17580000,161 Le Loi St Phu Nhuan HCMC
+320,Lenovo ThinkPad X1 Carbon 32GB 128GB Black,62400000,3,187200000,239 Vo Van Tan St Thu Duc HCMC
+79,Oppo Reno11 512GB White,43890000,1,43890000,207 Ly Thuong Kiet St District 5 HCMC
+484,Sony WF-1000XM5 Earbuds Blue Edition 2024,6960000,1,6960000,294 Le Loi St Binh Thanh HCMC
+63,Samsung Galaxy S23 128GB White,10870000,3,32610000,205 Nguyen Hue St Thu Duc HCMC
+138,Xiaomi Redmi Note 13 128GB Silver,12330000,1,12330000,268 Tran Hung Dao St Thu Duc HCMC
+76,Xiaomi Poco X6 256GB White,6060000,2,12120000,236 Nguyen Hue St District 3 HCMC
+285,MacBook Pro M3 8GB 256GB Titanium,60400000,2,120800000,289 Le Loi St Phu Nhuan HCMC
+27,Oppo A78 256GB Titanium,43230000,2,86460000,266 Tran Hung Dao St District 3 HCMC
+260,MacBook Air M2 8GB 256GB Black,29210000,2,58420000,298 Dien Bien Phu St Phu Nhuan HCMC
+197,iPhone 15 512GB Blue,7890000,2,15780000,6 Hai Ba Trung St Thu Duc HCMC
+366,Anker USB-C Cable Blue Plus,1200000,2,2400000,102 Le Loi St Binh Thanh HCMC
+143,Oppo Find X7 512GB Black,40640000,3,121920000,283 Pasteur St District 1 HCMC
+178,Samsung Galaxy A54 256GB Silver,9390000,2,18780000,287 Cach Mang Thang Tam St District 5 HCMC
+311,Asus ROG Zephyrus G14 32GB 128GB Silver,28850000,1,28850000,243 Tran Hung Dao St District 7 HCMC
+175,Samsung Galaxy A54 512GB Black,10990000,1,10990000,61 Dien Bien Phu St District 7 HCMC
+369,Keychron K2 Keyboard Titanium Standard,820000,3,2460000,132 Le Loi St District 7 HCMC
+458,Samsung Galaxy Buds2 Earbuds Black Lite,7620000,1,7620000,273 Pasteur St District 3 HCMC
+87,Oppo Reno11 256GB Titanium,29170000,2,58340000,116 Nguyen Hue St District 7 HCMC
+494,Logitech C920 Webcam Titanium Lite,5640000,1,5640000,261 Hai Ba Trung St District 1 HCMC
+262,Asus ROG Strix G16 32GB 128GB Titanium,49680000,2,99360000,266 Cach Mang Thang Tam St District 7 HCMC
+293,MacBook Pro M3 16GB 512GB Silver,55000000,3,165000000,146 Nguyen Trai St Phu Nhuan HCMC
+236,Asus ROG Zephyrus G14 8GB 256GB Blue,28390000,1,28390000,32 Tran Hung Dao St Thu Duc HCMC
+149,Samsung Galaxy Z Flip5 512GB Titanium,43110000,2,86220000,98 Vo Van Tan St Binh Thanh HCMC
+333,MacBook Pro M3 Pro 32GB 256GB Silver,36400000,1,36400000,160 Nguyen Trai St District 7 HCMC
+170,iPhone 15 Pro 128GB Blue,40720000,3,122160000,149 Nguyen Trai St District 5 HCMC
+203,Samsung Galaxy S23 128GB Black,40510000,2,81020000,46 Vo Van Tan St District 7 HCMC
+243,Dell XPS 13 16GB 512GB Black,55110000,2,110220000,34 Nguyen Trai St Thu Duc HCMC
+72,Oppo Reno11 256GB White,33280000,2,66560000,262 Nguyen Hue St Thu Duc HCMC
+75,iPhone 15 Pro 512GB White,42740000,2,85480000,215 Nguyen Hue St Phu Nhuan HCMC
+144,Oppo Reno11 512GB Titanium,20300000,1,20300000,107 Dien Bien Phu St District 1 HCMC
+313,MacBook Air M3 32GB 256GB Black,63520000,1,63520000,233 Vo Van Tan St District 1 HCMC
+470,Sony WH-1000XM5 Headphone Blue Edition 2024,680000,1,680000,66 Cach Mang Thang Tam St District 5 HCMC
+241,MacBook Pro M3 16GB 128GB White,39880000,1,39880000,131 Le Loi St Thu Duc HCMC
+307,Asus ROG Strix G16 16GB 128GB Blue,38040000,3,114120000,63 Ly Thuong Kiet St District 1 HCMC
+251,Lenovo ThinkPad X1 Carbon 8GB 128GB White,68260000,2,136520000,234 Tran Hung Dao St District 1 HCMC
+319,Asus ROG Zephyrus G14 32GB 256GB Silver,23430000,1,23430000,93 Pasteur St District 5 HCMC
+304,HP Pavilion 15 32GB 512GB Silver,51860000,2,103720000,280 Vo Van Tan St District 7 HCMC
+42,Samsung Galaxy Z Flip5 128GB White,7660000,3,22980000,204 Pasteur St Binh Thanh HCMC
+394,Keychron Q1 Keyboard Titanium Edition 2024,3110000,1,3110000,261 Nguyen Trai St District 7 HCMC
+282,Lenovo ThinkPad X1 Carbon 16GB 512GB Silver,37560000,3,112680000,113 Vo Van Tan St Phu Nhuan HCMC
+494,Logitech C920 Webcam Titanium Lite,5640000,1,5640000,146 Pasteur St District 5 HCMC
+272,MacBook Air M3 8GB 128GB Silver,59500000,2,119000000,122 Ly Thuong Kiet St District 3 HCMC
+447,Samsung Galaxy Buds2 Earbuds Titanium Lite,7700000,3,23100000,15 Tran Hung Dao St District 1 HCMC
+429,Anker 20000mAh Power Bank Silver Plus,3440000,3,10320000,203 Ly Thuong Kiet St District 1 HCMC
+262,Asus ROG Strix G16 32GB 128GB Titanium,49680000,3,149040000,102 Le Loi St District 1 HCMC
+492,Anker 20000mAh Power Bank White Plus,4780000,1,4780000,11 Le Loi St District 3 HCMC
+403,AirPods Pro 2 White Plus,3270000,3,9810000,203 Nguyen Trai St District 1 HCMC
+312,HP Pavilion 14 32GB 256GB Titanium,62360000,2,124720000,119 Nguyen Hue St Phu Nhuan HCMC
+158,iPhone 15 Pro 256GB White,35610000,2,71220000,94 Hai Ba Trung St Thu Duc HCMC
+257,MacBook Air M1 32GB 128GB Black,49280000,1,49280000,273 Le Loi St District 3 HCMC
+486,AirPods Pro 2 Black Plus,6860000,2,13720000,170 Le Loi St District 3 HCMC
+152,Xiaomi Redmi Note 13 256GB Blue,32890000,3,98670000,237 Pasteur St Phu Nhuan HCMC
+68,iPhone 15 Pro Max 128GB White,16910000,3,50730000,107 Nguyen Hue St Thu Duc HCMC
+461,Logitech MX Master 3S Mouse Black Standard,4980000,2,9960000,29 Cach Mang Thang Tam St District 3 HCMC
+363,AirPods Max Silver Plus,4370000,2,8740000,193 Cach Mang Thang Tam St Thu Duc HCMC
+500,Keychron K2 Keyboard White Edition 2023,700000,1,700000,193 Nguyen Hue St District 3 HCMC
+52,Samsung Galaxy S24 Ultra 512GB White,44680000,1,44680000,33 Pasteur St Thu Duc HCMC
+495,AirPods Pro 2 Blue Plus,6230000,3,18690000,253 Nguyen Hue St Thu Duc HCMC
+183,iPhone 15 Pro Max 256GB Silver,6670000,3,20010000,46 Nguyen Trai St District 5 HCMC
+479,Sony WF-1000XM5 Earbuds Silver Edition 2023,790000,1,790000,251 Ly Thuong Kiet St District 3 HCMC
+459,Logitech G Pro Keyboard Blue Lite,1010000,1,1010000,200 Nguyen Hue St District 7 HCMC
+429,Anker 20000mAh Power Bank Silver Plus,3440000,1,3440000,272 Vo Van Tan St District 5 HCMC
+7,Samsung Galaxy S24 256GB Black,42830000,1,42830000,231 Nguyen Trai St District 3 HCMC
+136,Xiaomi Redmi Note 13 512GB Black,21540000,3,64620000,156 Nguyen Hue St District 5 HCMC
+109,Samsung Galaxy S24 Ultra 256GB Titanium,19160000,2,38320000,214 Nguyen Hue St Phu Nhuan HCMC
+34,Oppo Find X7 256GB Silver,12290000,1,12290000,39 Pasteur St Phu Nhuan HCMC
+79,Oppo Reno11 512GB White,43890000,1,43890000,166 Nguyen Hue St Thu Duc HCMC
+446,Anker USB-C Cable White Edition 2024,4940000,3,14820000,270 Hai Ba Trung St District 3 HCMC
+291,MacBook Air M1 8GB 512GB Blue,58400000,3,175200000,233 Cach Mang Thang Tam St Thu Duc HCMC
+176,Samsung Galaxy A54 256GB Blue,43770000,2,87540000,85 Le Loi St District 1 HCMC
+260,MacBook Air M2 8GB 256GB Black,29210000,2,58420000,286 Nguyen Trai St District 5 HCMC
+369,Keychron K2 Keyboard Titanium Standard,820000,1,820000,6 Vo Van Tan St District 3 HCMC
+224,Lenovo ThinkPad X1 Carbon 8GB 256GB Silver,41160000,3,123480000,103 Cach Mang Thang Tam St District 7 HCMC
+49,Oppo Find X7 128GB White,9220000,3,27660000,223 Le Loi St District 1 HCMC
+71,iPhone 15 512GB Black,42210000,1,42210000,235 Pasteur St District 3 HCMC
+131,iPhone 15 128GB Titanium,39550000,2,79100000,286 Nguyen Hue St District 3 HCMC
+378,AirPods 3 Titanium Edition 2024,8560000,3,25680000,121 Hai Ba Trung St Phu Nhuan HCMC
+459,Logitech G Pro Keyboard Blue Lite,1010000,3,3030000,87 Pasteur St Binh Thanh HCMC
+212,HP Pavilion 14 8GB 256GB Silver,39420000,2,78840000,286 Nguyen Hue St District 3 HCMC
+423,Logitech G Pro Keyboard Silver Edition 2024,1900000,1,1900000,89 Cach Mang Thang Tam St District 3 HCMC
+325,MacBook Air M1 8GB 512GB White,19210000,3,57630000,226 Ly Thuong Kiet St District 7 HCMC
+92,iPhone 14 256GB Black,25170000,3,75510000,155 Cach Mang Thang Tam St Phu Nhuan HCMC
+330,HP Pavilion 14 16GB 512GB Black,40590000,3,121770000,40 Nguyen Trai St Binh Thanh HCMC
+211,HP Pavilion 14 16GB 512GB Titanium,64620000,1,64620000,128 Dien Bien Phu St District 5 HCMC
+394,Keychron Q1 Keyboard Titanium Edition 2024,3110000,2,6220000,58 Nguyen Hue St Thu Duc HCMC
+419,Sony WF-1000XM5 Earbuds Titanium Plus,1920000,1,1920000,91 Vo Van Tan St Binh Thanh HCMC
+337,Dell XPS 13 32GB 256GB White,36750000,3,110250000,263 Nguyen Trai St District 3 HCMC
+212,HP Pavilion 14 8GB 256GB Silver,39420000,2,78840000,69 Le Loi St District 5 HCMC
+79,Oppo Reno11 512GB White,43890000,1,43890000,199 Hai Ba Trung St Binh Thanh HCMC
+307,Asus ROG Strix G16 16GB 128GB Blue,38040000,3,114120000,88 Pasteur St Thu Duc HCMC
+13,Samsung Galaxy S24 Ultra 128GB Silver,25280000,3,75840000,60 Cach Mang Thang Tam St Binh Thanh HCMC
+129,iPhone 15 Pro Max 128GB Titanium,26040000,1,26040000,242 Tran Hung Dao St Binh Thanh HCMC
+142,Samsung Galaxy S23 256GB Blue,36420000,1,36420000,221 Le Loi St District 3 HCMC
+261,HP Pavilion 15 16GB 128GB Silver,51580000,3,154740000,224 Tran Hung Dao St Thu Duc HCMC
+38,Oppo A78 128GB White,21900000,2,43800000,13 Tran Hung Dao St District 3 HCMC
+272,MacBook Air M3 8GB 128GB Silver,59500000,2,119000000,54 Dien Bien Phu St District 7 HCMC
+77,Samsung Galaxy S24 Ultra 512GB Titanium,24760000,3,74280000,12 Ly Thuong Kiet St Phu Nhuan HCMC
+443,Logitech C920 Webcam Black Edition 2024,5820000,3,17460000,226 Cach Mang Thang Tam St Binh Thanh HCMC
+190,iPhone 15 128GB Blue,7250000,2,14500000,14 Dien Bien Phu St Phu Nhuan HCMC
+33,Xiaomi Redmi Note 13 256GB Black,27340000,2,54680000,112 Nguyen Trai St District 3 HCMC
+231,HP Pavilion 14 16GB 256GB Silver,47600000,1,47600000,197 Tran Hung Dao St Thu Duc HCMC
+336,MacBook Pro M3 Pro 32GB 512GB Blue,18080000,3,54240000,3 Cach Mang Thang Tam St District 5 HCMC
+215,Lenovo ThinkPad X1 Carbon 8GB 256GB Titanium,18970000,1,18970000,69 Ly Thuong Kiet St Thu Duc HCMC
+411,Samsung 25W Charger Blue Edition 2024,3380000,2,6760000,172 Pasteur St District 1 HCMC
+171,iPhone 13 128GB Blue,21970000,2,43940000,244 Le Loi St District 5 HCMC
+373,Samsung Galaxy Buds2 Earbuds Titanium Standard,680000,3,2040000,197 Pasteur St District 1 HCMC
+37,Xiaomi 14 512GB Silver,6040000,2,12080000,231 Nguyen Hue St District 1 HCMC
+403,AirPods Pro 2 White Plus,3270000,3,9810000,12 Cach Mang Thang Tam St Phu Nhuan HCMC
+421,Samsung Galaxy Buds2 Earbuds Silver Plus,7270000,1,7270000,28 Pasteur St District 3 HCMC
+328,HP Pavilion 14 8GB 256GB Blue,41280000,1,41280000,32 Tran Hung Dao St Binh Thanh HCMC
+244,Dell XPS 15 32GB 512GB White,64590000,3,193770000,144 Pasteur St District 1 HCMC
+398,AirPods 3 Titanium Lite,6590000,2,13180000,82 Nguyen Hue St District 1 HCMC
+409,Sony WF-1000XM5 Earbuds Black Edition 2024,6710000,3,20130000,231 Pasteur St District 3 HCMC
+285,MacBook Pro M3 8GB 256GB Titanium,60400000,3,181200000,23 Ly Thuong Kiet St District 1 HCMC
+426,Keychron K2 Keyboard White Plus,210000,1,210000,58 Cach Mang Thang Tam St Phu Nhuan HCMC
+185,iPhone 13 128GB Silver,28780000,2,57560000,218 Vo Van Tan St District 5 HCMC
+198,iPhone 15 512GB White,28440000,1,28440000,150 Cach Mang Thang Tam St District 3 HCMC
+503,Keychron K2 Keyboard Black Edition 2023,3170000,3,9510000,92 Vo Van Tan St District 3 HCMC
+273,HP Pavilion 14 8GB 128GB Blue,49330000,2,98660000,185 Pasteur St District 1 HCMC
+337,Dell XPS 13 32GB 256GB White,36750000,3,110250000,251 Tran Hung Dao St Phu Nhuan HCMC
+425,AirPods 3 Silver Lite,8610000,1,8610000,51 Pasteur St Binh Thanh HCMC
+479,Sony WF-1000XM5 Earbuds Silver Edition 2023,790000,1,790000,11 Vo Van Tan St Binh Thanh HCMC
+66,Samsung Galaxy A54 128GB White,37510000,2,75020000,216 Tran Hung Dao St District 5 HCMC
+416,AirPods 3 Silver Edition 2024,3020000,2,6040000,247 Vo Van Tan St Phu Nhuan HCMC
+448,AirPods 3 White Lite,7490000,3,22470000,115 Nguyen Hue St Phu Nhuan HCMC
+12,Xiaomi Redmi Note 13 128GB Titanium,29130000,3,87390000,50 Pasteur St Binh Thanh HCMC
+313,MacBook Air M3 32GB 256GB Black,63520000,3,190560000,238 Nguyen Hue St District 3 HCMC
+443,Logitech C920 Webcam Black Edition 2024,5820000,1,5820000,209 Vo Van Tan St District 7 HCMC
+495,AirPods Pro 2 Blue Plus,6230000,3,18690000,19 Tran Hung Dao St District 7 HCMC
+85,Xiaomi 14 128GB Black,34240000,3,102720000,122 Vo Van Tan St District 1 HCMC
+252,Asus ROG Strix G16 8GB 512GB Black,24780000,1,24780000,205 Nguyen Hue St District 7 HCMC
+156,iPhone 15 Pro Max 256GB White,42290000,2,84580000,264 Le Loi St Thu Duc HCMC
+391,Logitech G Pro Keyboard Black Edition 2023,7270000,2,14540000,161 Tran Hung Dao St Binh Thanh HCMC
+127,Xiaomi 13T 512GB Black,14140000,3,42420000,67 Pasteur St District 1 HCMC
+416,AirPods 3 Silver Edition 2024,3020000,1,3020000,103 Le Loi St District 5 HCMC
+342,Lenovo ThinkPad T14 16GB 512GB Black,30080000,2,60160000,75 Ly Thuong Kiet St District 7 HCMC
+203,Samsung Galaxy S23 128GB Black,40510000,2,81020000,50 Dien Bien Phu St District 7 HCMC
+455,Samsung 25W Charger Silver Edition 2024,6370000,2,12740000,141 Pasteur St Phu Nhuan HCMC
+35,Samsung Galaxy S24 Ultra 512GB Black,38110000,2,76220000,183 Pasteur St Binh Thanh HCMC
+51,Samsung Galaxy Z Flip5 256GB White,33510000,3,100530000,53 Ly Thuong Kiet St District 3 HCMC
+462,Keychron Q1 Keyboard Titanium Standard,2260000,3,6780000,97 Vo Van Tan St District 5 HCMC
+275,MacBook Air M1 16GB 512GB Black,32920000,3,98760000,200 Tran Hung Dao St Binh Thanh HCMC
+420,Keychron Q1 Keyboard White Lite,8960000,3,26880000,91 Hai Ba Trung St District 7 HCMC
+299,Lenovo ThinkPad T14 8GB 512GB White,46170000,3,138510000,292 Dien Bien Phu St Binh Thanh HCMC
+191,Samsung Galaxy S23 128GB Silver,17260000,3,51780000,269 Dien Bien Phu St Thu Duc HCMC
+75,iPhone 15 Pro 512GB White,42740000,3,128220000,113 Pasteur St Binh Thanh HCMC
+32,Xiaomi Poco X6 512GB Silver,16720000,1,16720000,184 Le Loi St Binh Thanh HCMC
+12,Xiaomi Redmi Note 13 128GB Titanium,29130000,3,87390000,82 Cach Mang Thang Tam St Binh Thanh HCMC
+372,Logitech MX Master 3S Mouse Black Lite,710000,1,710000,252 Ly Thuong Kiet St District 1 HCMC
+468,Logitech G Pro Keyboard Titanium Standard,5100000,1,5100000,253 Nguyen Trai St Phu Nhuan HCMC
+290,MacBook Air M3 8GB 256GB White,32950000,1,32950000,103 Dien Bien Phu St District 5 HCMC
+39,Xiaomi Poco X6 128GB Blue,33030000,2,66060000,152 Vo Van Tan St Phu Nhuan HCMC
+352,MacBook Air M3 32GB 512GB Black,44870000,1,44870000,119 Vo Van Tan St District 3 HCMC
+163,Oppo Reno11 128GB Silver,35360000,3,106080000,254 Cach Mang Thang Tam St Thu Duc HCMC
+495,AirPods Pro 2 Blue Plus,6230000,3,18690000,154 Nguyen Trai St District 3 HCMC
+150,Xiaomi Redmi Note 13 512GB Titanium,31070000,3,93210000,182 Nguyen Trai St Phu Nhuan HCMC
+375,AirPods Max Titanium Edition 2023,8920000,1,8920000,248 Nguyen Trai St Phu Nhuan HCMC
+225,Asus ROG Zephyrus G14 32GB 256GB Black,35720000,3,107160000,224 Cach Mang Thang Tam St District 3 HCMC
+407,Keychron K2 Keyboard White Lite,1250000,1,1250000,22 Nguyen Hue St District 3 HCMC
+10,Xiaomi 13T 256GB Black,9760000,2,19520000,23 Tran Hung Dao St Phu Nhuan HCMC
+65,Oppo Find X7 128GB Black,34170000,3,102510000,123 Tran Hung Dao St Thu Duc HCMC
+222,MacBook Air M2 8GB 256GB Silver,26190000,2,52380000,41 Tran Hung Dao St District 3 HCMC
+478,Anker 65W Charger White Edition 2023,8790000,2,17580000,58 Cach Mang Thang Tam St Phu Nhuan HCMC
+224,Lenovo ThinkPad X1 Carbon 8GB 256GB Silver,41160000,3,123480000,284 Le Loi St District 5 HCMC
+34,Oppo Find X7 256GB Silver,12290000,3,36870000,184 Pasteur St District 7 HCMC
+210,MacBook Pro M3 8GB 512GB White,44860000,3,134580000,235 Nguyen Trai St Phu Nhuan HCMC
+422,Samsung Galaxy Buds2 Earbuds Black Edition 2023,6370000,3,19110000,19 Tran Hung Dao St Binh Thanh HCMC
+113,iPhone 13 512GB Titanium,28860000,3,86580000,213 Vo Van Tan St Binh Thanh HCMC
+58,Xiaomi Redmi Note 13 256GB White,36600000,1,36600000,229 Nguyen Trai St District 5 HCMC
+287,Dell XPS 15 16GB 512GB Black,21950000,3,65850000,147 Le Loi St District 3 HCMC
+200,Oppo A78 256GB Silver,11750000,1,11750000,11 Hai Ba Trung St District 5 HCMC
+315,Dell XPS 13 32GB 512GB Titanium,61120000,3,183360000,97 Nguyen Hue St District 3 HCMC
+188,Oppo Find X7 512GB White,39660000,2,79320000,251 Cach Mang Thang Tam St Binh Thanh HCMC
+142,Samsung Galaxy S23 256GB Blue,36420000,3,109260000,217 Nguyen Hue St District 3 HCMC
+269,Asus ROG Zephyrus G14 32GB 256GB White,28500000,3,85500000,153 Nguyen Hue St District 3 HCMC
+403,AirPods Pro 2 White Plus,3270000,1,3270000,18 Le Loi St District 5 HCMC
+395,Keychron K2 Keyboard Titanium Edition 2024,8310000,3,24930000,35 Pasteur St District 5 HCMC
+315,Dell XPS 13 32GB 512GB Titanium,61120000,1,61120000,167 Hai Ba Trung St District 5 HCMC
+421,Samsung Galaxy Buds2 Earbuds Silver Plus,7270000,2,14540000,122 Ly Thuong Kiet St District 3 HCMC
+254,HP Pavilion 15 8GB 256GB White,19390000,3,58170000,298 Cach Mang Thang Tam St District 3 HCMC
+309,MacBook Pro M3 32GB 128GB Silver,49310000,1,49310000,49 Cach Mang Thang Tam St District 3 HCMC
+497,AirPods 3 Titanium Edition 2023,1370000,1,1370000,31 Le Loi St Binh Thanh HCMC
+289,MacBook Pro M3 Pro 32GB 128GB White,44270000,3,132810000,56 Le Loi St District 1 HCMC
+230,Asus ROG Zephyrus G14 8GB 128GB Silver,38860000,3,116580000,158 Dien Bien Phu St Binh Thanh HCMC
+221,Lenovo ThinkPad T14 32GB 512GB Blue,22140000,1,22140000,154 Cach Mang Thang Tam St District 7 HCMC
+148,Xiaomi 14 256GB Silver,23900000,1,23900000,240 Pasteur St District 5 HCMC
+435,Logitech C920 Webcam Silver Standard,5430000,3,16290000,282 Hai Ba Trung St Thu Duc HCMC
+291,MacBook Air M1 8GB 512GB Blue,58400000,3,175200000,162 Tran Hung Dao St Binh Thanh HCMC
+329,Dell XPS 15 16GB 256GB Silver,28740000,2,57480000,218 Ly Thuong Kiet St District 5 HCMC
+376,Anker 65W Charger White Plus,7260000,3,21780000,118 Cach Mang Thang Tam St District 1 HCMC
+66,Samsung Galaxy A54 128GB White,37510000,1,37510000,11 Hai Ba Trung St District 7 HCMC
+114,Xiaomi Poco X6 128GB White,9320000,3,27960000,112 Pasteur St Thu Duc HCMC
+401,Logitech G Pro Keyboard White Edition 2024,3740000,2,7480000,250 Le Loi St Thu Duc HCMC
+386,Logitech MX Master 3S Mouse Titanium Edition 2024,2050000,3,6150000,269 Cach Mang Thang Tam St Phu Nhuan HCMC
+35,Samsung Galaxy S24 Ultra 512GB Black,38110000,2,76220000,52 Pasteur St Phu Nhuan HCMC
+393,Samsung 25W Charger Black Edition 2023,5750000,1,5750000,73 Nguyen Trai St District 5 HCMC
+260,MacBook Air M2 8GB 256GB Black,29210000,3,87630000,2 Pasteur St District 3 HCMC
+442,Logitech C920 Webcam White Standard,8190000,3,24570000,162 Nguyen Hue St Thu Duc HCMC
+479,Sony WF-1000XM5 Earbuds Silver Edition 2023,790000,2,1580000,275 Ly Thuong Kiet St Thu Duc HCMC
+443,Logitech C920 Webcam Black Edition 2024,5820000,1,5820000,136 Nguyen Trai St District 3 HCMC
+382,AirPods 3 Blue Plus,4130000,2,8260000,232 Le Loi St Binh Thanh HCMC
+129,iPhone 15 Pro Max 128GB Titanium,26040000,3,78120000,207 Cach Mang Thang Tam St District 3 HCMC
+160,Samsung Galaxy A54 128GB Silver,16070000,2,32140000,236 Nguyen Trai St Thu Duc HCMC
+188,Oppo Find X7 512GB White,39660000,1,39660000,297 Dien Bien Phu St Binh Thanh HCMC
+91,iPhone 13 512GB Blue,39920000,2,79840000,195 Pasteur St Phu Nhuan HCMC
+367,Keychron Q1 Keyboard Silver Plus,8270000,3,24810000,168 Pasteur St District 5 HCMC
+316,Asus ROG Strix G16 32GB 256GB White,57590000,3,172770000,212 Cach Mang Thang Tam St Thu Duc HCMC
+233,Asus ROG Strix G16 16GB 512GB Silver,50450000,2,100900000,56 Pasteur St Binh Thanh HCMC
+54,Oppo Find X7 128GB Titanium,31330000,2,62660000,58 Cach Mang Thang Tam St District 1 HCMC
+499,Sony WH-1000XM5 Headphone Silver Standard,8370000,2,16740000,195 Nguyen Hue St District 3 HCMC
+345,Lenovo ThinkPad T14 16GB 128GB Silver,35590000,3,106770000,54 Dien Bien Phu St Phu Nhuan HCMC
+98,iPhone 15 Pro Max 512GB Titanium,22970000,1,22970000,189 Tran Hung Dao St District 5 HCMC
+486,AirPods Pro 2 Black Plus,6860000,3,20580000,69 Ly Thuong Kiet St District 7 HCMC
+345,Lenovo ThinkPad T14 16GB 128GB Silver,35590000,2,71180000,106 Le Loi St District 5 HCMC
+326,MacBook Air M3 32GB 128GB Silver,63950000,3,191850000,273 Dien Bien Phu St Binh Thanh HCMC
+50,iPhone 15 Pro 256GB Titanium,25120000,1,25120000,73 Vo Van Tan St District 5 HCMC
+21,Oppo Find X7 128GB Blue,33460000,1,33460000,114 Vo Van Tan St Binh Thanh HCMC
+407,Keychron K2 Keyboard White Lite,1250000,3,3750000,21 Dien Bien Phu St District 3 HCMC
+470,Sony WH-1000XM5 Headphone Blue Edition 2024,680000,1,680000,70 Cach Mang Thang Tam St District 5 HCMC
+144,Oppo Reno11 512GB Titanium,20300000,2,40600000,247 Nguyen Hue St District 7 HCMC
+241,MacBook Pro M3 16GB 128GB White,39880000,3,119640000,224 Le Loi St District 1 HCMC
+113,iPhone 13 512GB Titanium,28860000,2,57720000,188 Cach Mang Thang Tam St District 1 HCMC
+172,Oppo A78 512GB Black,15430000,1,15430000,183 Vo Van Tan St Binh Thanh HCMC
+159,Xiaomi 13T 128GB Titanium,33430000,1,33430000,281 Le Loi St Binh Thanh HCMC
+98,iPhone 15 Pro Max 512GB Titanium,22970000,2,45940000,64 Hai Ba Trung St Thu Duc HCMC
+238,Dell XPS 13 16GB 256GB Blue,37600000,2,75200000,55 Dien Bien Phu St District 5 HCMC
+80,Samsung Galaxy S24 256GB White,18510000,3,55530000,117 Dien Bien Phu St District 1 HCMC
+275,MacBook Air M1 16GB 512GB Black,32920000,3,98760000,256 Dien Bien Phu St Thu Duc HCMC
+300,MacBook Pro M3 Pro 32GB 256GB Black,28000000,1,28000000,196 Pasteur St District 7 HCMC
+240,Lenovo ThinkPad T14 32GB 256GB Black,34870000,3,104610000,212 Ly Thuong Kiet St District 5 HCMC
+381,Samsung 25W Charger Titanium Edition 2023,5630000,1,5630000,217 Cach Mang Thang Tam St District 5 HCMC
+13,Samsung Galaxy S24 Ultra 128GB Silver,25280000,2,50560000,11 Vo Van Tan St Phu Nhuan HCMC
+500,Keychron K2 Keyboard White Edition 2023,700000,2,1400000,40 Nguyen Trai St District 5 HCMC
+70,iPhone 14 512GB Titanium,38040000,2,76080000,288 Nguyen Trai St Phu Nhuan HCMC
+326,MacBook Air M3 32GB 128GB Silver,63950000,1,63950000,73 Le Loi St Thu Duc HCMC
+67,Samsung Galaxy Z Flip5 512GB Silver,8980000,3,26940000,20 Vo Van Tan St District 5 HCMC
+230,Asus ROG Zephyrus G14 8GB 128GB Silver,38860000,1,38860000,264 Ly Thuong Kiet St District 7 HCMC
+45,Oppo A78 128GB Silver,29480000,1,29480000,210 Ly Thuong Kiet St Thu Duc HCMC
+239,MacBook Air M2 8GB 512GB Black,61150000,1,61150000,175 Ly Thuong Kiet St Thu Duc HCMC
+101,iPhone 15 512GB Silver,15850000,3,47550000,170 Dien Bien Phu St District 5 HCMC
+256,Asus ROG Strix G16 32GB 256GB Black,68880000,2,137760000,90 Hai Ba Trung St District 5 HCMC
+77,Samsung Galaxy S24 Ultra 512GB Titanium,24760000,2,49520000,41 Vo Van Tan St Phu Nhuan HCMC
+64,iPhone 15 Pro Max 128GB Silver,34590000,2,69180000,76 Nguyen Hue St Phu Nhuan HCMC
+49,Oppo Find X7 128GB White,9220000,3,27660000,111 Nguyen Trai St District 1 HCMC
+272,MacBook Air M3 8GB 128GB Silver,59500000,2,119000000,51 Tran Hung Dao St Phu Nhuan HCMC
+504,Anker 65W Charger Black Standard,860000,3,2580000,246 Hai Ba Trung St District 3 HCMC
+151,iPhone 15 Pro 128GB Silver,43670000,2,87340000,101 Dien Bien Phu St District 1 HCMC
+61,Oppo A78 128GB Titanium,36360000,1,36360000,204 Ly Thuong Kiet St District 1 HCMC
+445,Logitech G Pro Keyboard White Edition 2023,7970000,1,7970000,242 Pasteur St Phu Nhuan HCMC
+224,Lenovo ThinkPad X1 Carbon 8GB 256GB Silver,41160000,2,82320000,200 Dien Bien Phu St Binh Thanh HCMC
+174,iPhone 14 128GB Black,22970000,2,45940000,253 Nguyen Trai St Thu Duc HCMC
+236,Asus ROG Zephyrus G14 8GB 256GB Blue,28390000,3,85170000,219 Pasteur St District 5 HCMC
+477,Samsung 25W Charger White Edition 2024,4280000,2,8560000,257 Ly Thuong Kiet St Thu Duc HCMC
+82,iPhone 14 128GB Blue,34040000,2,68080000,3 Nguyen Trai St District 7 HCMC
+287,Dell XPS 15 16GB 512GB Black,21950000,3,65850000,12 Pasteur St Binh Thanh HCMC
+86,Oppo A78 256GB White,19890000,3,59670000,90 Le Loi St District 1 HCMC
+39,Xiaomi Poco X6 128GB Blue,33030000,3,99090000,282 Hai Ba Trung St District 7 HCMC
+12,Xiaomi Redmi Note 13 128GB Titanium,29130000,3,87390000,173 Ly Thuong Kiet St Phu Nhuan HCMC
+343,Dell XPS 15 8GB 128GB Black,63970000,2,127940000,23 Hai Ba Trung St District 3 HCMC
+418,AirPods Pro 2 White Edition 2024,5140000,1,5140000,18 Vo Van Tan St District 1 HCMC
+483,AirPods Pro 2 Silver Plus,2570000,3,7710000,29 Tran Hung Dao St Phu Nhuan HCMC
+504,Anker 65W Charger Black Standard,860000,3,2580000,22 Nguyen Hue St Thu Duc HCMC
+349,MacBook Pro M3 32GB 512GB Blue,23210000,2,46420000,215 Cach Mang Thang Tam St Phu Nhuan HCMC
+181,Xiaomi 14 128GB Blue,37730000,3,113190000,245 Nguyen Trai St Phu Nhuan HCMC
+484,Sony WF-1000XM5 Earbuds Blue Edition 2024,6960000,3,20880000,158 Nguyen Trai St District 7 HCMC
+383,Logitech MX Master 3S Mouse White Edition 2024,2540000,1,2540000,197 Pasteur St District 7 HCMC
+297,MacBook Pro M3 32GB 256GB Titanium,57790000,2,115580000,206 Ly Thuong Kiet St Binh Thanh HCMC
+419,Sony WF-1000XM5 Earbuds Titanium Plus,1920000,2,3840000,259 Tran Hung Dao St District 7 HCMC
+383,Logitech MX Master 3S Mouse White Edition 2024,2540000,1,2540000,123 Nguyen Hue St District 3 HCMC
+36,Xiaomi 14 512GB Black,6660000,2,13320000,148 Nguyen Hue St District 7 HCMC
+73,Samsung Galaxy S23 512GB White,5780000,3,17340000,238 Hai Ba Trung St Thu Duc HCMC
+452,AirPods Pro 2 Blue Edition 2024,3930000,2,7860000,218 Le Loi St District 5 HCMC
+365,Samsung 25W Charger Silver Edition 2023,5900000,3,17700000,207 Ly Thuong Kiet St District 7 HCMC
+159,Xiaomi 13T 128GB Titanium,33430000,1,33430000,222 Pasteur St Phu Nhuan HCMC
+415,Logitech MX Master 3S Mouse White Edition 2023,7160000,1,7160000,5 Hai Ba Trung St District 3 HCMC
+293,MacBook Pro M3 16GB 512GB Silver,55000000,2,110000000,167 Hai Ba Trung St Phu Nhuan HCMC
+468,Logitech G Pro Keyboard Titanium Standard,5100000,1,5100000,244 Vo Van Tan St Thu Duc HCMC
+140,iPhone 13 256GB Titanium,40380000,2,80760000,288 Hai Ba Trung St Phu Nhuan HCMC
+415,Logitech MX Master 3S Mouse White Edition 2023,7160000,3,21480000,73 Ly Thuong Kiet St Phu Nhuan HCMC
+165,Oppo Reno11 128GB Black,34700000,1,34700000,76 Nguyen Hue St District 1 HCMC
+309,MacBook Pro M3 32GB 128GB Silver,49310000,2,98620000,124 Cach Mang Thang Tam St Phu Nhuan HCMC
+219,MacBook Air M3 32GB 512GB Blue,43860000,1,43860000,261 Tran Hung Dao St District 5 HCMC
+36,Xiaomi 14 512GB Black,6660000,1,6660000,50 Nguyen Hue St Binh Thanh HCMC
+482,Keychron K2 Keyboard Titanium Lite,5940000,2,11880000,146 Vo Van Tan St Binh Thanh HCMC
+92,iPhone 14 256GB Black,25170000,2,50340000,238 Nguyen Trai St District 3 HCMC
+104,Xiaomi Poco X6 256GB Titanium,15970000,2,31940000,228 Tran Hung Dao St District 1 HCMC
+45,Oppo A78 128GB Silver,29480000,2,58960000,84 Vo Van Tan St Thu Duc HCMC
+196,Samsung Galaxy A54 512GB Blue,25870000,2,51740000,204 Vo Van Tan St District 7 HCMC
+304,HP Pavilion 15 32GB 512GB Silver,51860000,2,103720000,258 Hai Ba Trung St Binh Thanh HCMC
+498,AirPods Pro 2 Black Edition 2024,4690000,2,9380000,244 Nguyen Trai St District 7 HCMC
+43,Oppo Reno11 256GB Black,33090000,1,33090000,300 Nguyen Hue St Phu Nhuan HCMC
+457,Anker 20000mAh Power Bank Silver Edition 2023,930000,2,1860000,204 Cach Mang Thang Tam St Binh Thanh HCMC
+219,MacBook Air M3 32GB 512GB Blue,43860000,2,87720000,264 Cach Mang Thang Tam St District 5 HCMC
+79,Oppo Reno11 512GB White,43890000,2,87780000,70 Hai Ba Trung St Thu Duc HCMC
+428,Sony WF-1000XM5 Earbuds Titanium Lite,4910000,2,9820000,296 Dien Bien Phu St District 3 HCMC
+94,Xiaomi Poco X6 128GB Titanium,13200000,2,26400000,200 Nguyen Trai St Thu Duc HCMC
+156,iPhone 15 Pro Max 256GB White,42290000,2,84580000,275 Vo Van Tan St Binh Thanh HCMC
+341,Asus ROG Zephyrus G14 8GB 512GB Black,55450000,2,110900000,252 Le Loi St Phu Nhuan HCMC
+55,iPhone 15 128GB Silver,40040000,2,80080000,183 Ly Thuong Kiet St Binh Thanh HCMC
+10,Xiaomi 13T 256GB Black,9760000,3,29280000,131 Nguyen Hue St Phu Nhuan HCMC
+329,Dell XPS 15 16GB 256GB Silver,28740000,2,57480000,252 Pasteur St District 3 HCMC
+101,iPhone 15 512GB Silver,15850000,2,31700000,71 Pasteur St Thu Duc HCMC
+486,AirPods Pro 2 Black Plus,6860000,3,20580000,136 Nguyen Hue St Binh Thanh HCMC
+364,Sony WF-1000XM5 Earbuds Blue Lite,1020000,2,2040000,33 Vo Van Tan St District 7 HCMC
+349,MacBook Pro M3 32GB 512GB Blue,23210000,2,46420000,100 Vo Van Tan St District 7 HCMC
+130,Oppo Reno11 256GB Silver,10660000,3,31980000,179 Nguyen Trai St District 3 HCMC
+366,Anker USB-C Cable Blue Plus,1200000,2,2400000,12 Dien Bien Phu St District 1 HCMC
+211,HP Pavilion 14 16GB 512GB Titanium,64620000,2,129240000,174 Vo Van Tan St District 5 HCMC
+489,Sony WF-1000XM5 Earbuds Silver Edition 2024,1400000,1,1400000,218 Pasteur St Binh Thanh HCMC
+369,Keychron K2 Keyboard Titanium Standard,820000,3,2460000,294 Tran Hung Dao St District 7 HCMC
+270,Dell XPS 15 32GB 512GB Titanium,54260000,2,108520000,57 Ly Thuong Kiet St District 3 HCMC
+393,Samsung 25W Charger Black Edition 2023,5750000,3,17250000,291 Le Loi St Phu Nhuan HCMC
+56,Xiaomi 13T 512GB Blue,20220000,3,60660000,162 Le Loi St Thu Duc HCMC
+183,iPhone 15 Pro Max 256GB Silver,6670000,2,13340000,201 Le Loi St District 1 HCMC
+103,Samsung Galaxy A54 128GB Blue,44600000,1,44600000,88 Dien Bien Phu St District 7 HCMC
+197,iPhone 15 512GB Blue,7890000,3,23670000,165 Le Loi St District 5 HCMC
+298,MacBook Air M1 16GB 256GB Black,37640000,1,37640000,127 Cach Mang Thang Tam St Phu Nhuan HCMC
+340,Lenovo ThinkPad X1 Carbon 32GB 512GB Silver,55150000,1,55150000,152 Hai Ba Trung St District 1 HCMC
+259,Lenovo ThinkPad X1 Carbon 16GB 128GB Black,52620000,1,52620000,110 Le Loi St District 7 HCMC
+49,Oppo Find X7 128GB White,9220000,3,27660000,194 Cach Mang Thang Tam St District 1 HCMC
+499,Sony WH-1000XM5 Headphone Silver Standard,8370000,2,16740000,148 Cach Mang Thang Tam St Thu Duc HCMC
+419,Sony WF-1000XM5 Earbuds Titanium Plus,1920000,1,1920000,229 Tran Hung Dao St District 1 HCMC
+360,Logitech MX Master 3S Mouse White Plus,420000,2,840000,23 Cach Mang Thang Tam St District 5 HCMC
+280,MacBook Air M3 16GB 128GB White,62200000,1,62200000,99 Hai Ba Trung St District 3 HCMC
+487,Keychron Q1 Keyboard White Plus,2010000,2,4020000,234 Tran Hung Dao St Binh Thanh HCMC
+476,Samsung 25W Charger White Lite,3410000,2,6820000,284 Pasteur St Thu Duc HCMC
+419,Sony WF-1000XM5 Earbuds Titanium Plus,1920000,1,1920000,37 Nguyen Hue St Binh Thanh HCMC
+293,MacBook Pro M3 16GB 512GB Silver,55000000,2,110000000,145 Pasteur St Binh Thanh HCMC
+500,Keychron K2 Keyboard White Edition 2023,700000,1,700000,129 Dien Bien Phu St Binh Thanh HCMC
+358,Logitech G Pro Keyboard White Plus,7170000,1,7170000,239 Cach Mang Thang Tam St District 5 HCMC
+474,Logitech C920 Webcam White Lite,200000,3,600000,175 Nguyen Hue St District 1 HCMC
+178,Samsung Galaxy A54 256GB Silver,9390000,3,28170000,181 Hai Ba Trung St District 1 HCMC
+321,HP Pavilion 14 8GB 256GB Black,49460000,1,49460000,252 Ly Thuong Kiet St District 7 HCMC
+383,Logitech MX Master 3S Mouse White Edition 2024,2540000,3,7620000,83 Tran Hung Dao St District 7 HCMC
+255,MacBook Air M1 8GB 128GB White,20290000,2,40580000,170 Cach Mang Thang Tam St District 7 HCMC
+181,Xiaomi 14 128GB Blue,37730000,2,75460000,289 Nguyen Trai St Thu Duc HCMC
+493,Sony WH-1000XM5 Headphone Blue Standard,4160000,1,4160000,290 Pasteur St Thu Duc HCMC
+293,MacBook Pro M3 16GB 512GB Silver,55000000,2,110000000,242 Hai Ba Trung St District 3 HCMC
+217,Asus ROG Zephyrus G14 32GB 128GB Black,21560000,2,43120000,12 Hai Ba Trung St District 5 HCMC
+270,Dell XPS 15 32GB 512GB Titanium,54260000,1,54260000,18 Dien Bien Phu St Binh Thanh HCMC
+294,MacBook Pro M3 16GB 256GB Titanium,18800000,1,18800000,134 Nguyen Trai St District 3 HCMC
+73,Samsung Galaxy S23 512GB White,5780000,2,11560000,212 Cach Mang Thang Tam St Binh Thanh HCMC
+331,MacBook Air M1 32GB 256GB Silver,55570000,1,55570000,220 Cach Mang Thang Tam St Binh Thanh HCMC
+391,Logitech G Pro Keyboard Black Edition 2023,7270000,1,7270000,86 Le Loi St Phu Nhuan HCMC
+423,Logitech G Pro Keyboard Silver Edition 2024,1900000,1,1900000,207 Pasteur St District 3 HCMC
+211,HP Pavilion 14 16GB 512GB Titanium,64620000,1,64620000,240 Pasteur St District 5 HCMC
+248,Asus ROG Strix G16 8GB 256GB White,47260000,3,141780000,98 Pasteur St Thu Duc HCMC
+398,AirPods 3 Titanium Lite,6590000,1,6590000,168 Cach Mang Thang Tam St District 5 HCMC
+379,Anker 20000mAh Power Bank Titanium Standard,7860000,1,7860000,288 Ly Thuong Kiet St District 1 HCMC
+333,MacBook Pro M3 Pro 32GB 256GB Silver,36400000,3,109200000,187 Tran Hung Dao St District 7 HCMC
+428,Sony WF-1000XM5 Earbuds Titanium Lite,4910000,2,9820000,92 Nguyen Hue St Thu Duc HCMC
+217,Asus ROG Zephyrus G14 32GB 128GB Black,21560000,1,21560000,232 Vo Van Tan St District 5 HCMC
+17,Oppo Reno11 512GB Blue,32160000,1,32160000,135 Le Loi St Phu Nhuan HCMC
+216,MacBook Pro M3 Pro 8GB 128GB White,29560000,2,59120000,169 Le Loi St Thu Duc HCMC
+334,MacBook Air M1 32GB 512GB Blue,25090000,1,25090000,80 Hai Ba Trung St Phu Nhuan HCMC
+317,Lenovo ThinkPad X1 Carbon 8GB 256GB Black,47700000,3,143100000,178 Nguyen Trai St Binh Thanh HCMC
+467,AirPods Max Black Plus,7280000,2,14560000,283 Cach Mang Thang Tam St Phu Nhuan HCMC
+504,Anker 65W Charger Black Standard,860000,3,2580000,284 Cach Mang Thang Tam St District 1 HCMC
+40,iPhone 14 128GB White,16170000,3,48510000,215 Cach Mang Thang Tam St Binh Thanh HCMC
+181,Xiaomi 14 128GB Blue,37730000,2,75460000,144 Cach Mang Thang Tam St Thu Duc HCMC
+357,Logitech C920 Webcam Black Edition 2023,4290000,1,4290000,23 Cach Mang Thang Tam St District 3 HCMC
+119,Samsung Galaxy S23 512GB Black,27300000,1,27300000,295 Dien Bien Phu St District 3 HCMC
+409,Sony WF-1000XM5 Earbuds Black Edition 2024,6710000,2,13420000,288 Ly Thuong Kiet St Binh Thanh HCMC
+504,Anker 65W Charger Black Standard,860000,2,1720000,84 Tran Hung Dao St Binh Thanh HCMC
+341,Asus ROG Zephyrus G14 8GB 512GB Black,55450000,2,110900000,22 Ly Thuong Kiet St Thu Duc HCMC
+11,Xiaomi Poco X6 256GB Blue,20500000,1,20500000,290 Tran Hung Dao St District 5 HCMC
+174,iPhone 14 128GB Black,22970000,2,45940000,6 Nguyen Hue St District 7 HCMC
+40,iPhone 14 128GB White,16170000,3,48510000,186 Nguyen Trai St Binh Thanh HCMC
