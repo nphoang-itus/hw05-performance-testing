@@ -141,7 +141,45 @@ Ok chọn phương án A. bây giờ hãy setup folder và tạo repo push lên 
 - **Output (verbatim, text only):**
 ````text
 Đang tạo audit report, rồi commit và đẩy lên GitHub.
+
+Đã setup folder và đẩy lên repo public: https://github.com/nphoang-itus/hw05-performance-testing (1 commit, nhánh `main`).
+
+Chưa chạy thử `scripts/start-sut.sh`, `md2pdf.sh` và `make-zip.sh`, nên chúng chưa được kiểm chứng. `ailog.py` đã chạy được và ghi log 3 lượt.
+
+Cấu trúc thư mục:
+```
+testplans/   → 23120264_{Load,Stress,Spike}_<YYYYMMDD>.jmx
+data/        → CSV (credentials, products, order payloads)
+results/{load,stress,spike,endurance}/   → .jtl thô + HTML report
+evidence/{screenshots,hardware}/
+docs/        → report.md, ai-critique.md, ai-audit-report.md, endpoint-proposal.md, ai/prompt-log.md, analysis/, HW05-assignment.pdf
+scripts/     → ailog.py, md2pdf.sh, gen-commit-log.sh, make-zip.sh, start-sut.sh
+.claude/skills/perf-testing/   → chỗ để Agent Skill
+CLAUDE.md, README.md (self-assessment), CHECKLIST.md
+```
+
+- `CLAUDE.md` có quy tắc audit AI cho mỗi prompt như HW04, và ghi workflow phương án A. Từ giờ cuối mỗi lượt tôi sẽ chạy `ailog.py` và thêm một dòng vào audit report.
+- `scripts/start-sut.sh` khởi động lại backend :3000. Việc này reseed DB nên cũng reset lockout giữa các lần chạy Stress/Spike.
+- Tôi đã chuyển file PDF đề bài vào `docs/HW05-assignment.pdf`, không còn ở thư mục gốc.
+- Audit report đã có 3 dòng cho các lượt hiện tại. Dòng 2 ghi rõ các nhận định về SUT mới đọc từ source, chưa xác nhận bằng chạy thật.
+
+Việc còn lại cho bạn: cài JMeter (chưa có trên máy; kiểm tra bằng `jmeter -v`). Các task sau đều cần nó.
+
+Bước tiếp theo hợp lý là smoke-test backend để xác nhận các hành vi lockout và checkout, rồi tạo dữ liệu CSV. Bạn muốn làm bước nào trước?
 ````
 - **Files written/edited by AI:** `docs/ai-audit-report.md`
+
+---
+
+### #4 — 2026-11-20 21:46 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+Bây giờ tôi thực hiện mục 1 Chuẩn bị trong @CHECKLIST.md, thựuc hiện setup những thứ đó cho tôi
+````
+- **Output (verbatim, text only):**
+````text
+Brew đã có, cài JMeter, htop và fastfetch (fastfetch dùng cho hardware report ở mục 2.2).
+````
 
 ---

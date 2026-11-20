@@ -28,16 +28,17 @@
 | 1 | **Read assignment PDF, summarise tasks**<br>Tool: Claude Code, claude-sonnet-5-5<br>Time: 20:59 15/11/2026<br>Prompt: `Hiện tôi đang làm HW05 Performance Testing, đọc @"2026.HW05.Performance Testing_En.pdf" và tổng hợp những danh sách task cần làm...` | `prompt-log.md` #1. Task list for Task 1–3, Agent Skill, mandatory documents, packaging and constraints. | PENDING | Assignment §6, §7, §9–§15. Claude read all 9 PDF pages as images; items were cross-checked against the PDF text by Claude only, not yet by the student. | Pending. |
 | 2 | **Write CHECKLIST.md, read previous HW and SUT, propose endpoints**<br>Tool: Claude Code, claude-sonnet-5-5<br>Time: 21:05 15/11/2026<br>Prompt: `tổng hợp vào file CHECKLIST.md ... đọc các homework khác ... vào SUT và đề xuất những Backend API endpoint phù hợp với Performance Testing...` | `prompt-log.md` #2. `CHECKLIST.md`, `docs/endpoint-proposal.md`; student info from HW04 (`CLAUDE.md`, README), hostname/hardware from the local machine. | INCOMPLETE | Assignment §5 (three endpoint groups), §11 (hostname must match earlier HW). Claude read `server.js` and `database.js` only; the observations about lockout (+2 per failure, 180 s), empty-object 200 and in-memory cart are from source, **not yet confirmed by running the backend**. Bottleneck claims are hypotheses. | Pending (confirm by smoke test; choose workflow, done: option A). |
 | 3 | **Set up folder, scaffolding, GitHub repo (this turn)**<br>Tool: Claude Code, claude-sonnet-5-5<br>Time: 21:10 15/11/2026<br>Prompt: `Ok chọn phương án A. bây giờ hãy setup folder và tạo repo push lên github cho tôi` | `prompt-log.md` #3. Folder layout, `CLAUDE.md`, `README.md`, report/critique/audit templates, `scripts/` (ailog, md2pdf, commit log, zip, start-sut), public repo `nphoang-itus/hw05-performance-testing`. | PENDING | Assignment §12 (commit per step), §14 (zip contents), §9 (audit report). Scripts reused from HW04; `ailog.py`, `md2pdf.sh`, `start-sut.sh`, `make-zip.sh` not yet run end-to-end. | Pending. |
+| 4 | **Setup CHECKLIST §1 (install tools, run backend, smoke-test) (this turn)**<br>Tool: Claude Code, claude-sonnet-5-5<br>Time: 21:46 20/11/2026<br>Prompt: `Bây giờ tôi thực hiện mục 1 Chuẩn bị trong @CHECKLIST.md, thực hiện setup những thứ đó cho tôi` | `prompt-log.md` #4. `brew install jmeter htop fastfetch` (JMeter 5.6.3, htop 3.5.3, fastfetch 2.71.0), `scripts/smoke-test.sh`, `docs/analysis/smoke-test.txt`, CHECKLIST §0/§1 ticked. | INCOMPLETE | Assignment §6 Task 1 (tools, resource monitor, lockout reset between runs). Verified by real output: tools report versions, backend HTTP 200, smoke test confirms a locked account on the 3rd attempt (so the lock starts after the 2nd wrong password, not the 3rd as in the spec) and `GET /api/products/9999` returns 200 `{}`. **Not verified:** lock duration (180 s from source only), JMeter CLI report generation (no plan yet), htop output (needs `sudo`). | Pending. |
 
 ## 4. Summary of AI Accuracy
 
 | Metric | Count | Percentage |
 |---|---|---|
-| Total AI-generated artifacts audited | 3 | 100% |
+| Total AI-generated artifacts audited | 4 | 100% |
 | VALID | 0 | 0% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 1 | 33% |
-| PENDING (not yet reviewed) | 2 | 67% |
+| INCOMPLETE | 2 | 50% |
+| PENDING (not yet reviewed) | 2 | 50% |
 
 ## 5. Conclusion — When should AI be used (or not)?
 

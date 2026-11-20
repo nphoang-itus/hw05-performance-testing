@@ -11,11 +11,11 @@
 | Lớp | CQ2023/3 |
 | AI tool | Claude Code (claude-sonnet-5-5) |
 | GitHub user | `nphoang-itus` |
-| Repo HW05 (public) | `TODO` (gợi ý: `https://github.com/nphoang-itus/hw05-performance-testing`) |
+| Repo HW05 (public) | https://github.com/nphoang-itus/hw05-performance-testing |
 | Hostname máy test | `SUPAR-Mega-Ukulele.local` (kiểm tra khớp với các HW trước) |
 | Máy | Apple M4, 10 core, 16 GB RAM, macOS 27.2.1 |
 | SUT (local) | `../eshop-sut-fithcmus` (backend `:3000`) |
-| Công cụ | JMeter (mặc định) hoặc k6 (bonus). **Hiện chưa cài** JMeter/k6, Java 26 đã có |
+| Công cụ | Apache JMeter 5.6.3 (brew, Java 26), htop 3.5.3, fastfetch 2.71.0. k6 (bonus) chưa cài |
 | Resource monitor | Activity Monitor / htop |
 
 Tên file zip: `23120264_HW05_AI_Performance_<SelfGrade>.zip`, với `SelfGrade` là số 3 chữ số trong [000, 100], ví dụ `23120264_HW05_AI_Performance_090.zip`.
@@ -27,12 +27,12 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 
 ## 1. Chuẩn bị
 
-- [ ] Cài JMeter và xác nhận chạy được (CLI `-n -t -l -e -o` để sinh `.jtl` và HTML report).
-- [ ] Cài htop (hoặc dùng Activity Monitor) để theo dõi process `node` của backend.
-- [ ] Tạo repo GitHub public cho HW05 và `git init` trong thư mục này.
-- [ ] Chốt **3 nhóm endpoint** và báo team để không trùng (xem `docs/endpoint-proposal.md`).
-- [ ] Chạy backend (`cd backend && node server.js`) và smoke-test các endpoint bằng curl.
-- [ ] Lưu ý: backend **reseed DB mỗi lần khởi động**. Nó reset luôn account lockout, nên dùng cách này để reset giữa các lần chạy.
+- [x] Cài JMeter 5.6.3 (`brew install jmeter`), `jmeter --version` chạy được. Chưa chạy thử CLI `-n -t -l -e -o` vì chưa có test plan.
+- [x] Cài htop 3.5.3 (cần `sudo htop` để thấy đủ process) và fastfetch 2.71.0 cho hardware report. Activity Monitor dùng được không cần cài.
+- [x] Tạo repo GitHub public cho HW05 và `git init` trong thư mục này.
+- [x] Chốt **3 nhóm endpoint**: phương án A (xem `docs/endpoint-proposal.md`). Việc báo team là của bạn.
+- [x] Chạy backend (`bash scripts/start-sut.sh`) và smoke-test bằng `bash scripts/smoke-test.sh`. Kết quả: `docs/analysis/smoke-test.txt`.
+- [x] Lưu ý: backend **reseed DB mỗi lần khởi động**. Nó reset luôn account lockout, nên dùng `bash scripts/start-sut.sh` để reset giữa các lần chạy.
 
 ## 2. Task 1 – Thiết kế và chạy test có AI hỗ trợ (Load 30đ · Stress 20đ · Spike 20đ)
 
