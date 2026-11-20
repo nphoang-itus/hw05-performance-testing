@@ -356,7 +356,144 @@ Nhũng mục nào bạn có thể quyết định thì hãy quyết định cho 
 - **Output (verbatim, text only):**
 ````text
 Tôi sẽ chốt các mục quyết định được. Trước hết chạy vài thí nghiệm nhanh để quyết định dựa trên số đo (keep-alive, biểu đồ trong report) và thử đọc nốt các tài liệu còn thiếu.
+
+Tôi đã chốt các mục còn lại và ghi vào `docs/test-design.md` (19 quyết định, kèm lý do và phương án đã loại). Commit `a0da24c`, chưa push. Các tham số mới chỉ là giá trị khởi đầu, chưa chạy thử trên backend.
+
+## Các quyết định chính
+- **Mô hình tải:** dùng Standard Thread Group (closed model) cho cả bốn plan.
+  - Đề yêu cầu chọn số thread, think time, ramp-up.
+  - Không cần cài plugin nên ai chạy lại cũng được.
+  - Open Model Thread Group không dùng làm chính. Hạn chế coordinated omission sẽ được ghi vào báo cáo.
+- **Workflow:** 7 request mỗi iteration: login, 2 lần (search rồi xem chi tiết), add cart, checkout. Login ở mỗi iteration để tránh lỗi CSV lệch với JWT.
+- **Tham số khởi đầu:**
+
+| Plan | Cấu hình |
+|---|---|
+| Load | 100 thread, ramp 60 s, giữ 5 phút, think time 1–3 s (≈ 50 req/s theo Little's Law) |
+| Stress | tăng đều tới 600 thread trong 10 phút, think time 0.1–0.4 s, kèm nhóm 20 thread "canary" đo hồi phục |
+| Spike | nền 50 thread, vọt thêm 500 thread trong 10 s, giữ 2 phút |
+| Endurance | 12 phút ở 70% RPS ổn định tối đa tìm được từ Stress |
+
+- **Listener:** Summary Report (Load), Aggregate Report (Stress), View Results Tree chỉ log lỗi (Spike). Chạy đo bằng CLI cạnh Activity Monitor, rồi mở file kết quả trong JMeter GUI để chụp đúng 3 loại listener bằng dữ liệu thật.
+- **Dữ liệu:** 2,000 user, 20 user riêng cho lockout, 500 sản phẩm, chia thành 3 file CSV theo 3 nhóm endpoint. Vì backend xoá dữ liệu mỗi lần restart, phải **seed lại trước mỗi lần chạy**.
+- **Lockout:** mỗi plan có một nhóm 5 thread "lockout probe" dùng user riêng, kiểm tra lần sai thứ 3 và lần đúng ngay sau đều trả 403. Luồng chính không bao giờ nhập sai mật khẩu.
+- **SLO:** p95 < 500 ms, lỗi < 1%, CPU `node` < 80%, RSS < 300 MB. Chỉ phán PASS/FAIL ở Load.
+- **Tên file:** ngày `20261120` cho cả bốn plan (ngày tạo plan).
+- **Chạy thăm dò Stress trước** khi chốt số thread, vì chưa biết điểm gãy của máy này.
+
+## Phát hiện thêm khi đọc nốt file pptx
+- Số liệu k6 trong pptx **khác** báo cáo docx của cùng nhóm (ví dụ Spike: 40,916 request và lỗi 0.22% so với 59,954 request và lỗi 0%). Không nên dùng số nào làm sự thật.
+- Cùng con số lỗi JMeter 12.85% được giải thích hai cách khác nhau: cạn cổng tạm (docx) và nghẽn khoá ghi SQLite (pptx). Cả hai chưa có bằng chứng.
+- Họ có kết quả Stress JMeter 50→300 thread không think time: bão hoà khoảng 86 req/s, p95 từ 529 ms lên 3,662 ms. Little's Law khớp với số này (300 / 86 ≈ 3.5 s). Vì vậy Stress của bạn có thể gãy ở mức throughput thấp hơn nhiều so với tôi dự đoán ban đầu, và lý do chạy thăm dò là ở đây.
+- File Refs vẫn không đọc được, tôi bỏ qua.
+
+## Cần bạn xem lại
+Tôi chưa thể chạy thử các con số trên, nên bạn nên duyệt D2, D5, D8 và D13 (tên file theo ngày tạo plan). Nếu muốn đổi sang ngày chạy thì dùng `git mv`.
+
+Bước tiếp theo là 2.1: viết script seed và sinh 4 file CSV, `prepare-run.sh`, rồi để AI sinh bản nháp `.jmx` đầu tiên (lưu lại để đối chiếu lỗi). Bạn muốn tôi bắt đầu từ script seed không?
 ````
 - **Files written/edited by AI:** `docs/test-design.md`
+
+---
+
+### #9 — 2026-11-20 22:36 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+<system-reminder>
+<tools-used-before-summary>Bash, Read, Write</tools-used-before-summary>
+</system-reminder>
+Summary:
+1. Primary Request and Intent:
+   The user (Nguyễn Phúc Hoàng, 23120264, CQ2023/3, GitHub `nphoang-itus`) is doing HCMUS Software Testing HW05 – Performance Testing (individual; JMeter default; SUT = EShop backend at `../eshop-sut-fithcmus`, port 3000). Requests so far, in order: (1) summarise the task list from the assignment PDF; (2) write it into `CHECKLIST.md`, pull student info from earlier HWs, and propose backend endpoints from the SUT; (3) choose endpoint option A and set up folder + public GitHub repo; (4) perform CHECKLIST §1 (install tools, run backend, smoke test); (5) give a short message for teammates describing chosen endpoints; (6) consolidate slides + seminar Group07 knowledge into ONE file; (7) review/correct that file for accuracy, optimisation and completeness; (8) **latest**: "Nhũng mục nào bạn có thể quyết định thì hãy quyết định cho tôi, chọn phương án ổn nhất. Các phần xác nhận tôi đã thực hiện xác nhận" — decide the open design items (knowledge-base §12) on the user's behalf with the best option; the user has already done the confirmation-type items (e.g. telling the team about option A). Next planned phase is CHECKLIST §2.1 (test-plan design), done AI-first step by step.
+
+2. Key Technical Concepts:
+   - Performance test types (Load, Stress, Spike, Soak/Endurance, Breakpoint…); p50/p95/p99, throughput, goodput, SLI/SLO/SLA, error budget, think time, VU, open vs closed model, coordinated omission.
+   - Little's Law: throughput ≈ N/(R+Z) (50 VU, Z≈2s → ≈25 req/s matches seminar 24.75); stress needs low think time or arrival-rate, otherwise thousands of threads.
+   - JMeter 5.6.3 (brew, Java 26): CLI `jmeter -n -t plan.jmx -l results.jtl -e -o <new/empty dir>`; `.jtl` CSV columns timeStamp…Connect; `statistics.json` (pct1/2/3 = p90/p95/p99, errorPct, throughput); dashboard charts incl. Active Threads Over Time / Time Vs Threads; summariser prints every 30 s; Plugins Manager jar present (`jmeter-plugins-manager-1.9.jar`) but Ultimate/Stepping Thread Group plugins not installed; Open Model Thread Group built in (`rate(a) random_arrivals(T) rate(b)` = linear ramp a→b over T; `rate(b) random_arrivals(T)` = hold).
+   - JMeter design pitfalls: CSV Data Set Config advances a row per iteration (mismatch with JWT if login once), JSON Extractor for token, content assertions, "Start Next Thread Loop" on login failure, Throughput Controller modes, View Results Tree memory, JSR223 over BeanShell.
+   - SUT facts ([SUT]/[Đã chạy]): Node/Express 5 + SQLite single shared connection, no index (except PKs, coupons.code UNIQUE), `users.email` NOT unique (dup register → 200), login does full-table scan by email, login wrong attempts +2 → lock from 2nd wrong, lock lasts ~180 s (measured 171–181 s; spec says 3 attempts/30 s), correct login resets counter, locked user gets 403 even with correct password, plaintext passwords (no bcrypt), JWT no expiry, `GET /api/products/:id` unknown → 200 `{}`, even ids return price as string, search is string-concatenated LIKE (500 HTML on `'`), cart in RAM (`userCarts`, no dedupe, not cleared), checkout trusts client `total_amount` and ignores cart, `my-orders` unindexed, backend reseeds DB (users/products/orders) on every start. Seed: 2 users, 5 products, 3 categories. Smoke test ~0.4–1.8 ms/request.
+   - Resource monitoring commands on macOS: `lsof -tiTCP:3000 -sTCP:LISTEN`, `ps -o rss= -p PID`, `top -pid PID -l N -s 1 -stats pid,command,cpu,mem,rsize,threads`; also monitor `java` (JMeter) CPU. Ephemeral ports 49152–65535, `net.inet.tcp.msl`=15000.
+   - Seminar Group07 (k6/JMeter/Locust on EShop): workload 70/25/5, 50 VU baseline, 500 VU spike, 30-min endurance, SLO p95<500ms/error<1%/20–40 req/s; contains errors (bcrypt claim, JMeter p95<p90, k6 vs JMeter divergence, CSV/JWT mismatch). pptx adds JMeter Stress 50→150→300 VUs (1,000 users/3,000 products): p95 529→3,662 ms, throughput saturated ~78→86 RPS, 0% error; JMeter baseline fired without think time (153.84 RPS, 12.85% error).
+   - AI-first audit workflow (CLAUDE.md, scripts/ailog.py, audit report per prompt), Agent Skill design idea (generate .jmx by script, validate, run wrapper, pandas `.jtl` analyzer), CI model (path filter/test impact analysis, PR smoke, nightly full, p95 regression gate from statistics.json, mermaid flowchart draft).
+
+3. Files and Code Sections:
+   - `/Users/nphoang/Developer/hcmus/software-testing/HW05-Performance-Testing/` (git repo, branch main, remote https://github.com/nphoang-itus/hw05-performance-testing; commits: dd298a1 scaffold, 11cf673 tools+smoke, 6197332 audit row 5, 1f217f3 knowledge base, 68f703c knowledge-base review; last 3 not pushed)
+   - `CHECKLIST.md`: full checklist; §0 personal info table (repo link, tools filled in), §1 ticked (JMeter, htop/fastfetch, repo, endpoints chosen=A, smoke test, reseed note).
+   - `CLAUDE.md`: project rules (Vietnamese replies, mandatory per-prompt AI audit via `python3 scripts/ailog.py` + audit row + §4 stats + commit without push, plan naming `23120264_{Load|Stress|Spike}_{YYYYMMDD}.jmx`, no fabricated results, no SUT edits, restart via scripts/start-sut.sh, option A workflow).
+   - `README.md`: info, layout table, test-summary TODO, self-assessment table.
+   - Folder layout: `testplans/`, `data/`, `results/{load,stress,spike,endurance}/`, `evidence/{screenshots,hardware}/`, `docs/`, `docs/ai/`, `docs/analysis/`, `scripts/`, `.claude/skills/perf-testing/` (all with .gitkeep where empty).
+   - `scripts/`: `ailog.py` (rebuilds docs/ai/prompt-log.md), `md2pdf.sh`, `gen-commit-log.sh`, `make-zip.sh` (23120264_HW05_AI_Performance_<grade>.zip), `start-sut.sh` (kills/restarts `node server.js`, logs to /tmp/eshop-backend.log, curl check), `smoke-test.sh` (login/products/cart/checkout/lockout checks).
+   - `docs/analysis/smoke-test.txt`: smoke output (lockout on 3rd attempt, unknown product 200 `{}`, checkout 401 without token).
+   - `docs/endpoint-proposal.md`: endpoint candidates by group (auth/read/transactional), option A/B/C; register row corrected to say no UNIQUE on email, duplicate returns 200.
+   - `docs/knowledge-base.md`: consolidated knowledge (sections 0–12 + Appendix A glossary, Appendix B corrections), source tags `[Slide] [Seminar] [SUT] [Đã chạy] [Claude]`. §12 currently lists 7 open decisions (Thread Group choice, CSV accounts, KeepAlive/Connect measurement, listeners, stress pressure, team confirmation, read pptx/Refs). §5.3 item 8 and §5.1 say seminar "chưa tìm ra điểm vỡ" — now partly outdated given pptx JMeter Stress result.
+   - `docs/ai-audit-report.md`: audit table rows 1–7 and §4 stats (7 total: 0 VALID, 1 INVALID, 3 INCOMPLETE, 3 PENDING); row 8 for the current turn still to add.
+   - `docs/ai/prompt-log.md` (auto-generated), `docs/ai/chore-turns.md`, `docs/report.md` (template), `docs/ai-critique.md` (TODO, student writes), `docs/HW05-assignment.pdf`.
+   - Scratchpad verification files (not in repo): `.../scratchpad/verify/mini.jmx` (minimal 5-thread plan, GET /api/categories), `om.jmx` (Open Model test), `lock.sh/lock.out`, `pptx.txt`.
+
+4. Errors and fixes:
+   - Claimed "JMeter has no Plugins Manager" (only looked at first 10 files of lib/ext) → verified jar `jmeter-plugins-manager-1.9.jar` exists; corrected in knowledge-base + Appendix B.
+   - Claimed duplicate register would 500 (endpoint-proposal.md) → schema shows `email TEXT` without UNIQUE; test returned 200; corrected both files.
+   - Advised "enable Use KeepAlive" to avoid port exhaustion → measured 39–56 of 200 samples still had Connect>0 even with `httpclient.reset_state_on_thread_group_iteration=false` (46, 43); cause unresolved; decision: measure in real runs.
+   - zsh `echo ======` error in a Bash command (harmless); `sleep 45` chain was blocked by the tool (used background process/inspect later).
+   - Section numbering duplicates (1.6/1.7 twice) fixed in knowledge-base.
+   - Audit row 7 verdict labelled INVALID(previous version)→corrected to honestly record Claude's own earlier errors.
+   - No user corrections/complaints were given.
+
+5. Problem Solving:
+   - Verified many `[Claude]` claims by running real commands; established JMeter CLI works, Open Model TG available, lockout ≈180 s, email not unique.
+   - Reasoned toward decisions for the open items (see Pending Tasks). Unresolved: root cause of residual new-connection rate; real knee/capacity of backend (to be found by an exploratory probe run); Refs PDF unreadable (skip).
+
+6. All user messages:
+   - "Hiện tôi đang làm HW05 Performance Testing, đọc @"2026.HW05.Performance Testing_En.pdf" và tổng hợp những danh sách task cần làm. sau khi có context tôi sẽ yêu cầu bạn setup folder để bắt đầu làm từng task 1"
+   - "tổng hợp vào file CHECKLIST.md, sau đó tôi sẽ yêu cầu bạn làm từng phần. trước tiên repo SUT nằm ở "/Users/nphoang/Developer/hcmus/software-testing/eshop-sut-fithcmus". Hiện có các homework khác nằm ở "/Users/nphoang/Developer/hcmus/software-testing", hãy đọc và lấy các thông tin cần thiết cho các phần mà bạn cần như MSSV, họ tên,... Ngoài ra, vào SUT và đề xuất những Backend API endpoint phù hợp với Performance Testing để tôi chọn và báo cho team"
+   - "Ok chọn phương án A. bây giờ hãy setup folder và tạo repo push lên github cho tôi"
+   - "Bây giờ tôi thực hiện mục 1 Chuẩn bị trong @CHECKLIST.md, thựuc hiện setup những thứ đó cho tôi"
+   - "Cho tôi mô tả ngắn gọn những phần đã chọn để tôi báo cho thành viên nhóm để tránh chọn trùng"
+   - "OK giờ qua bước 2.1, tuy nhiên trước khi thực hiện tôi muốn bạn tổng hợp những kỹ thuật, kiến thức hay mà bạn có và những tài liệu mà thầy tôi dạy nằm ở "'/Users/nphoang/Library/CloudStorage/GoogleDrive-nphuchoang.itus@gmail.com/.shortcut-targets-by-id/16h7U2cdbwjxFCW7AxqlC-9wVjBHXrpBm/CSC13003-CQ-Software Testing-CT4-VN/Slides'". Ngoài ra có kiến thức seminar ở '/Users/nphoang/Library/CloudStorage/GoogleDrive-nphuchoang.itus@gmail.com/My Drive/HCMUS/26-27/software-testing/seminar/Group07-PerformanceTesting'. Hãy tổng hợp nội dung vào 1 file duy nhất đi"
+   - "Thực hiện review lại @docs/knowledge-base.md xem có sửa/bổ sung được những kiến thức nào không? đảm bảo nội dung cuối phải chính xác, tối ưu và đầy đủ"
+   - "Nhũng mục nào bạn có thể quyết định thì hãy quyết định cho tôi, chọn phương án ổn nhất. Các phần xác nhận tôi đã thực hiện xác nhận"
+
+7. Pending Tasks:
+   - Record the decisions for the open items (knowledge-base §12) — most likely in a new `docs/test-design.md` plus updating §12 of `docs/knowledge-base.md` (and correct the "chưa tìm ra điểm vỡ" statements using pptx JMeter Stress data; mention pptx now read, Refs PDF skipped), update CHECKLIST, then: `python3 scripts/ailog.py`, add audit row 8 + refresh §4 stats, commit (do not push unless asked). Reply in Vietnamese.
+   - Decisions I planned (to present to the user): standard Thread Groups for all plans (Load ~100 threads, ramp 60 s, hold 300 s, think 1–3 s; Stress single group climbing to ~1500 threads over ~5 min with think ~0.1–0.4 s, tune after exploratory probe; Spike = baseline 50 threads + spike group ~800 threads, startup delay 60 s, ramp 5 s, hold 120 s, think 0.3–0.8 s; Endurance ~12 min at ~70% of knee, file `23120264_Endurance_<date>.jmx`); Open Model TG as optional bonus; 2,000 users in `data/users.csv`, +200 products, `keywords.csv`, `products.csv`, `checkout.csv`; login every iteration; workflow of 7 requests (login, search, detail, search, detail, cart, checkout); listeners Load=Summary Report, Stress=Aggregate Report, Spike=View Results Tree (errors only, saved to file), Endurance=Summary Report; official runs in CLI + HTML report, listener files reopened in GUI for screenshots, terminal summariser + Activity Monitor in same frame for video; SLO p95<500 ms, error<1%, node CPU<80%, RSS<300 MB; restart + reseed (users/products) before every run via a prepare script; JVM_ARGS "-Xms1g -Xmx4g"; filename date 20261120; record Connect>0 ratio and TIME_WAIT count during runs; skip unreadable Refs PDF.
+   - Subsequent step after decisions: CHECKLIST §2.1 test-plan design (seed scripts, CSVs, .jmx generation, review, human-review notes), still AI-first step by step.
+
+8. Current Work:
+   Immediately before the summary request I was finishing the investigation needed to decide the open items for the user's latest message: I ran the keep-alive experiments (no flag fixes it), confirmed JMeter dashboard chart names, read `PerformanceTesting.pptx` via pandoc (extracting the JMeter Stress 50→150→300 VUs results, lessons learned, and workload explanation), and confirmed the Refs PDF is still unreadable. I had not yet written any decision file; no edits were made in this turn beyond experiments in the scratchpad. The decisions listed in Pending Tasks were my reasoned conclusions, ready to be written down.
+
+9. Optional Next Step:
+   Write the decisions into `docs/test-design.md` (and update `docs/knowledge-base.md` §12 + the outdated seminar statements, CHECKLIST, audit row 8 via `python3 scripts/ailog.py`, commit without pushing), then report to the user in Vietnamese which items were decided and why. This directly follows the user's last message: "Nhũng mục nào bạn có thể quyết định thì hãy quyết định cho tôi, chọn phương án ổn nhất. Các phần xác nhận tôi đã thực hiện xác nhận".
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /Users/nphoang/.claude/projects/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+````
+- **Output (verbatim, text only):**
+````text
+Seed chạy được (4 giây). Giờ kiểm tra CSV và xác nhận lại contract thật của `cart`/`checkout` trong `server.js` trước khi sinh `.jmx`.
+
+Hành vi khớp D12: sai lần 1 và 2 trả 401 (lần 2 mới đặt khoá), lần 3 và lần đúng sau đó trả 403. Giờ viết script sinh `.jmx`.
+
+Bản nháp đầu đã lưu vào `docs/ai/drafts/` trước khi sửa. Giờ chạy smoke test thật bằng Load plan thu nhỏ (2 thread, 40 s) để xem plan có chạy đúng không.
+````
+- **Files written/edited by AI:** `scripts/seed_data.py`, `scripts/gen_jmx.py`
+
+---
+
+### #10 — 2026-11-20 22:49 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ok duyệt, bạn có thể làm 2.1
+````
+- **Output (verbatim, text only):**
+````text
+Bắt đầu 2.1: trước hết dựng dữ liệu (seed + CSV), rồi sinh test plan theo từng bước, sau đó rà soát và sửa. Đầu tiên là script seed.
+````
+- **Files written/edited by AI:** `scripts/seed_data.py`
 
 ---

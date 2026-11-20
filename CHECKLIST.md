@@ -38,13 +38,13 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 ## 2. Task 1 – Thiết kế và chạy test có AI hỗ trợ (Load 30đ · Stress 20đ · Spike 20đ)
 
 ### 2.1 Thiết kế
-- [ ] Làm việc với AI **từng bước** (phân tích workflow → chọn tham số → sinh plan → review), không dùng một prompt chung chung.
-- [ ] 3 test plan (Load, Stress, Spike) cùng **một workflow end-to-end**, phủ đủ 3 nhóm endpoint: **auth-heavy**, **read-heavy**, **transactional**.
-- [ ] AI giúp chọn tham số thực tế (think-time, ramp-up, số thread/VU) cho từng kịch bản, và giải thích ngắn gọn workflow phủ từng nhóm endpoint thế nào.
-- [ ] **Data-driven bằng CSV** (credentials, product ID, order payload), dùng một hoặc nhiều file.
-- [ ] **3 loại listener/report khác nhau**, không lặp giữa 3 plan (ví dụ View Results Tree, Summary Report, Aggregate Report).
-- [ ] Đặt tên đúng `{StudentID}_{ScenarioType}_{YYYYMMDD}`.
-- [ ] **Human review:** ghi lại AI sai hoặc thiếu gì (ramp-up/think-time phi thực tế, thread count sai, assertion yếu, thiếu xử lý lockout…) và giải thích **vì sao** (chất lượng prompt, giới hạn model hay đặc thù endpoint).
+- [x] Làm việc với AI **từng bước** (phân tích workflow → chọn tham số → sinh plan → review), không dùng một prompt chung chung.
+- [x] 3 test plan (Load, Stress, Spike) cùng **một workflow end-to-end**, phủ đủ 3 nhóm endpoint: **auth-heavy**, **read-heavy**, **transactional**.
+- [x] AI giúp chọn tham số thực tế (think-time, ramp-up, số thread/VU) cho từng kịch bản, và giải thích ngắn gọn workflow phủ từng nhóm endpoint thế nào.
+- [x] **Data-driven bằng CSV** (credentials, product ID, order payload), dùng một hoặc nhiều file.
+- [x] **3 loại listener/report khác nhau**, không lặp giữa 3 plan (ví dụ View Results Tree, Summary Report, Aggregate Report).
+- [x] Đặt tên đúng `{StudentID}_{ScenarioType}_{YYYYMMDD}`.
+- [ ] **Human review** (Claude đã ghi phần mình phát hiện ở `docs/analysis/plan-review.md`; bạn cần tự mở plan trong GUI và viết lại bằng lời của mình): ghi lại AI sai hoặc thiếu gì (ramp-up/think-time phi thực tế, thread count sai, assertion yếu, thiếu xử lý lockout…) và giải thích **vì sao** (chất lượng prompt, giới hạn model hay đặc thù endpoint).
 
 ### 2.2 Chạy và thu bằng chứng (mỗi scenario)
 - [ ] Load: chạy xong, có `.jtl` thô và thư mục HTML report.

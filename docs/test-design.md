@@ -99,3 +99,16 @@ Sản phẩm seed: 5 sản phẩm có sẵn + **500 sản phẩm** thêm bằng 
 2. Bản nháp `.jmx` đầu tiên do AI sinh (lưu `docs/ai/drafts/`), rồi rà soát và sửa. Ghi lại AI sai gì.
 3. Smoke test 1 thread cho cả 7 request, rồi mới tới thăm dò Stress (D15).
 4. Chạy chính thức theo thứ tự Load → Spike → Stress → Endurance.
+
+## 7. Điều chỉnh khi hiện thực hoá (2.1, 20/11/2026)
+
+Các thay đổi nhỏ so với bảng quyết định, phát sinh khi dựng và chạy thử plan. Chi tiết lỗi: `docs/analysis/plan-review.md`.
+
+| Mục | Điều chỉnh | Lý do |
+|---|---|---|
+| D4 / lỗi login | Bỏ qua 6 request sau bằng **If Controller** (`${JMeterThread.last_sample_ok}`) thay vì `Start Next Thread Loop` | Chỉ phản ứng với lỗi login, không làm iteration kết thúc sớm vì lỗi ở các bước sau. Thread Group để `continue`. Đã chạy thử âm |
+| D8 | Summary Report và Aggregate Report **không ghi file riêng** (đọc lại từ `.jtl` chính bằng nút Browse trong GUI). Chỉ View Results Tree (Spike) ghi file lỗi riêng qua `-Jvrt_file=<path>` | Hai listener kia sẽ ghi trùng đúng dữ liệu của `-l`, tốn I/O ở tải cao mà không thêm thông tin |
+| D12 | Lockout probe có `duration` mặc định 120 s (chỉ để thoả ràng buộc của JMeter), thread vẫn dừng sau 1 loop | Lỗi #2 trong plan-review |
+| D14 | Plan sinh bằng `scripts/gen_jmx.py`; mọi số liệu chỉnh được qua `-J` (`threads`, `ramp`, `duration`, `think_min`, `think_range`, `canary_*`, `base_threads`, `spike_*`, `lockout_*`, `host`, `port`, `datadir`, `vrt_file`) | Smoke test và chạy thăm dò không phải sửa file. Đã lưu bản nháp đầu ở `docs/ai/drafts/` |
+| Chạy | Khi thử nhanh, nhớ đặt `-Jlockout_delay` nhỏ: JMeter chờ mọi Thread Group xong, kể cả nhóm đang đợi delay (mặc định Load 30 s, Stress 300 s, Spike 30 s) | Lỗi #3 trong plan-review |
+
