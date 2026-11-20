@@ -23,7 +23,7 @@ Căn cứ: đọc `eshop-sut-fithcmus/backend/server.js` và `database.js`, khô
 | Endpoint | Vì sao phù hợp | Lưu ý khi test |
 |---|---|---|
 | `POST /api/login` ⭐ | Mỗi request: 1 `SELECT` + (đúng) 1 `UPDATE` reset attempts + ký JWT; sai thì `UPDATE` tăng attempts. Có ghi DB trên đường đăng nhập, dễ chạm giới hạn SQLite. Có hành vi lockout nên bài yêu cầu xử lý rõ. | Dùng nhiều user trong CSV. Mỗi user chỉ đăng nhập đúng. Nếu cố ý test lockout thì dùng user riêng, nhớ restart backend để reset. |
-| `POST /api/register` | Ghi DB, cần email duy nhất (INSERT lỗi 500 nếu trùng). | Dùng `${__UUID}` hoặc CSV sinh sẵn. Dùng làm bước chuẩn bị data hơn là kịch bản chính. |
+| `POST /api/register` | Ghi DB. Bảng `users` không có ràng buộc UNIQUE trên `email`, đăng ký trùng email vẫn trả 200 (đã chạy thử). | Dùng `${__UUID}` hoặc CSV sinh sẵn. Dùng làm bước chuẩn bị data hơn là kịch bản chính. |
 | `GET /api/users/me` | `SELECT *` theo `id` trong JWT, dùng để kiểm tra token sau login. | Nhẹ, nên đặt như bước phụ sau login. |
 
 ### Read-heavy

@@ -257,6 +257,63 @@ OK giờ qua bước 2.1, tuy nhiên trước khi thực hiện tôi muốn bạ
 Đã đọc xong slide chính (Performance & Stress). Tôi đọc tiếp slide S11.2, slide CI/CD và báo cáo seminar.
 
 Đang đọc phần JMeter và phần AI/bottleneck của báo cáo seminar, những phần liên quan nhất đến bài này.
+
+Đang thêm dòng audit cho lượt này rồi commit.
+
+Tôi đã gộp mọi thứ vào một file: `docs/knowledge-base.md`, commit `1f217f3`, chưa push.
+
+## Nguồn đã đọc
+- **Slide chính** (Performance & Stress Testing AI-First, 51 slide) và bài giảng nền S11.2: đọc đủ.
+- **Slide CI/CD** (seminar T07 và bản demo): đọc đủ, dùng cho Task 3.
+- **Báo cáo seminar Group07**: đọc phần k6, JMeter, so sánh, bottleneck và AI. Phần Locust chỉ lướt.
+- **Chưa đọc:**
+  - `PerformanceTesting.pptx`.
+  - File `Refs/Performance-Stress-Automation-Regresstion Testing.pdf`, vì `pdftotext` báo file lỗi.
+  - `AI-Coding-Methodologies`, chỉ lướt từ khoá.
+
+## Nội dung file
+Mỗi mục gắn nhãn nguồn: `[Slide]`, `[Seminar]`, `[SUT]` (đọc source hoặc chạy thật), `[Claude]` (kiến thức chung của tôi, chưa kiểm chứng).
+1. Khái niệm, metric, 10 loại test, quy trình, bẫy làm kết quả sai.
+2. Kỹ thuật JMeter: CSV Data Set Config, JSON Extractor, assertion, chạy non-GUI với `-n -t -l -e -o`, cách đọc cột `.jtl`.
+3. Seminar đã làm gì trên EShop và kết quả của họ.
+4. Ràng buộc của SUT khi thiết kế test.
+5. Thông số khởi đầu cho Load, Stress, Spike, Endurance (mới là gợi ý, chưa chốt).
+6. Gợi ý cho Task 2: các kiểu AI hay đọc sai log, và bảng đánh giá đề xuất tối ưu là khả thi hay hallucinated.
+7. Gợi ý cho Task 3: pipeline CI, phát hiện hồi quy p95, trade-off.
+8. Danh sách việc cần quyết định trước bước 2.1.
+
+## Điểm đáng chú ý
+- **Seminar có chỗ sai so với source:**
+  - Họ giải thích độ trễ login do bcrypt, nhưng code so sánh mật khẩu plaintext.
+  - Họ nói có "bộ nhớ đệm", nhưng backend không có cache.
+  - Bảng JMeter của họ ghi p90 = 7 ms mà p95 = 4 ms, điều này không thể xảy ra.
+  - k6 báo lỗi 0% còn JMeter báo 12.85–77.96%, nhưng họ vẫn kết luận PASS 5/5.
+  - Họ không test lockout.
+
+  Đây là chất liệu tốt cho Task 2, nhưng đừng trích số của họ làm kết quả của bạn.
+- **Seminar chưa tìm ra điểm vỡ.** Backend chỉ tốn 1–5 ms mỗi request, nên plan Stress của bạn cần vượt xa mức 500 VU của họ.
+- **JMeter brew không có Plugins Manager.** Spike cần Ultimate hoặc Stepping Thread Group, nên bạn phải cài plugin hoặc dùng nhiều Thread Group với startup delay.
+- **Backend dùng một connection SQLite duy nhất**, không index, không WAL. Vì vậy đề xuất "connection pool" khả năng cao là hallucinated, còn index cho `orders(user_id)` và WAL thì khả thi. Đây là phân tích sơ bộ, cần đối chiếu với số liệu thật.
+
+Mục 9 của file có 7 việc cần quyết định trước 2.1. Quan trọng nhất là chọn plugin cho Spike và Stress, và số tài khoản CSV (cần ít nhất bằng số thread cao nhất). Bạn muốn chốt hai việc đó rồi bắt đầu 2.1 bằng script tạo user và dữ liệu CSV không?
+````
+- **Files written/edited by AI:** `docs/knowledge-base.md`
+
+---
+
+### #7 — 2026-11-20 22:06 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+Thực hiện review lại @docs/knowledge-base.md xem có sửa/bổ sung được những kiến thức nào không? đảm bảo nội dung cuối phải chính xác, tối ưu và đầy đủ
+````
+- **Output (verbatim, text only):**
+````text
+Tôi sẽ review kỹ. Trước hết kiểm chứng các nhận định `[Claude]` còn lại bằng lệnh thật (JMeter CLI, plugin, schema SQLite, thời gian khoá), rồi mới sửa file.
+
+Chờ kết quả đo lockout trong nền, tôi viết lại file với các sửa lỗi đã tìm ra.
+
+Đo xong: khoá kéo dài đúng ~180 giây. Cập nhật file với kết quả và sửa lỗi sai tương ứng trong `endpoint-proposal.md`.
 ````
 - **Files written/edited by AI:** `docs/knowledge-base.md`
 
