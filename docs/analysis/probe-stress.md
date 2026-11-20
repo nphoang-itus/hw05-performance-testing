@@ -40,7 +40,7 @@ Kiểm tra bằng Little's Law ở đỉnh: 3,000 thread / 9,000 req/s ≈ 0.33 
 - **RSS của `node`** tăng từ 136 lên 263 MB trong 8 phút dưới tải (giỏ hàng nằm trong RAM, bảng `orders` lớn dần), sát ngưỡng 300 MB đã đặt ở D7. Cần xem ở Endurance. Lưu ý macOS nén bộ nhớ nên RSS dao động, nên monitor ghi cả `top` và `ps`.
 - Thay đổi so với ghi nhận cũ (D17): ở tải duy trì, chỉ 0.1–0.9% mẫu mở kết nối mới và `TIME_WAIT` bằng 0. Con số 20–28% đo trước đây xảy ra ở các lần chạy nhỏ vài giây (thread liên tục khởi động), nên không đại diện cho tải thật.
 
-## 4. Hệ quả cho thiết kế (đề xuất, chờ bạn duyệt)
+## 4. Hệ quả cho thiết kế (đã duyệt)
 
 | Plan | Hiện tại (D3/D5/§3) | Vấn đề | Đề xuất |
 |---|---|---|---|
@@ -49,4 +49,4 @@ Kiểm tra bằng Little's Law ở đỉnh: 3,000 thread / 9,000 req/s ≈ 0.33 
 | **Endurance** | tải ≈ 70% max stable, think 1–3 s | Với think 1–3 s, 4,800 req/s cần ~9,600 thread: không khả thi | Dùng think 0.1–0.4 s. "Max stable" = ~6,800 req/s (trước knee), 70% ≈ 4,800 req/s ≈ **1,200 thread**, ramp 60 s, giữ **12 phút** |
 | **Load** | 100 thread, think 1–3 s (≈ 50 req/s) | Chỉ 0.5% công suất, sẽ pass tầm thường | Giữ 100 thread (khối lượng thực tế, gần SLO 20–40 req/s của seminar). Báo cáo nói rõ đây là tải "dự kiến", không phải tải tối đa |
 
-Chưa thay đổi `gen_jmx.py`, `test-design.md` §3 hay các `.jmx` cho đến khi bạn đồng ý.
+**Trạng thái:** đã được duyệt và áp dụng (`docs/test-design.md` §8, `gen_jmx.py` sinh lại các `.jmx`, thêm plan Endurance).

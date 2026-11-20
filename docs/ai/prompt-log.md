@@ -586,6 +586,64 @@ Probe 2 (3,000 thread) đang chạy nền, khoảng 9 phút. Tôi sẽ phân tí
 Probe 2 đã tìm ra knee. Tôi lưu bảng số liệu từng 30 s (nhỏ, đưa vào git được) trước khi viết kết luận.
 
 Viết kết luận probe và các đề xuất điều chỉnh thiết kế (những điều chỉnh làm đổi deliverable tôi để chờ bạn duyệt, không tự đổi plan).
+
+Tôi đọc lại và sửa hai chỗ diễn đạt chưa chính xác trong tài liệu (p95 ở giai đoạn tuyến tính không phải luôn 2 ms, và câu về các đợt chậm bị rối).
+
+Đã chạy thăm dò Stress hai lần, và kết quả khác xa dự đoán của tôi: backend nhanh hơn nhiều so với seminar. Cả hai lần đều 0% lỗi, SLO p95 < 500 ms không bị vi phạm ở mức nào. Đã commit `f445fd6`, chưa push.
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Thread | 0 → 600 | 0 → 3,000 (ramp 450 s) |
+| Tổng mẫu | 426,780 | 2,719,993 |
+| Throughput đỉnh | ≈ 2,340 req/s | ≈ 9,000 req/s (phẳng) |
+| p95 | 2 ms | 2–5 ms rồi 62–122 ms |
+| Lỗi | 0 | 0 |
+
+- **Knee ở khoảng 2,000 thread (~6,800 req/s):** p95 nhảy từ 5 ms lên 104 ms.
+- **Bão hoà sau đó:** từ khoảng 2,400 thread trở đi, thêm thread chỉ làm latency tăng, throughput đứng ở ~9,000 req/s. Little's Law khớp (3,000 / 9,000 ≈ 0.33 s mỗi chu kỳ).
+- **Hồi phục ngay:** nhóm canary 20 thread sau khi hạ tải đo p95 = 2 ms.
+- **"Điểm gãy" ở đây** là knee của latency và bình nguyên throughput, không phải vi phạm SLO. Báo cáo nên nói rõ như vậy.
+- **RSS `node` tăng** từ 136 lên 263 MB trong 8 phút, gần ngưỡng 300 MB đã đặt, nên Endurance sẽ cần theo dõi sát.
+- **Số `Connect > 0` cũ:** ở tải duy trì chỉ 0.1–0.9% mẫu mở kết nối mới và `TIME_WAIT` = 0. Con số 20–28% đo trước đây xuất phát từ các lần chạy nhỏ vài giây, không đại diện.
+
+## Chưa xác định
+- **Cái gì giới hạn 9,000 req/s:** `node` ở ~75% một core, JMeter ~100% một lõi trong 10 lõi. Có thể là event loop của `node`, JMeter hoặc loopback. Tôi chưa có bằng chứng để chọn.
+- **Các đợt chậm ngắn:** có vài đợt (max 217 ms đến 1.3 s) mà tải chưa giải thích được. Ở Run 1, mọi label cùng chậm một lúc, giống GC hoặc hệ điều hành hơn là lỗi endpoint. Chưa kiểm chứng.
+- **Điều kiện gây lỗi:** trong giới hạn của một máy, 3,000 thread vẫn chưa làm backend trả lỗi.
+
+## Tham số hiện tại cần đổi
+Các plan hiện tại quá nhẹ so với công suất thực của backend. Đề xuất, **chưa áp dụng vào plan** vì làm đổi deliverable:
+- **Stress:** 3,000 thread, ramp 600 s. Bản 600 thread chỉ đi hết ~7% công suất.
+- **Spike:** giữ nền 50 thread, burst 2,500 thread với think 0.1–0.4 s trong 10 s. Bản 500 thread với think 1–3 s chỉ thêm ~250 req/s (~3% công suất), gần như chắc chắn không thấy gì.
+- **Endurance:** think 0.1–0.4 s, khoảng 1,200 thread (~70% của ~6,800 req/s), 12 phút. Với think 1–3 s thì cần ~9,600 thread, không khả thi.
+- **Load:** giữ 100 thread vì gần SLO 20–40 req/s của seminar. Báo cáo cần nói rõ đây là tải dự kiến, không phải tải tối đa.
+
+Bạn duyệt các đề xuất này (hoặc sửa số) thì tôi cập nhật `gen_jmx.py`, `test-design.md` và sinh lại plan, thêm plan Endurance, rồi chạy chính thức Load → Spike → Stress → Endurance.
+
+Tôi cũng thêm `scripts/monitor.py` và `scripts/run-test.sh`. Lệnh sau sẽ restart, seed, chạy JMeter CLI kèm HTML report và ghi CPU/RSS mỗi giây, dùng lại được cho 2.2:
+
+```
+bash scripts/run-test.sh <plan.jmx> <thư mục> [-J...]
+```
+
+File `.jtl` thô của probe (62 MB và 400 MB) nằm ở `results/probe/`, đã loại khỏi git. Tóm tắt, bảng số liệu từng 30 s và phân tích nằm ở `docs/analysis/probe-stress.md`.
+````
+
+---
+
+### #14 — 2026-11-20 23:25 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ok duyệt nha
+````
+- **Output (verbatim, text only):**
+````text
+Áp dụng các đề xuất vào generator trước.
+
+Smoke test bản thu nhỏ cho plan Endurance mới và Spike đã đổi, để chắc chúng chạy được trước khi ghi vào thiết kế.
+
+Spike thu nhỏ có 2 lỗi, cần xem là gì trước khi coi plan là ổn.
 ````
 
 ---

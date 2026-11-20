@@ -23,7 +23,7 @@ Nhãn: `[Đã chạy]` = có kiểm chứng trên máy này, `[Claude]` = quyế
 | D13 | Tên và ngày | `23120264_Load_20261120.jmx`, `23120264_Stress_20261120.jmx`, `23120264_Spike_20261120.jmx`, và `23120264_Endurance_20261120.jmx`. Ngày = ngày tạo plan. Mỗi lần chạy lưu vào `results/<scenario>/run-<n>/` kèm `.jtl` và `report/`. | Khớp quy ước `{StudentID}_{ScenarioType}_{YYYYMMDD}`. | — | Muốn đổi sang ngày chạy (dùng `git mv`) |
 | D14 | Cách tạo plan | Tạo `.jmx` bằng **script Python sinh từ template**, rồi mở trong GUI để rà soát. **Lưu bản nháp đầu của AI** vào `docs/ai/drafts/` trước khi sửa. | Seminar cho thấy AI hay sai XML. Script tái dùng được cho Agent Skill. Bản nháp đầu là bằng chứng cho phần "AI sai ở đâu". | Soạn XML bằng tay | — |
 | D15 | Chạy thăm dò Stress | Trước khi chốt tham số Stress và Endurance, chạy **một lần thăm dò ngắn** (kết quả lưu `results/probe/`, không nộp như deliverable). | Chưa biết điểm gãy của máy này. Seminar thấy bão hoà khoảng 78–86 req/s ở 300 thread không think time, nhưng trên máy và dữ liệu khác. | Đoán số | — |
-| D16 | Endurance | **12 phút**, tải = **70% RPS ổn định tối đa** tìm được từ Stress. Số thread tính bằng Little's Law với think time 1–3 s. Thu RSS `node` mỗi giây. | Đề: 10–15 phút ở tải ổn định để tìm ngưỡng. 70% để quan sát drift mà không bị gãy ngay. | Tải bằng đúng ngưỡng | Drift quá nhỏ để nhìn thấy |
+| D16 | Endurance | **12 phút**, tải = **70% RPS ổn định tối đa** tìm được từ Stress. Think time **0.1–0.4 s** (1–3 s cần ~9,600 thread, không khả thi), khoảng 1,200 thread (xem §8). Thu RSS `node` mỗi giây. | Đề: 10–15 phút ở tải ổn định để tìm ngưỡng. 70% để quan sát drift mà không bị gãy ngay. | Tải bằng đúng ngưỡng | Drift quá nhỏ để nhìn thấy |
 | D17 | Giám sát kết nối | Trong lúc chạy, đo `Connect > 0` trong `.jtl` và số kết nối `TIME_WAIT` (`netstat -an \| grep -c TIME_WAIT`). Giữ cấu hình mặc định của HTTP sampler. | `[Đã chạy]` 20–28% mẫu mở kết nối mới ở cấu hình mặc định, và đổi `reset_state_on_thread_group_iteration` không làm hết. Chưa rõ nguyên nhân nên đo thay vì đoán. | Tắt/bật thuộc tính theo cảm tính | `TIME_WAIT` tiến gần 16k |
 | D18 | Báo cáo hạn chế | Báo cáo ghi rõ: JMeter và backend chạy **cùng một máy**, mô hình closed (coordinated omission), SUT reseed khi restart, dữ liệu tổng hợp. | Trung thực về giới hạn của phép đo (slide: "environment parity", "noise"). | — | — |
 | D19 | Đã bỏ | Đọc `Refs/Performance-Stress-Automation-Regresstion Testing.pdf` (file lỗi, thử lại vẫn không đọc được). Smoke test coupon, `apply-coupon`, `my-orders`, admin API không nằm trong phương án A. | Không đủ giá trị so với rủi ro mất thời gian. | — | Thầy yêu cầu |
@@ -52,13 +52,14 @@ Công thức kiểm tra nhanh: `req/s ≈ N / (R + Z)` với `R` là response ti
 |---|---|---|---|---|---|---|
 | **Load** | TG chính | 100 | 60 s | giữ 300 s (tổng 360 s) | 1–3 s | ≈ 100 / 2 ≈ **50 req/s** |
 | | Lockout probe | 5 | 1 s | 1 lần | — | — |
-| **Stress** | TG chính | **600** (tăng đều) | **600 s** | giữ 120 s ở đỉnh (tổng 720 s) | 0.1–0.4 s | đỉnh lý thuyết ≈ 600 / 0.25 ≈ 2,400 req/s. Máy sẽ bão hoà trước đó, đó chính là điểm cần tìm |
-| | Canary (đo hồi phục) | 20 | 1 s | bắt đầu ở 720 s, chạy 90 s | 1–3 s | ≈ 10 req/s, tải nhẹ nên latency nên về mức nền |
+| **Stress** | TG chính | **3,000** (tăng đều) | **600 s** | giữ 120 s ở đỉnh (tổng 720 s) | 0.1–0.4 s | probe: knee ≈ 2,000 thread (~6,800 req/s), bình nguyên ≈ 9,000 req/s. Đỉnh lý thuyết 3,000 / 0.25 ≈ 12,000 req/s vượt bình nguyên nên thấy được bão hoà |
+| | Canary (đo hồi phục) | 20 | 1 s | bắt đầu ở 720 s, chạy 90 s | 1–3 s | ≈ 10 req/s; probe cho p95 = 2 ms ngay sau khi hạ tải |
 | | Lockout probe | 5 | 1 s | 1 lần ở 300 s | — | — |
 | **Spike** | TG nền | 50 | 10 s | 330 s | 1–3 s | ≈ 25 req/s |
-| | TG spike | **500** | **10 s** | bắt đầu ở 60 s, giữ 120 s | 1–3 s | thêm ≈ 250 req/s (tổng ≈ 10× nền) |
+| | TG spike | **2,500** (think **0.1–0.4 s**) | **10 s** | bắt đầu ở 60 s, giữ 120 s | 0.1–0.4 s | tải đề nghị ≈ 10,000 req/s, vượt bình nguyên 9,000 req/s; baseline 50 thread vẫn think 1–3 s |
 | | Lockout probe | 5 | 1 s | 1 lần ở 30 s | — | — |
-| **Endurance** | TG chính | tính từ Stress (D16) | 60 s | 12 phút | 1–3 s | 70% RPS ổn định tối đa |
+| **Endurance** | TG chính | **1,200** | 60 s | giữ 12 phút (tổng 780 s) | 0.1–0.4 s | ≈ 70% của ~6,800 req/s (≈ 4,800 req/s) |
+| | Lockout probe | 5 | 1 s | 1 lần ở 60 s | — | — |
 
 Điều chỉnh sau khi thăm dò (D15):
 - Nếu Stress chưa gãy ở 600 thread thì tăng số thread hoặc giảm think time. Nếu gãy rất sớm (như seminar ở ~86 req/s) thì giảm số thread tối đa và kéo dài ramp để thấy điểm gãy rõ hơn.
@@ -111,4 +112,21 @@ Các thay đổi nhỏ so với bảng quyết định, phát sinh khi dựng v�
 | D12 | Lockout probe có `duration` mặc định 120 s (chỉ để thoả ràng buộc của JMeter), thread vẫn dừng sau 1 loop | Lỗi #2 trong plan-review |
 | D14 | Plan sinh bằng `scripts/gen_jmx.py`; mọi số liệu chỉnh được qua `-J` (`threads`, `ramp`, `duration`, `think_min`, `think_range`, `canary_*`, `base_threads`, `spike_*`, `lockout_*`, `host`, `port`, `datadir`, `vrt_file`) | Smoke test và chạy thăm dò không phải sửa file. Đã lưu bản nháp đầu ở `docs/ai/drafts/` |
 | Chạy | Khi thử nhanh, nhớ đặt `-Jlockout_delay` nhỏ: JMeter chờ mọi Thread Group xong, kể cả nhóm đang đợi delay (mặc định Load 30 s, Stress 300 s, Spike 30 s) | Lỗi #3 trong plan-review |
+
+## 8. Điều chỉnh sau thăm dò Stress (20/11/2026, đã duyệt)
+
+Căn cứ: `docs/analysis/probe-stress.md`. Backend nhanh hơn nhiều so với seminar (knee ≈ 2,000 thread, bình nguyên ≈ 9,000 req/s, 0 lỗi, p95 ≤ 122 ms), nên các số khởi đầu ở §3 quá nhẹ. Đã sửa `scripts/gen_jmx.py` và sinh lại plan:
+
+| Plan | Trước | Sau |
+|---|---|---|
+| Stress | 600 thread | **3,000 thread**, ramp 600 s, think 0.1–0.4 s |
+| Spike | burst 500 thread, think 1–3 s | burst **2,500 thread, think 0.1–0.4 s** (baseline 50 thread không đổi) |
+| Endurance | chưa có plan, think 1–3 s | plan mới: **1,200 thread**, ramp 60 s, giữ 12 phút, think 0.1–0.4 s, Summary Report |
+| Load | 100 thread | giữ nguyên; báo cáo nói rõ đây là tải dự kiến (≈ 50 req/s), không phải tải tối đa |
+
+Lưu ý còn mở:
+- "Điểm gãy" của Stress = knee của latency và bình nguyên throughput, không phải vi phạm SLO (p95 chưa bao giờ vượt 500 ms).
+- Chưa biết cái gì giới hạn 9,000 req/s (event loop `node`, JMeter hay loopback).
+- Lockout probe nhạy với vệ sinh chạy: tài khoản `lock0001…` vẫn bị khoá 180 s sau lần chạy trước, nên **phải restart backend giữa hai lần chạy** (D10). Khi smoke test hai plan liên tiếp mà không restart, probe báo 403 thay vì 401 (đã gặp).
+- Plan mới đã chạy thử bản thu nhỏ, chưa chạy tải thật.
 
