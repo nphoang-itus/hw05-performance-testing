@@ -3,7 +3,7 @@
 Student: Nguyễn Phúc Hoàng · ID `23120264` · Class CQ2023/3 · Tool: Claude Code. Reply in **Vietnamese**, keep technical terms in English.
 Spec: `docs/HW05-assignment.pdf`. Checklist: `CHECKLIST.md`. SUT: `../eshop-sut-fithcmus` (backend :3000 only; do not modify SUT code).
 Tool: JMeter (default). Workflow (option A): `POST /api/login` → `GET /api/products?search=` → `GET /api/products/:id` → `POST /api/cart` → `POST /api/checkout`.
-Endpoint analysis: `docs/endpoint-proposal.md`. Repo: https://github.com/nphoang-itus/hw05-performance-testing (public).
+Endpoint analysis: `docs/endpoint-proposal.md`. Knowledge: `docs/knowledge-base.md`. **Design decisions (follow these): `docs/test-design.md`.** Repo: https://github.com/nphoang-itus/hw05-performance-testing (public).
 
 ## AI audit — MANDATORY on every prompt
 After finishing each user prompt, before the final reply:

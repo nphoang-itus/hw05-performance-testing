@@ -30,7 +30,8 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 - [x] Cài JMeter 5.6.3 (`brew install jmeter`), `jmeter --version` chạy được. Chưa chạy thử CLI `-n -t -l -e -o` vì chưa có test plan.
 - [x] Cài htop 3.5.3 (cần `sudo htop` để thấy đủ process) và fastfetch 2.71.0 cho hardware report. Activity Monitor dùng được không cần cài.
 - [x] Tạo repo GitHub public cho HW05 và `git init` trong thư mục này.
-- [x] Chốt **3 nhóm endpoint**: phương án A (xem `docs/endpoint-proposal.md`). Việc báo team là của bạn.
+- [x] Chốt **3 nhóm endpoint**: phương án A (xem `docs/endpoint-proposal.md`). Đã báo team và xác nhận không trùng.
+- [x] Chốt các quyết định thiết kế (mô hình tải, workflow, think time, dữ liệu, listener…): xem `docs/test-design.md`.
 - [x] Chạy backend (`bash scripts/start-sut.sh`) và smoke-test bằng `bash scripts/smoke-test.sh`. Kết quả: `docs/analysis/smoke-test.txt`.
 - [x] Lưu ý: backend **reseed DB mỗi lần khởi động**. Nó reset luôn account lockout, nên dùng `bash scripts/start-sut.sh` để reset giữa các lần chạy.
 

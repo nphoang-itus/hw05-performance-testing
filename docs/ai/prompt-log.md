@@ -314,7 +314,49 @@ Tôi sẽ review kỹ. Trước hết kiểm chứng các nhận định `[Claud
 Chờ kết quả đo lockout trong nền, tôi viết lại file với các sửa lỗi đã tìm ra.
 
 Đo xong: khoá kéo dài đúng ~180 giây. Cập nhật file với kết quả và sửa lỗi sai tương ứng trong `endpoint-proposal.md`.
+
+Tôi đã review và viết lại `docs/knowledge-base.md`, commit `68f703c`, chưa push. Lần này tôi chạy lệnh thật để kiểm chứng, và phát hiện **3 chỗ sai trong chính bản trước của tôi**.
+
+## Ba lỗi đã sửa
+| Bản trước nói | Thực tế (đã chạy kiểm chứng) |
+|---|---|
+| JMeter brew không có Plugins Manager | Có `jmeter-plugins-manager-1.9.jar`. Chỉ các plugin Thread Group là chưa cài. |
+| Đăng ký trùng email trả 500 (ghi trong `endpoint-proposal.md`) | Bảng `users` không có `UNIQUE` trên `email`, đăng ký trùng vẫn trả 200. Đã sửa cả hai file. |
+| Bật Use KeepAlive là giảm được cạn cổng tạm | Thử 5 thread × 40 vòng, có 55/200 mẫu vẫn mở kết nối TCP mới (`Connect > 0`). Cần đo trên `.jtl` thật. |
+
+## Đã kiểm chứng bằng lệnh thật
+- **JMeter 5.6.3 chạy CLI** end-to-end với Java 26. Các cột `.jtl` đúng như tôi ghi, `statistics.json` có `pct1/2/3ResTime` (mặc định p90/p95/p99), và `-o` vào thư mục không rỗng sẽ báo lỗi.
+- **Open Model Thread Group có sẵn trong 5.6.3.** Tôi chạy thử schedule `rate(5/sec) random_arrivals(5 sec) rate(40/sec) random_arrivals(5 sec)` ra 312 request, khớp cách hiểu "ramp từ a đến b, rồi giữ". Đây là lựa chọn đơn giản nhất cho Stress/Spike, không cần plugin.
+- **Lockout kéo dài khoảng 180 giây** (đo được 171–181 s), không phải 30 s như spec. Sau khi đăng nhập đúng, bộ đếm được reset.
+- Các lệnh `lsof`, `ps`, `top -pid` để lấy PID và RSS của backend đều hoạt động.
+
+## Kiến thức bổ sung
+- **Little's Law:** throughput ≈ N / (R + Z). Dùng công thức này tính lại số seminar thì khớp (50 VU, think time 2 s cho ~25 req/s, họ đo 24.75). Nó cũng giải thích vì sao seminar chưa tìm ra điểm vỡ: think time 1–3 s với server phản hồi vài ms cần hàng nghìn thread mới tạo áp lực đủ lớn.
+- **Cạm bẫy CSV Data Set Config:** mỗi iteration nhận dòng CSV mới, nên dữ liệu lệch với JWT nếu chỉ login một lần. Đây chính là lỗi seminar tự ghi nhận.
+- **`users.email` không có index**, nên login quét cả bảng. Index `users(email)` được thêm vào bảng đánh giá tối ưu.
+- Các mục mới: giám sát tài nguyên (theo dõi cả `node` và `java`), ứng viên bug/performance issue có nhãn bằng chứng, cổng CI đọc `statistics.json`, flowchart nháp cho Task 3, và gợi ý thiết kế Agent Skill (sinh `.jmx` bằng script thay vì để AI viết XML).
+
+## Còn lại
+- Mọi mục gắn `[Claude]` vẫn là kiến thức chung chưa kiểm chứng: mẹo JMeter, bảng feasible/hallucinated, thiết kế CI, ước lượng cổng tạm.
+- Chưa đọc: `PerformanceTesting.pptx`, file Refs bị hỏng, và phần Locust của seminar.
+- Cuối file có phụ lục B liệt kê các thay đổi so với bản đầu. Audit report đã thêm dòng số 7, ghi rõ chỗ bản trước sai.
+
+Mục 12 của file có 7 việc cần quyết định trước 2.1. Việc quan trọng nhất là chọn Thread Group cho Spike và Stress. Tôi nghiêng về Open Model, và bạn cần xem cách diễn giải "số thread" so với "req/s" trong báo cáo có hợp ý bạn không. Bạn chọn hướng nào để chốt?
 ````
 - **Files written/edited by AI:** `docs/knowledge-base.md`
+
+---
+
+### #8 — 2026-11-20 22:31 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+Nhũng mục nào bạn có thể quyết định thì hãy quyết định cho tôi, chọn phương án ổn nhất. Các phần xác nhận tôi đã thực hiện xác nhận
+````
+- **Output (verbatim, text only):**
+````text
+Tôi sẽ chốt các mục quyết định được. Trước hết chạy vài thí nghiệm nhanh để quyết định dựa trên số đo (keep-alive, biểu đồ trong report) và thử đọc nốt các tài liệu còn thiếu.
+````
+- **Files written/edited by AI:** `docs/test-design.md`
 
 ---

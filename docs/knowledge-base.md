@@ -18,8 +18,8 @@ Tổng hợp từ slide của thầy, báo cáo seminar Group07, kiến thức c
 | `EN_CICD_TestHarness.pdf`, `EN.CI-CD_Harness_Demo.pdf` (seminar T07) | Đọc đủ, dùng cho Task 3. |
 | `AI-Coding-Methodologies V2.0 EN.pdf` | Chỉ lướt từ khoá (audit, harness, skills). |
 | `Group07-PerformanceTesting/Performance_Testing_Report.docx` | Đọc phần k6, JMeter, so sánh, bottleneck, AI. Phần Locust chỉ lướt. |
-| `Group07-PerformanceTesting/PerformanceTesting.pptx` | **Chưa đọc.** |
-| `Slides/Refs/Performance-Stress-Automation-Regresstion Testing.pdf` | **Không đọc được** (`pdftotext` báo lỗi XRef, file hỏng hoặc chưa tải đủ từ Drive). |
+| `Group07-PerformanceTesting/PerformanceTesting.pptx` | Đọc (qua `pandoc`, bỏ qua hình ảnh). Có số liệu Stress của JMeter mà báo cáo `.docx` không có, và số liệu k6 **khác** `.docx` (mục 5.2). |
+| `Slides/Refs/Performance-Stress-Automation-Regresstion Testing.pdf` | **Không đọc được** (`pdftotext` báo lỗi XRef, thử lại lần hai vẫn lỗi). Đã quyết định bỏ qua (`docs/test-design.md` D19). |
 
 ---
 
@@ -114,6 +114,7 @@ Throughput (req/s) ≈ N / (R + Z)
 Kiểm tra với số liệu seminar (`[Seminar]`):
 - Baseline: N = 50, Z ≈ 2 s (uniform 1–3 s), R ≈ 0.002 s → dự đoán ≈ **25 req/s**. Họ đo được 24.75 req/s. Khớp.
 - Spike: N = 500 → dự đoán ≈ 250 req/s. Họ đo 199 req/s trung bình cả bài (gồm cả giai đoạn ramp nên thấp hơn đỉnh). Khớp về bậc độ lớn.
+- Stress JMeter (`.pptx`, không think time): N = 300, throughput bão hoà ≈ 86 req/s → response time trung bình ≈ 300 / 86 ≈ **3.5 s**. Họ ghi p95 = 3,662 ms. Nhất quán. Khi Z ≈ 0, throughput chỉ còn phụ thuộc R, nên **thêm thread không tăng RPS mà chỉ làm latency tăng**, đó là dấu hiệu bão hoà.
 
 ### 2.2 Hệ quả khi thiết kế Stress/Spike
 - Server trả lời trong vài ms nên với think time 1–3 s, muốn đạt hàng nghìn req/s phải có hàng nghìn thread. Ví dụ muốn 1,000 req/s với R ≈ 2 ms, Z = 0.2 s thì cần N ≈ 1000 × 0.202 ≈ **200 thread**. Với Z = 2 s thì cần ≈ **2,000 thread**.
@@ -217,13 +218,23 @@ Ba lựa chọn, theo thứ tự đơn giản nhất:
 | Spike (500 VU) | 59,954 request, 199.38 req/s, p95 4.31 ms, lỗi 0.00%, checkout p99 20.9 ms | 162,012 request, 678.33 req/s, p95 215 ms, lỗi **77.96%** |
 | Endurance 30 phút | RAM 87–98 MB, phẳng, lỗi 0.00% | không có |
 
+**Số liệu bổ sung từ `.pptx` (bản có vẻ mới hơn):**
+| Mục | `.pptx` | `.docx` (bảng trên) |
+|---|---|---|
+| k6 Baseline | 7,570 request, 25.16 req/s, p95 3.95 ms, p99 8.12 ms, lỗi 0% | 7,457 request, 24.75 req/s, p95 2.64 ms |
+| k6 Spike (50→500 VU) | 40,916 request, 170.11 req/s, p95 9.51 ms, p99 28.34 ms, lỗi **0.22%** | 59,954 request, 199.38 req/s, p95 4.31 ms, lỗi 0.00% |
+| k6 Endurance | 22,840 request, 25.38 req/s, p95 4.08 ms, lỗi 0% | 43,454 request, 24.13 req/s, p95 1.59 ms |
+| JMeter Stress 50→150→300 VU (không think time, 1,000 user, 3,000 sản phẩm) | p95 **529 → 3,662 ms** (p99 3,771 ms), throughput bão hoà **78.10 → 84.67 → 86.03 req/s**, lỗi 0% | không có |
+
+Hai tài liệu của cùng một nhóm cho **số khác nhau** cho cùng kịch bản, nên không dùng số nào trong đó làm sự thật. Riêng Stress của JMeter: họ đi theo phương pháp "tăng tải từng bậc, tìm bậc đầu tiên vi phạm SLO", rất đáng áp dụng.
+
 ### 5.3 Chỗ nên cảnh giác khi dùng kết quả của seminar
 Đối chiếu báo cáo với `server.js` và các tính toán ở mục 2. Cũng là **mẫu lỗi "AI/người hiểu sai"** để dùng cho Task 2.
 1. **"Bcrypt" ở login** (`[SUT]`): code so sánh **mật khẩu plaintext** (`user.password === password`) rồi ký JWT, không có bcrypt. Lý giải về độ trễ login do bcrypt sai với source.
 2. **"Dữ liệu đệm trong RAM / bộ nhớ đệm"** cho API đọc (`[SUT]`): không có tầng cache nào, mỗi request chạy một câu SQL.
 3. **Số liệu JMeter tự mâu thuẫn**: p50 = 5 ms, p90 = 7 ms, **p95 = 4 ms**. p95 không thể nhỏ hơn p90, nên số này không đáng tin để trích dẫn.
 4. **Hai công cụ cho kết quả lệch rất lớn** (lỗi 0% so với 12.85–77.96%, p95 2.64 ms so với 215 ms) nhưng báo cáo kết luận "PASS 5/5" dựa trên k6, và gán lỗi JMeter cho cạn cổng mạng mà chưa chứng minh bằng đo đạc.
-5. **`SQLITE_BUSY`** được nêu như nguyên nhân gốc, nhưng chạy k6 thì "không lỗi nào xảy ra". Chưa thấy log kèm theo.
+5. **`SQLITE_BUSY`** được nêu như nguyên nhân gốc, nhưng chạy k6 thì "không lỗi nào xảy ra". Chưa thấy log kèm theo. Cùng con số lỗi JMeter 12.85% còn được giải thích **hai cách khác nhau** trong hai tài liệu: `.docx` nói do cạn cổng tạm, `.pptx` nói do nghẽn khoá ghi SQLite. Cả hai chưa có bằng chứng.
 6. **Lockout**: trong phần báo cáo đã đọc, không thấy kịch bản nào test khoá tài khoản, trong khi đề HW05 yêu cầu xét lockout cho nhóm auth-heavy. (Phần Locust chưa đọc kỹ.)
 7. Họ tự ghi nhận CSV có **500/601 dòng không khớp ID** với JWT và k6 chỉ cấp được 400 email khác nhau cho 500 VU. Bài học: kiểm tra việc cấp dữ liệu cho VU trước khi tin kết quả (mục 3.2).
 8. Phản hồi 1–5 ms và CPU 0.27% cho thấy tải quá nhẹ so với năng lực máy. Throughput ~200 req/s ở 500 VU chỉ là hệ quả của think time (mục 2.1), không phải giới hạn của server. **Chưa thực sự tìm ra điểm vỡ.**
@@ -267,7 +278,9 @@ Kịch bản: đăng ký user mới, đăng nhập sai 2 lần, rồi đăng nh�
 
 ---
 
-## 7. Gợi ý ban đầu cho thông số `[Claude]` (để thảo luận ở bước 2.1, chưa chốt)
+## 7. Gợi ý ban đầu cho thông số `[Claude]` (đã được thay bằng quyết định chính thức)
+
+> Các con số ở bảng dưới là gợi ý sơ bộ ban đầu. **Giá trị chính thức nằm ở `docs/test-design.md` mục 3** (ví dụ Load dùng 100 thread, không phải 50).
 
 Giữ cùng workflow **login → search → detail → cart → checkout** cho cả ba plan, mỗi VU một tài khoản riêng từ CSV.
 
@@ -419,15 +432,17 @@ Một số mục trùng với bug đã báo ở HW04 (repo khác). Ưu tiên cá
 
 ---
 
-## 12. Việc cần quyết định / kiểm chứng trước khi vào 2.1
+## 12. Các quyết định đã chốt
 
-1. **Thread Group cho Spike/Stress** (mục 3.3): Open Model (có sẵn), plugin Ultimate/Stepping, hay nhiều Thread Group.
-2. **Số tài khoản CSV** ≥ số thread cao nhất, tạo bằng `POST /api/register`. Kiểm tra email không trùng (không có UNIQUE trong DB). Nhồi thêm sản phẩm để dữ liệu thực tế hơn.
-3. **Đo `Connect > 0`** trong `.jtl` của lần chạy thật để biết có cạn cổng tạm hay không (mục 3.5).
-4. **Ba loại listener** cho ba plan và cách giữ bằng chứng khi chạy CLI (mục 3.4).
-5. Cách đạt **áp lực đủ cao** cho Stress (giảm think time hoặc arrival-rate, mục 2.2) để thật sự tìm được điểm vỡ.
-6. Xác nhận với team: không trùng workflow (đã gửi phương án A).
-7. Đọc nốt `PerformanceTesting.pptx` và tìm lại file Refs bị lỗi nếu cần.
+Các việc cần quyết định trước bước 2.1 đã được chốt trong **`docs/test-design.md`** (19 quyết định, kèm lý do, phương án đã loại và điều kiện xem lại). Tóm tắt:
+- Mô hình **closed, Standard Thread Group** cho mọi plan (Open Model Thread Group không dùng làm chính).
+- Workflow 7 request, login ở mỗi iteration, dữ liệu từ 3 file CSV (+ 1 file cho lockout).
+- Think time: 1–3 s (Load, Spike, Endurance), 0.1–0.4 s (Stress).
+- Listener: Summary Report (Load), Aggregate Report (Stress), View Results Tree chỉ log lỗi (Spike).
+- Restart và seed lại trước **mỗi** lần chạy; có chạy thăm dò Stress trước khi chốt số thread.
+- Đo `Connect > 0` và `TIME_WAIT` thay vì giả định.
+
+Việc xác nhận với team (không trùng workflow) đã được bạn thực hiện.
 
 ---
 
@@ -445,3 +460,5 @@ p50/p95/p99 · TTFB · E2EL · **Throughput/RPS/TPS** · **Goodput** · SLI/SLO/
 | Giám sát tài nguyên | chỉ nhắc chung | Thêm lệnh `lsof`, `ps`, `top` đã chạy thử, theo dõi cả `java` và `node` |
 | Seminar: lockout | "bị bỏ qua" | Hạ xuống "không thấy trong phần đã đọc" vì chưa đọc kỹ phần Locust |
 | CI | chỉ nêu ý | Thêm cổng CI từ `statistics.json` (đã xác nhận trường), flowchart nháp, tối ưu thêm `users(email)` |
+| Seminar `.pptx` | chưa đọc | Đã đọc. Số liệu k6 khác `.docx`, thêm Stress JMeter 50→300 VU (bão hoà ~86 req/s) |
+| Mục 12 | danh sách việc chờ quyết định | Thay bằng tóm tắt quyết định, chi tiết ở `docs/test-design.md` |
