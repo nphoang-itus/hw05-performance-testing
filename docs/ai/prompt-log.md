@@ -180,6 +180,33 @@ Bây giờ tôi thực hiện mục 1 Chuẩn bị trong @CHECKLIST.md, thựuc 
 - **Output (verbatim, text only):**
 ````text
 Brew đã có, cài JMeter, htop và fastfetch (fastfetch dùng cho hardware report ở mục 2.2).
+
+Cập nhật audit log và commit.
+
+Mục 1 trong CHECKLIST đã xong. Commit `11cf673` còn ở local, tôi chưa push.
+
+## Đã cài
+| Công cụ | Phiên bản | Ghi chú |
+|---|---|---|
+| JMeter | 5.6.3 | `jmeter --version` chạy được. Chưa thử CLI `-n -t -l -e -o` vì chưa có test plan. |
+| htop | 3.5.3 | Cần `sudo htop` để thấy đủ process. Activity Monitor dùng được không cần cài. |
+| fastfetch | 2.71.0 | Dùng cho hardware report ở mục 2.2. |
+
+## Smoke-test backend
+Backend đang chạy ở `:3000` (đã restart, DB sạch). Kết quả smoke test nằm ở `docs/analysis/smoke-test.txt`:
+- **Workflow chạy được:** login, list/search/detail sản phẩm, add cart, checkout và `my-orders` đều trả 200, mỗi request khoảng 1–2 ms. Checkout không có token trả 401.
+- **Lockout lệch spec:** tài khoản bị khoá ở lần sai thứ 2. Lần sai thứ 3 và cả lần đăng nhập đúng ngay sau đó đều nhận 403.
+- **Sản phẩm không tồn tại:** `GET /api/products/9999` trả 200 và `{}`, nên assertion phải kiểm tra nội dung.
+- **Chưa xác nhận:** thời gian khoá 180 giây chỉ đọc từ source, tôi chưa chờ để đo.
+
+## Việc tôi đã cập nhật
+- Thêm `scripts/smoke-test.sh` để chạy lại khi cần.
+- Tick các mục §1 trong `CHECKLIST.md` và sửa lại dòng công cụ và link repo.
+- Thêm dòng audit thứ 4. Dòng này ghi rõ những gì chưa kiểm chứng.
+
+Hai việc còn lại là của bạn: báo team về phương án A, và tự bấm thử `sudo htop` để chắc chắn dùng được trên máy.
+
+Bước tiếp theo trong CHECKLIST là §2.1, thiết kế test plan. Việc đầu tiên là tạo CSV: nhiều user qua `POST /api/register`, danh sách keyword và product id, rồi nhồi thêm sản phẩm cho dữ liệu thực tế hơn. Bạn muốn bắt đầu từ đó không?
 ````
 
 ---
