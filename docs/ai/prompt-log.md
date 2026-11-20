@@ -479,6 +479,43 @@ Seed chạy được (4 giây). Giờ kiểm tra CSV và xác nhận lại contr
 Hành vi khớp D12: sai lần 1 và 2 trả 401 (lần 2 mới đặt khoá), lần 3 và lần đúng sau đó trả 403. Giờ viết script sinh `.jmx`.
 
 Bản nháp đầu đã lưu vào `docs/ai/drafts/` trước khi sửa. Giờ chạy smoke test thật bằng Load plan thu nhỏ (2 thread, 40 s) để xem plan có chạy đúng không.
+
+Theo CLAUDE.md, mỗi bước một commit. Tôi chạy audit log, thêm dòng audit cho lượt này, rồi tách commit.
+
+2.1 xong: có script seed, 4 file CSV và 3 test plan (Load, Stress, Spike). Mới chạy thử bản thu nhỏ (1–3 thread, 12–40 s), chưa chạy tải thật. Đã chia thành 3 commit (`7ab5e08`, `b4377c8`, `fffde8f`), chưa push.
+
+## Đã làm
+- **Dữ liệu:** `scripts/seed_data.py` tạo 500 sản phẩm, 2,000 user và 20 user riêng cho lockout, rồi sinh 4 file CSV từ dữ liệu server thực sự đã lưu. `scripts/prepare-run.sh` restart backend và seed lại, mất khoảng 4 giây. Seed cố định theo `20261120` nên chạy lại ra cùng kết quả.
+- **Test plan:** `scripts/gen_jmx.py` sinh 3 plan `23120264_{Load,Stress,Spike}_20261120.jmx` theo `test-design.md`. Luồng 7 request chạy đủ 3 nhóm endpoint, có assertion nội dung. Mọi tham số chỉnh được bằng `-J`, nên thử nhanh không phải sửa file.
+- **Bản nháp đầu** của AI lưu ở `docs/ai/drafts/` để làm bằng chứng cho phần "AI sai ở đâu".
+
+## Đã kiểm chứng bằng chạy thật
+- Cả 3 plan chạy đúng, mọi assertion pass, 0% lỗi. Lockout probe cho 401, 401, 403, 403 đúng như thiết kế và được tính là pass.
+- Phép thử âm với dữ liệu cố ý sai:
+  - Login sai thì 6 request sau bị bỏ qua (If Controller hoạt động).
+  - `id` lạ trả HTTP 200 + `{}` vẫn bị assertion bắt là lỗi. Nếu chỉ kiểm status code thì lỗi này lọt hoàn toàn.
+
+## AI sai ở đâu (ghi ở `docs/analysis/plan-review.md`)
+1. **Seed thiếu sản phẩm:** chỉ tạo được 425/500 vì accessories chỉ có 75 tổ hợp tên. Tôi không đếm trước khi chọn danh sách tên. Đã sửa.
+2. **Lockout probe không khởi động được:** JMeter báo `Invalid duration 0` vì Thread Group bật scheduler mà để trống duration. Luồng chính vẫn xanh nên rất dễ bỏ sót nếu chỉ nhìn error%. Lỗi nằm sẵn trong bản nháp đầu. Đã sửa.
+3. **Lệnh test của tôi bị treo:** do đặt `-Jlockout_delay=500`, vì JMeter chỉ kết thúc khi mọi nhóm xong, kể cả nhóm còn đang chờ delay. Đây là lỗi thao tác của tôi, không phải lỗi plan.
+
+## Chưa làm
+- Chưa chạy tải thật (100/600/500 thread), nên các con số vẫn là giá trị khởi đầu. Cần chạy thăm dò Stress để biết điểm gãy trước khi chốt.
+- Chưa mở các `.jmx` trong JMeter GUI, mới chỉ nạp bằng CLI.
+- Chưa có plan Endurance, vì số thread phụ thuộc kết quả Stress.
+
+## Việc của bạn
+- Mở từng `.jmx` trong GUI một lần để kiểm tra cây element hiển thị đúng.
+- Viết lại đoạn **Human review** bằng lời của bạn, chỗ trống ở `docs/analysis/plan-review.md` §4. Mục này chưa được tick trong CHECKLIST.
+
+## Điều chỉnh nhỏ so với bản đã duyệt (ghi ở `test-design.md` §7)
+- Login lỗi thì bỏ qua các bước sau bằng If Controller, thay vì `Start Next Thread Loop`.
+- Summary Report và Aggregate Report không ghi file riêng. Bạn mở `.jtl` chính trong GUI để chụp ảnh. Chỉ View Results Tree (Spike) ghi file lỗi riêng.
+
+Về audit: `prompt-log.md #9` thực ra là tin nhắn tóm tắt của hệ thống khi phiên nối tiếp, script đọc nhầm thành prompt. Prompt thật của bạn là #10. Dòng audit số 9 đã ghi chú việc này, và log chỉ bắt được đoạn text đầu của lượt này.
+
+Bước kế tiếp là 2.2: chạy thăm dò Stress để tìm điểm gãy rồi chốt tham số, sau đó chạy chính thức Load → Spike → Stress → Endurance. Bạn muốn tôi bắt đầu bằng lần chạy thăm dò không?
 ````
 - **Files written/edited by AI:** `scripts/seed_data.py`, `scripts/gen_jmx.py`
 
@@ -495,5 +532,60 @@ ok duyệt, bạn có thể làm 2.1
 Bắt đầu 2.1: trước hết dựng dữ liệu (seed + CSV), rồi sinh test plan theo từng bước, sau đó rà soát và sửa. Đầu tiên là script seed.
 ````
 - **Files written/edited by AI:** `scripts/seed_data.py`
+
+---
+
+### #11 — 2026-11-20 23:03 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+chạy thăm dò Stress đi
+````
+- **Output (verbatim, text only):**
+````text
+Monitor chạy được, nhưng RSS của `node` do `top` báo (29 MB) khác với `ps` lúc seed xong (91.6 MB). Cần làm rõ trước khi tin số liệu nào.
+
+Probe đang chạy nền (~6 phút). Tôi sẽ phân tích ngay khi nó kết thúc.
+````
+
+---
+
+### #12 — 2026-11-20 23:10 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>b1h8jwctl</task-id>
+<tool-use-id>toolu_017HfVdiJeJbz81qKYKKKyyN</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/b1h8jwctl.output</output-file>
+<status>completed</status>
+<summary>Background command "bash scripts/run-test.sh testplans/23120264_Stress_20261120.jmx results/probe/run-1 -Jthreads=600 -Jramp=300 -Jduration=330 -Jcanary_delay=330 -Jcanary_duration=20 -Jlockout_delay=1 -Jlockout_threads=1 &gt; /tmp/probe-run1.out 2&gt;&amp;1; tail -5 /tmp/probe-run1.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Probe 2 (3,000 thread) đang chạy nền, khoảng 9 phút. Tôi sẽ phân tích khi xong.
+````
+
+---
+
+### #13 — 2026-11-20 23:20 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>bqf998387</task-id>
+<tool-use-id>toolu_01AM9zGnnWczyCssKuWgXhBQ</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/bqf998387.output</output-file>
+<status>completed</status>
+<summary>Background command "printf '\n# exploratory probes: too large, not deliverables (summaries live in docs/analysis/)\nresults/probe/\n' &gt;&gt; .gitignore &amp;&amp; bash scripts/run-test.sh testplans/23120264_Stress_20261120.jmx results/probe/run-2 -Jthreads=3000 -Jramp=450 -Jduration=480 -Jcanary_delay=480 -Jcanary_duration=20 -Jlockout_delay=1 -Jlockout_threads=1 &gt; /tmp/probe-run2.out 2&gt;&amp;1; tail -3 /tmp/probe-run2.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Probe 2 đã tìm ra knee. Tôi lưu bảng số liệu từng 30 s (nhỏ, đưa vào git được) trước khi viết kết luận.
+
+Viết kết luận probe và các đề xuất điều chỉnh thiết kế (những điều chỉnh làm đổi deliverable tôi để chờ bạn duyệt, không tự đổi plan).
+````
 
 ---

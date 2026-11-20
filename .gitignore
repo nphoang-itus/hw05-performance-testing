@@ -6,3 +6,6 @@ node_modules/
 jmeter.log
 # local copy of the SUT (cloned separately)
 eshop-sut-fithcmus/
+
+# exploratory probes: too large, not deliverables (summaries live in docs/analysis/)
+results/probe/
