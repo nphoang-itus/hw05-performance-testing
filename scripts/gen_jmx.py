@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the JMeter test plans from docs/test-design.md (sections 2-3).
 
-  python3 scripts/gen_jmx.py            # writes testplans/23120264_{Load,Stress,Spike}_<date>.jmx
+  python3 scripts/gen_jmx.py            # writes testplans/23120264_{Load,Stress,Spike,Endurance}_<date>.jmx
 
 Every number that the design may tune is a JMeter property with the design default, e.g.
 `${__P(threads,100)}`, so a plan can be smoke-tested without editing it:
@@ -287,26 +287,34 @@ def load_plan():
 
 
 def stress_plan():
-    groups = (main_group("Stress - ramp to 600 VU", "${__P(threads,600)}", "${__P(ramp,600)}", "0", "${__P(duration,720)}", (100, 300))
+    groups = (main_group("Stress - ramp to 3000 VU", "${__P(threads,3000)}", "${__P(ramp,600)}", "0", "${__P(duration,720)}", (100, 300))
               + main_group("Canary - recovery probe (20 VU)", "${__P(canary_threads,20)}", "1",
                            "${__P(canary_delay,720)}", "${__P(canary_duration,90)}", (1000, 2000), prefix="CANARY ")
               + lockout_group(300))
     return test_plan("HW05 Stress test (23120264)",
-                     "Stress: ramp to 600 threads over 600 s then hold, think 0.1-0.4 s; canary of 20 threads starts after the main group ends. Listener: Aggregate Report.",
+                     "Stress: ramp to 3000 threads over 600 s then hold, think 0.1-0.4 s (knee seen at ~2000 threads in the probe); canary of 20 threads starts after the main group ends. Listener: Aggregate Report.",
                      groups, listener("aggregate"))
 
 
 def spike_plan():
     groups = (main_group("Spike baseline - 50 VU", "${__P(base_threads,50)}", "10", "0", "${__P(duration,330)}", (1000, 2000))
-              + main_group("Spike burst - 500 VU", "${__P(spike_threads,500)}", "${__P(spike_ramp,10)}",
-                           "${__P(spike_delay,60)}", "${__P(spike_duration,130)}", (1000, 2000), prefix="SPIKE ")
+              + main_group("Spike burst - 2500 VU", "${__P(spike_threads,2500)}", "${__P(spike_ramp,10)}",
+                           "${__P(spike_delay,60)}", "${__P(spike_duration,130)}", (100, 300), prefix="SPIKE ")
               + lockout_group(30))
     return test_plan("HW05 Spike test (23120264)",
-                     "Spike: 50 threads baseline, +500 threads in 10 s at t=60 s, held ~120 s. Listener: View Results Tree (errors only).",
+                     "Spike: 50 threads baseline (think 1-3 s), +2500 threads (think 0.1-0.4 s) in 10 s at t=60 s, held ~120 s. Listener: View Results Tree (errors only).",
                      groups, listener("tree", error_only=True))
 
 
-PLANS = {"Load": load_plan, "Stress": stress_plan, "Spike": spike_plan}
+def endurance_plan():
+    groups = (main_group("Endurance - 1200 VU steady", "${__P(threads,1200)}", "${__P(ramp,60)}", "0", "${__P(duration,780)}", (100, 300))
+              + lockout_group(60))
+    return test_plan("HW05 Endurance test (23120264)",
+                     "Endurance: 1200 threads (~70% of the ~6800 req/s knee found by the probe), ramp 60 s, 12 min steady, think 0.1-0.4 s. Listener: Summary Report.",
+                     groups, listener("summary"))
+
+
+PLANS = {"Load": load_plan, "Stress": stress_plan, "Spike": spike_plan, "Endurance": endurance_plan}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
