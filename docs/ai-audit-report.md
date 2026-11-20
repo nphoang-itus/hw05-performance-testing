@@ -30,16 +30,17 @@
 | 3 | **Set up folder, scaffolding, GitHub repo (this turn)**<br>Tool: Claude Code, claude-sonnet-5-5<br>Time: 21:10 15/11/2026<br>Prompt: `Ok chọn phương án A. bây giờ hãy setup folder và tạo repo push lên github cho tôi` | `prompt-log.md` #3. Folder layout, `CLAUDE.md`, `README.md`, report/critique/audit templates, `scripts/` (ailog, md2pdf, commit log, zip, start-sut), public repo `nphoang-itus/hw05-performance-testing`. | PENDING | Assignment §12 (commit per step), §14 (zip contents), §9 (audit report). Scripts reused from HW04; `ailog.py`, `md2pdf.sh`, `start-sut.sh`, `make-zip.sh` not yet run end-to-end. | Pending. |
 | 4 | **Setup CHECKLIST §1 (install tools, run backend, smoke-test) (this turn)**<br>Tool: Claude Code, claude-sonnet-5-5<br>Time: 21:46 20/11/2026<br>Prompt: `Bây giờ tôi thực hiện mục 1 Chuẩn bị trong @CHECKLIST.md, thực hiện setup những thứ đó cho tôi` | `prompt-log.md` #4. `brew install jmeter htop fastfetch` (JMeter 5.6.3, htop 3.5.3, fastfetch 2.71.0), `scripts/smoke-test.sh`, `docs/analysis/smoke-test.txt`, CHECKLIST §0/§1 ticked. | INCOMPLETE | Assignment §6 Task 1 (tools, resource monitor, lockout reset between runs). Verified by real output: tools report versions, backend HTTP 200, smoke test confirms a locked account on the 3rd attempt (so the lock starts after the 2nd wrong password, not the 3rd as in the spec) and `GET /api/products/9999` returns 200 `{}`. **Not verified:** lock duration (180 s from source only), JMeter CLI report generation (no plan yet), htop output (needs `sudo`). | Pending. |
 | 5 | **Short summary of chosen endpoints for teammates (this turn)**<br>Tool: Claude Code, claude-sonnet-5-5<br>Time: 20/11/2026<br>Prompt: `Cho tôi mô tả ngắn gọn những phần đã chọn để tôi báo cho thành viên nhóm để tránh chọn trùng` | `prompt-log.md` #5. Short message (chat only, no file) listing workflow option A endpoints per group. | PENDING | Assignment §5 (no duplicate workflow within the group). Content is copied from `docs/endpoint-proposal.md` option A; Claude cannot know what teammates chose. | Pending (student sends it to the team and checks for overlap). |
+| 6 | **Consolidate course slides + seminar into one knowledge file (this turn)**<br>Tool: Claude Code, claude-sonnet-5-5<br>Time: 22:01 20/11/2026<br>Prompt: `... tổng hợp những kỹ thuật, kiến thức hay mà bạn có và những tài liệu mà thầy tôi dạy ... Ngoài ra có kiến thức seminar ... Hãy tổng hợp nội dung vào 1 file duy nhất đi` | `prompt-log.md` #6. `docs/knowledge-base.md`: concepts and test types from the slides, JMeter techniques, what seminar Group07 did and its results, SUT constraints, starting parameters, Task 2/3 notes. | INCOMPLETE | Assignment §6 Task 1–3, §3. Slide/seminar content extracted from PDF/DOCX text (`pdftotext`, `pandoc`) and read by Claude. **Not read:** `PerformanceTesting.pptx`, `Refs/Performance-Stress-Automation-Regresstion Testing.pdf` (unreadable), AI-Coding-Methodologies (keyword skim only), Locust part of the seminar. Sections tagged `[Claude]` (JMeter tips, optimisation verdicts, CI design, AI misreading patterns) are general knowledge and unverified in this project. Seminar inconsistencies (bcrypt vs plaintext login, JMeter p95 < p90) were checked against `server.js` or the report's own numbers. | Pending (student to verify `[Claude]` items against real runs and the slides). |
 
 ## 4. Summary of AI Accuracy
 
 | Metric | Count | Percentage |
 |---|---|---|
-| Total AI-generated artifacts audited | 5 | 100% |
+| Total AI-generated artifacts audited | 6 | 100% |
 | VALID | 0 | 0% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 2 | 40% |
-| PENDING (not yet reviewed) | 3 | 60% |
+| INCOMPLETE | 3 | 50% |
+| PENDING (not yet reviewed) | 3 | 50% |
 
 ## 5. Conclusion — When should AI be used (or not)?
 

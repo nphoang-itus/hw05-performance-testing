@@ -210,3 +210,54 @@ Bước tiếp theo trong CHECKLIST là §2.1, thiết kế test plan. Việc đ
 ````
 
 ---
+
+### #5 — 2026-11-20 21:51 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+Cho tôi mô tả ngắn gọn những phần đã chọn để tôi báo cho thành viên nhóm để tránh chọn trùng
+````
+- **Output (verbatim, text only):**
+````text
+Bạn có thể gửi nguyên đoạn dưới cho nhóm:
+
+---
+**Mình (Nguyễn Phúc Hoàng, 23120264) chọn phương án A. Bạn nào chưa chọn thì tránh trùng nhé:**
+
+Workflow gồm 5 bước: login, search sản phẩm, xem chi tiết sản phẩm, thêm vào giỏ, checkout.
+
+| Nhóm | Endpoint của mình |
+|---|---|
+| Auth-heavy | `POST /api/login` (có xét lockout) |
+| Read-heavy | `GET /api/products?search=<keyword>` và `GET /api/products/:id` |
+| Transactional | `POST /api/cart` và `POST /api/checkout` |
+
+**Các phương án khác còn trống để chọn:**
+- **B:** login → xem chi tiết sản phẩm `GET /api/products/:id` → add cart → checkout (không dùng search).
+- **C:** login (hoặc register) → danh sách sản phẩm `GET /api/products` → checkout → `GET /api/orders/my-orders` (thay add cart bằng đọc lại lịch sử đơn).
+---
+
+Hai điều cần để ý:
+- Phương án B và C vẫn có phần chung với A (login, checkout, `GET /api/products/:id`). Nếu nhóm hiểu "trùng workflow" là cả chuỗi giống nhau thì B và C đã khác A. Nếu thầy cô tính theo từng endpoint thì bạn nên hỏi lại.
+- Tôi không biết các bạn khác đã chọn gì, nên danh sách B và C chỉ là gợi ý còn trống.
+
+Tôi đã thêm dòng audit thứ 5 và commit `6197332` (chưa push).
+````
+
+---
+
+### #6 — 2026-11-20 22:01 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+OK giờ qua bước 2.1, tuy nhiên trước khi thực hiện tôi muốn bạn tổng hợp những kỹ thuật, kiến thức hay mà bạn có và những tài liệu mà thầy tôi dạy nằm ở "'/Users/nphoang/Library/CloudStorage/GoogleDrive-nphuchoang.itus@gmail.com/.shortcut-targets-by-id/16h7U2cdbwjxFCW7AxqlC-9wVjBHXrpBm/CSC13003-CQ-Software Testing-CT4-VN/Slides'". Ngoài ra có kiến thức seminar ở '/Users/nphoang/Library/CloudStorage/GoogleDrive-nphuchoang.itus@gmail.com/My Drive/HCMUS/26-27/software-testing/seminar/Group07-PerformanceTesting'. Hãy tổng hợp nội dung vào 1 file duy nhất đi
+````
+- **Output (verbatim, text only):**
+````text
+Đã đọc xong slide chính (Performance & Stress). Tôi đọc tiếp slide S11.2, slide CI/CD và báo cáo seminar.
+
+Đang đọc phần JMeter và phần AI/bottleneck của báo cáo seminar, những phần liên quan nhất đến bài này.
+````
+- **Files written/edited by AI:** `docs/knowledge-base.md`
+
+---
