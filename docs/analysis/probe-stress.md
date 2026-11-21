@@ -1,5 +1,7 @@
 # Chạy thăm dò Stress (D15), 20/11/2026
 
+> **Cập nhật 21/11:** các cột CPU (`node`, `java`) của hai lần probe này do monitor v1 ghi và **đo thấp** khoảng 35–50% ở tải nặng (xem `docs/analysis/run-summary.md` §2). Các nhận định về CPU bên dưới ("`node` chỉ 73–77%", "chưa chạm 100% một core") **không còn đúng**: ở bình nguyên `node` dùng ~1.0–1.4 core. Số liệu throughput/latency/lỗi từ `.jtl` và RSS không bị ảnh hưởng.
+
 Mục đích: biết điểm gãy của máy này trước khi chốt tham số. **Không phải deliverable.** `.jtl` thô nằm ở `results/probe/` (không đưa vào git vì nặng, 62 MB và 400 MB). Số liệu từng 30 s: `docs/analysis/probe/run-{1,2}-30s.csv`. Lệnh chạy: `scripts/run-test.sh` (restart + seed trước mỗi lần, monitor CPU/RSS mỗi giây, JMeter CLI).
 
 Môi trường: Apple M4 10 core 16 GB; **JMeter và backend chạy cùng máy**; JMeter `-Xms1g -Xmx4g`; Stress plan, think time 0.1–0.4 s (trung bình 0.25 s), mô hình closed.
@@ -13,8 +15,8 @@ Môi trường: Apple M4 10 core 16 GB; **JMeter và backend chạy cùng máy**
 | Lỗi | **0** | **0** |
 | Throughput đỉnh | ≈ 2,340 req/s | ≈ 9,000 req/s (ổn định 390–480 s: **9,010**) |
 | p95 (mỗi 30 s) | 2 ms (một bucket 11 ms) | 2–5 ms đến ~1,800 thread (trừ một bucket 25 ms ở t = 90 s), rồi 62–122 ms từ ~2,000 thread |
-| `node` CPU tối đa | 31% | 77% (của một core, theo `top`) |
-| `java` CPU tối đa | 70% | 105% |
+| `node` CPU tối đa | ~31% (đo thấp, xem cập nhật) | ~77% (đo thấp, xem cập nhật) |
+| `java` CPU tối đa | ~70% (đo thấp) | ~105% (đo thấp) |
 | `node` RSS tối đa (`ps`) | 126 MB | 263 MB |
 | `TIME_WAIT` | 0 | 0 |
 | Mẫu có `Connect > 0` | 0.1–0.9% | 0.1–0.8% |
@@ -34,7 +36,7 @@ Kiểm tra bằng Little's Law ở đỉnh: 3,000 thread / 9,000 req/s ≈ 0.33 
 
 - **Backend nhanh hơn nhiều so với seminar** (seminar: bão hoà ≈ 86 req/s với 300 thread, p95 3.6 s; ở đây 9,000 req/s với p95 ≈ 100 ms). Không nên lấy số seminar để kỳ vọng. Chưa rõ nguyên nhân khác biệt (máy, dữ liệu 1,000 user/3,000 sản phẩm, có hay không think time, chế độ ghi SQLite); không suy đoán.
 - **SLO p95 < 500 ms và lỗi < 1% không bị vi phạm ở bất kỳ mức nào** (p95 cao nhất ≈ 122 ms, 0 lỗi, kể cả ở 3,000 thread). "Điểm gãy" ở đây là **knee của latency và bình nguyên của throughput**, không phải vi phạm SLO. Báo cáo phải nói rõ như vậy.
-- **Điều gì giới hạn throughput 9,000 req/s?** Chưa xác định. `node` ở khoảng 73–77% của một core (chưa chạm 100%), `java` ≈ 100% (một lõi trong số 10). Có thể là event loop của `node` (đơn luồng) hoặc cũng có thể là JMeter/loopback. Muốn tách phải đo thêm (ví dụ profile `node`, hoặc chạy JMeter từ máy khác). Số CPU lấy từ `top` mỗi giây, có thể bỏ sót đỉnh ngắn.
+- **Điều gì giới hạn throughput 9,000 req/s?** Chưa xác định. (Đã sửa 21/11: với monitor CPU đã hiệu chuẩn, `node` dùng ~1.0–1.4 core ở bình nguyên, `java` ~1.3–2 core, trên máy 10 core, phù hợp với việc `node` bão hoà, nhưng vẫn chưa phải bằng chứng nhân quả.) Muốn tách phải đo thêm (ví dụ profile `node`, hoặc chạy JMeter từ máy khác).
 - **Chưa tìm được điều kiện gây lỗi.** Trong giới hạn của một máy, 3,000 thread chưa làm backend trả lỗi. Báo cáo nên ghi: "không thấy lỗi tới 3,000 VU; throughput bão hoà ~9k req/s".
 - **Hiện tượng cần theo dõi:** có những đợt chậm ngắn mà tải chưa giải thích được: Run 1 ở t ≈ 180 s (max 217 ms, p99 107 ms), Run 2 ở t ≈ 90 s (800 thread: p99 253 ms, max 512 ms) và t ≈ 270 s (max 1.3 s). Ở Run 1 mọi label cùng đạt max ≈ 210 ms, giống một khoảng dừng chung (GC hoặc hệ điều hành) hơn là lỗi một endpoint. Chưa kiểm chứng.
 - **RSS của `node`** tăng từ 136 lên 263 MB trong 8 phút dưới tải (giỏ hàng nằm trong RAM, bảng `orders` lớn dần), sát ngưỡng 300 MB đã đặt ở D7. Cần xem ở Endurance. Lưu ý macOS nén bộ nhớ nên RSS dao động, nên monitor ghi cả `top` và `ps`.

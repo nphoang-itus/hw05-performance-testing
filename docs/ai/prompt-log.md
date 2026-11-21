@@ -790,3 +790,260 @@ Giờ chạy Stress chính thức (3,000 thread, ramp 600 s, giữ tới 720 s, 
 ````
 
 ---
+
+### #19 — 2026-11-21 11:49 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>b2wr0sv61</task-id>
+<tool-use-id>toolu_016QDL74FFvtYsLCrodutxDF</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/b2wr0sv61.output</output-file>
+<status>completed</status>
+<summary>Background command "bash scripts/run-test.sh testplans/23120264_Endurance_20261120.jmx results/endurance/run-1 &gt; /tmp/endurance-run1.out 2&gt;&amp;1; tail -3 /tmp/endurance-run1.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Đã chạy xong cả bốn kịch bản chính thức (Load, Spike, Stress, Endurance), mỗi kịch bản một lần. Mỗi lần đều có `.jtl`, HTML report, CPU/RSS ghi mỗi giây và `netstat` trước/sau. Đã commit (`ebbd37a` đến `193d996`), chưa push.
+
+| | Load | Spike | Stress | Endurance |
+|---|---|---|---|---|
+| Throughput | 50 req/s | trước 54 → trong ~8,460 → sau 24 | knee ~2,100 thread (~7,700 req/s), bình nguyên ~8,000, sau gãy ~6,200 | 4,740 req/s ổn định |
+| p95 | 3 ms | 110 ms trong burst, 3 ms sau | ≥ 500 ms từ ~giây 570 | 2–3 ms |
+| Lỗi | 0 | 6,950 (0.68%) | 26,427 (0.66%) | 0 |
+| RSS `node` tối đa | 110 MB | 225 MB | 462 MB | 194 MB |
+
+- **Load:** PASS theo SLO, nhưng chỉ dùng ~0.6% công suất đo được nên kết quả này tầm thường. Báo cáo cần nói rõ đây là tải dự kiến.
+- **Hồi phục:** sau Spike và Stress đều nhanh, p95 về 2–3 ms ngay khi hạ tải.
+- **Endurance:** RSS nhích từ 174 lên 194 MB trong 12 phút. Chưa đủ dữ kiện để kết luận có rò rỉ.
+- **Endurance dưới mục tiêu:** chạy ở 4,740 req/s, tức khoảng 62% mức knee của Stress, thấp hơn mục tiêu 70% vì số thread chỉ là ước lượng.
+- **Lockout probe** đúng thiết kế ở cả 4 plan (401, 401, 403, 403).
+- **Lỗi của Spike và Stress** toàn là `Connection reset`/`Broken pipe`, không có mã HTTP lỗi. **Nguyên nhân chưa xác định:** backend không log lỗi, `listen queue overflow` = 0, CPU 65–80%. Ở Stress, lỗi bắt đầu khi RSS `node` vượt ~300 MB, nhưng đó mới chỉ là tương quan.
+- **Bất ngờ so với probe:** lần probe giữ 3,000 thread chỉ 30 s nên không lỗi. Giữ lâu hơn thì gãy.
+
+**File `.jtl` lớn:** raw của Spike, Stress, Endurance vượt giới hạn 100 MB/file của GitHub, nên repo chứa `results.jtl.gz` và bản raw nằm ở local. Nếu thầy yêu cầu raw thì cần Git LFS. Bạn chấp nhận cách này hay muốn đổi?
+
+Số liệu tổng hợp và hạn chế nằm ở `docs/analysis/run-summary.md`.
+
+## Việc của bạn (tôi không làm được)
+- Screenshot JMeter cùng Activity Monitor cho mỗi lần chạy. Các lần chạy đã xong, nên cần chạy lại ít nhất một lần để chụp. Ví dụ Load, vì ngắn (khoảng 7 phút).
+- Screenshot `fastfetch` trong terminal của bạn.
+- Mở `.jmx` trong JMeter GUI rồi nạp `.jtl` vào Summary Report, Aggregate Report, View Results Tree để chụp 3 loại listener.
+- Quay video demo (≥ 6 phút, tự thuyết minh) và hai mục còn lại: Task 2 (phân tích log bằng AI) và Task 3 (CI), theo CHECKLIST.
+
+Bạn muốn tôi chạy lại Load để bạn kịp chụp màn hình, hay chuyển sang Task 2 (phân tích log bằng AI) trước?
+````
+
+---
+
+### #20 — 2026-11-21 12:07 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ủa, bạn có thể tự screenshot lại mà? hãy tực hạy và chụp cho tôi, còn quay demo thì cứ từ từ rồi tôi quay
+````
+- **Output (verbatim, text only):**
+````text
+Được, để tôi thử chụp trực tiếp bằng `screencapture` của macOS. Trước hết kiểm tra quyền chụp màn hình và xem màn hình hiện tại đang có gì.
+
+Pane `htop` đã chỉ còn `node` và `java`, nhưng đang liệt kê cả từng thread của Java. Bấm `H` trong `htop` để ẩn thread, cho gọn.
+
+Load run-2 đang chạy tiếp (kết thúc khoảng 12:14:30). Tôi sẽ kiểm tra các ảnh chụp và kết quả khi nó xong.
+````
+
+---
+
+### #21 — 2026-11-21 12:14 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>bjkim7ylr</task-id>
+<tool-use-id>toolu_01S1BiNjCTSUvue5HqDHiWN9</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/bjkim7ylr.output</output-file>
+<status>completed</status>
+<summary>Background command "until grep -q "^end" results/load/run-2/cmd.txt 2&gt;/dev/null; do sleep 5; done; sleep 3; tail -2 results/load/run-2/cmd.txt; ls -la evidence/screenshots/" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Load run-2 lặp lại kết quả run-1 (PASS, 0 lỗi). Kiểm tra ảnh chụp giữa chừng để chắc khung hình đúng trước khi làm tiếp.
+
+Load run-3 đang chạy trong cửa sổ iTerm2 (bên trái log JMeter, bên phải `htop`), sẽ chụp ở giây 90, 180, 270 và khi kết thúc. **Bạn đừng bấm chuyển cửa sổ khác trong khoảng 7 phút tới** để khung hình không bị che. Tôi sẽ kiểm tra ảnh khi xong.
+````
+
+---
+
+### #22 — 2026-11-21 12:16 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>brftvxxxb</task-id>
+<tool-use-id>toolu_019JWWg9Dw2LUKTTkxeQUBCj</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/brftvxxxb.output</output-file>
+<status>completed</status>
+<summary>Background command "bash scripts/evidence-run.sh testplans/23120264_Load_20261120.jmx results/load/run-3 evidence/screenshots/load 90 180 270 &gt; /tmp/ev-load.out 2&gt;&amp;1; tail -2 /tmp/ev-load.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Chỉ có ảnh `t090` và `finished` cùng lúc 12:16, tức script thoát sớm. Kiểm tra lần chạy thực sự ra sao.
+
+Chạy lại Load run-3 với cú pháp đúng (~7 phút). Vẫn xin bạn tránh bấm chuyển cửa sổ trong lúc này. Tôi kiểm tra ảnh khi xong.
+````
+
+---
+
+### #23 — 2026-11-21 12:23 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>b1db77t09</task-id>
+<tool-use-id>toolu_01HyF4tW1tgdUQA2x3qxGjWP</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/b1db77t09.output</output-file>
+<status>completed</status>
+<summary>Background command "rm -rf results/load/run-3 evidence/screenshots/load-*.png &amp;&amp; osascript &lt;&lt;'EOF' 2&gt;&amp;1 | tail -1
+tell application "iTerm2"
+  repeat with w in windows
+    try
+      if (name of current session of w) contains "caffeinate" or (name of current session of w) contains "FINISHED" or (name of current session of w) contains "jmeter" then
+        repeat with s in sessions of current tab of w
+          tell s to write text ""
+        end repeat
+        delay 1
+        close w
+      end if
+    end try
+  end repeat
+end tell
+EOF
+bash scripts/evidence-run.sh testplans/23120264_Load_20261120.jmx results/load/run-3 evidence/screenshots/load "90 180 270" &gt; /tmp/ev-load.out 2&gt;&amp;1; tail -2 /tmp/ev-load.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Đã commit Load run-2/run-3 cùng ảnh chụp. Chuỗi **Spike → Stress → Endurance** (run-2, có chụp màn hình) đang chạy nền, tổng khoảng 40 phút. Trong thời gian này bạn tránh dùng máy nặng hoặc chuyển cửa sổ, vì ảnh chụp là toàn màn hình và khối lượng test sẽ bị nhiễu. Tôi sẽ xem lại ảnh và số liệu khi xong.
+````
+
+---
+
+### #24 — 2026-11-21 12:41 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+hiện tôi thấy nó xong rồi nè, check cho tôi
+````
+- **Output (verbatim, text only):**
+````text
+Tóm tắt tình hình hiện tại:
+- **Đã xong và có ảnh đúng:** Load (run-3) và Spike (run-2).
+- **Đang chạy:** Stress run-2, sau đó Endurance run-2 (khoảng 25 phút nữa).
+- **Phát hiện cần xử lý:** monitor CPU của tôi đo thấp hơn `htop` khoảng 2 lần ở đỉnh tải. Tôi sẽ hiệu chuẩn lại và sửa các con số liên quan trong tài liệu khi chuỗi chạy xong.
+
+Tôi sẽ báo khi mọi thứ hoàn tất.
+````
+
+---
+
+### #25 — 2026-11-21 12:59 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>bsectsisu</task-id>
+<tool-use-id>toolu_01HjDKgZiwbxz2tBZbRWETZy</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/bsectsisu.output</output-file>
+<status>completed</status>
+<summary>Background command "for r in 2 3; do python3 scripts/analyze_jtl.py results/load/run-$r --from 60 --to 360 --bucket 60 &gt; results/load/run-$r/analysis.txt; done; git add scripts/shoot.sh scripts/evidence-run.sh evidence/screenshots results/load &amp;&amp; git commit -q -m "test: Load run-2 and run-3 (repeats) and evidence screenshots (JMeter log + htop in one frame)
+
+Co-Authored-By: Claude Sonnet 5.5 &lt;noreply@anthropic.com&gt;" &amp;&amp; echo committed
+cat &gt; /tmp/chain.sh &lt;&lt;'EOF'
+cd /Users/nphoang/Developer/hcmus/software-testing/HW05-Performance-Testing
+closewin(){ osascript -e 'tell application "iTerm2"
+ repeat with w in windows
+  try
+   if (name of current session of w) contains "caffeinate" or (name of current session of w) contains "FINISHED" then
+    repeat with s in sessions of current tab of w
+     tell s to write text ""
+    end repeat
+    delay 1
+    close w
+   end if
+  end try
+ end repeat
+end tell' &gt;/dev/null 2&gt;&amp;1; }
+closewin
+bash scripts/evidence-run.sh testplans/23120264_Spike_20261120.jmx results/spike/run-2 evidence/screenshots/spike "40 100 140 180 260" -Jvrt_file=$PWD/results/spike/run-2-errors.jtl; closewin; sleep 30
+bash scripts/evidence-run.sh testplans/23120264_Stress_20261120.jmx results/stress/run-2 evidence/screenshots/stress "120 300 420 560 640 700 770"; closewin; sleep 30
+bash scripts/evidence-run.sh testplans/23120264_Endurance_20261120.jmx results/endurance/run-2 evidence/screenshots/endurance "120 400 740"
+echo ALL-DONE
+EOF
+bash /tmp/chain.sh &gt; /tmp/chain.out 2&gt;&amp;1; tail -3 /tmp/chain.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Số cửa sổ vẫn là 7, nghĩa là việc đóng chưa thành công. Kiểm tra lại và thử cách khác.
+
+Stress run-3 đang chạy (~15 phút), lần này dùng monitor CPU đã sửa và chụp thêm các mốc quanh điểm gãy (giây 600–680). Bạn tránh thao tác nặng trên máy trong lúc chạy. Khi xong tôi sẽ kiểm tra ảnh bằng OCR, cập nhật tài liệu (sửa các số CPU và kết luận về RSS), rồi commit.
+````
+
+---
+
+### #26 — 2026-11-21 13:13 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ủa còn bao nhiêu cái test nữa? hiện tôi đang cần dùng máy
+````
+- **Output (verbatim, text only):**
+````text
+Chỉ còn **1 test đang chạy**: Stress run-3, đã chạy được ~8 phút. Còn khoảng **7 phút tải + vài phút tạo report** (xong khoảng 13:25). Sau đó **không còn test nào nữa**.
+
+Đoạn từ giây ~600 đến 720 (khoảng 13:15 đến 13:18) là đoạn gãy, và là khung hình tôi cần chụp. Nên nếu bạn làm gì nặng hoặc chuyển cửa sổ trong lúc đó thì ảnh và số liệu sẽ bị nhiễu.
+
+Bạn chọn:
+1. **Chờ đến khoảng 13:25** rồi dùng máy thoải mái (khuyến nghị, vì chỉ cần thêm ~10 phút).
+2. **Dừng ngay** để bạn dùng máy. Run-3 sẽ bỏ dở, tôi xoá thư mục `results/stress/run-3`. Khi đó bộ kết quả vẫn đủ (Stress run-1 và run-2 có số liệu), chỉ thiếu ảnh chụp đoạn gãy, bù lại sau.
+
+Bạn muốn cách nào?
+````
+
+---
+
+### #27 — 2026-11-21 13:15 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+1
+````
+- **Output (verbatim, text only):**
+````text
+Ok, tôi chờ run-3 chạy xong (~13:25). Trong lúc này tôi không chạy gì thêm để tránh làm nhiễu phép đo; xong tôi sẽ báo bạn dùng máy lại được.
+
+Đã đặt chờ. Khi Stress run-3 xong tôi sẽ báo ngay là bạn dùng máy thoải mái được, rồi mới kiểm tra ảnh và số liệu.
+````
+
+---
+
+### #28 — 2026-11-21 13:19 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>baj5uuteo</task-id>
+<tool-use-id>toolu_013wohbE8Y5eTHaZk1iYt8Xb</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/baj5uuteo.output</output-file>
+<status>completed</status>
+<summary>Background command "bash scripts/evidence-run.sh testplans/23120264_Stress_20261120.jmx results/stress/run-3 evidence/screenshots/stress-run3 "240 420 540 600 630 650 680 740 780" &gt; /tmp/ev-stress3.out 2&gt;&amp;1; tail -2 /tmp/ev-stress3.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Hai ảnh sai (`stress-t560s`, `stress-t700s`) đang nằm trong staging, tôi gỡ chúng ra. Sau đó viết lại bảng tổng hợp với các lần lặp và số CPU đã sửa.
+````
+
+---

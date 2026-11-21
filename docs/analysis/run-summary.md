@@ -1,44 +1,72 @@
 # Tổng hợp các lần chạy chính thức (2.2), 21/11/2026
 
-Mỗi lần chạy: `scripts/run-test.sh` (restart backend + seed lại + monitor mỗi giây + JMeter CLI + HTML report). Số liệu tính từ `.jtl` thô bằng `scripts/analyze_jtl.py` (kết quả đầy đủ ở `results/<scenario>/run-1/analysis.txt`). Mỗi kịch bản **chạy một lần**.
+Mỗi lần chạy: `scripts/run-test.sh` (restart backend + seed lại + monitor mỗi giây + JMeter CLI + HTML report). Số liệu tính từ `.jtl` thô bằng `scripts/analyze_jtl.py` (kết quả đầy đủ ở `results/<scenario>/run-N/analysis.txt`).
 
-Môi trường: MacBook Pro 14" (M4, 10 core, 16 GB), macOS 27.2.1, hostname `SUPAR-Mega-Ukulele.local` (`evidence/hardware/fastfetch.txt`). **JMeter và backend chạy cùng một máy**, JMeter `-Xms1g -Xmx4g`, mô hình closed. Trước các lần chạy RAM đã dùng 13.8/16 GiB, swap 6.25/7 GiB; `memory_pressure` báo 46% còn trống.
+Môi trường: MacBook Pro 14" (M4, 10 core, 16 GB), macOS 27.2.1, hostname `SUPAR-Mega-Ukulele.local` (`evidence/hardware/fastfetch.txt`). **JMeter và backend chạy cùng một máy**, JMeter `-Xms1g -Xmx4g`, mô hình closed. Trước các lần chạy RAM đã dùng 13.8/16 GiB, swap 6.25/7 GiB; `memory_pressure` báo 46% còn trống. Các lần có chụp màn hình còn chạy thêm cửa sổ iTerm2 và `htop`, ảnh hưởng rất nhỏ.
 
-Vệ sinh giữa các lần chạy (và bước reset lockout): `prepare-run.sh` restart backend (reseed DB, xoá lockout/giỏ hàng/đơn hàng), seed lại 500 sản phẩm + 2,020 user, chờ `node` rảnh (CPU 0%) rồi mới chạy. Chạy tuần tự từng plan, không chạy song song.
+Vệ sinh giữa các lần chạy (và bước reset lockout): `prepare-run.sh` restart backend (reseed DB, xoá lockout/giỏ hàng/đơn hàng), seed lại 500 sản phẩm + 2,020 user, chờ `node` rảnh rồi mới chạy. Chạy tuần tự từng plan, không chạy song song.
 
-## 1. Kết quả
+## 1. Kết quả theo kịch bản (mọi lần chạy)
+
+`run-1` là lần chạy chính thức đầu tiên. `run-2`, `run-3` là các lần lặp (dùng để chụp màn hình), cho thấy mức dao động giữa các lần chạy.
 
 | | Load | Spike | Stress | Endurance |
 |---|---|---|---|---|
 | Tải | 100 thread, think 1–3 s | nền 50 thread + burst 2,500 thread (think 0.1–0.4 s) vào giây 60 | 0 → 3,000 thread trong 600 s, giữ tới 720 s, think 0.1–0.4 s | 1,200 thread, ramp 60 s, giữ 12 phút, think 0.1–0.4 s |
-| Tổng mẫu | 16,425 | ≈ 1.09 triệu | 3,978,219 | 3,542,470 |
-| Throughput | **50 req/s** | trước 54 → trong ≈ 8,460 → sau 24 | tăng tuyến tính tới ~7,700, bình nguyên 7,900–8,200, sau gãy ~6,200 | **4,740 req/s** ổn định |
-| p95 | 3 ms (≤ 4 ms mọi label) | trước 2 ms → trong 110 ms → sau 3 ms | 3–5 ms tới ~1,500 thread, knee ~2,100 thread, ≥ 500 ms từ ~giây 570, ~1 s ở giây 630+ | 2–3 ms (một bucket 8 ms) |
-| Lỗi | 0 | **6,950 (≈ 0.68%)** | **26,427 (0.66%)**, từ giây 623 | 0 |
-| `node` CPU tối đa | 5.9% | ~72% | 80% | 50.7% |
-| `node` RSS tối đa (`ps`) | 110 MB | 225 MB | **462 MB** (364 MB cuối tải) | 194 MB |
-| Phán quyết D7 (chỉ Load phán PASS/FAIL) | **PASS** | mô tả | mô tả | mô tả |
+| Số lần chạy | 3 | 2 | 3 | 2 |
+| Throughput | 49.5, 49.5, 49.7 req/s | trong burst: 8,458 / 8,974 req/s | bình nguyên (giây 480–570): 8,132 / 8,646 / 8,611 req/s | 4,721 / 4,741 req/s |
+| p95 | 3 ms (mọi lần) | trong burst: 110 / 76 ms; trước và sau: 2–3 ms | p95 ≥ 500 ms đầu tiên ở giây 570 / 460 / 570 | 2 ms (mọi lần) |
+| Lỗi | 0 (mọi lần) | **6,950 (0.68%)** / **229 (0.02%)** | **26,427 (0.66%) / 49,947 (1.18%) / 37,297 (0.94%)** | 0 (mọi lần) |
+| Lỗi đầu tiên | — | giây ~119 / ~180 | giây 623 / 612 / 589 | — |
+| Phán quyết D7 (chỉ Load phán PASS/FAIL) | **PASS** (3/3) | mô tả | mô tả | mô tả |
 
-- **Lockout probe** chạy trong cả 4 plan, mỗi lần đúng 401 → 401 → 403 → 403.
-- **Hồi phục:** sau Spike, nhóm nền về p95 2–3 ms ngay. Sau Stress, canary 20 thread (890 mẫu) cho p95 = 3 ms, 0 lỗi.
-- **Max stable RPS** (trước knee của Stress): ≈ 7,700 req/s ở ~2,100 thread. Endurance chạy ở 4,740 req/s (≈ 62% mức đó, thấp hơn mục tiêu 70% vì số thread được ước lượng, chưa đo).
-- **Kết nối:** mẫu có `Connect > 0` ≈ 0.1–0.3% ở mọi lần chạy (Load 1.7%), `TIME_WAIT` bằng 0. `netstat -s`: `listen queue overflow` = 0 trước và sau Stress.
+- **Lockout probe** chạy trong mọi lần chạy của cả 4 plan: đúng 401 → 401 → 403 → 403.
+- **Hồi phục:** sau Spike, nhóm nền về p95 2–3 ms ngay. Sau Stress, canary 20 thread cho p95 = 3 ms, 0 lỗi (cả 3 lần).
+- **Max stable RPS** (trước knee của Stress): ≈ 7,700 req/s ở ~2,100 thread (từ run-1). Endurance chạy ở ~4,730 req/s (≈ 61% mức đó, thấp hơn mục tiêu 70% vì số thread được ước lượng, chưa đo).
+- **Kết nối:** mẫu có `Connect > 0` ≈ 0.1–0.3% ở các lần chạy nặng (Load 1.7%), `TIME_WAIT` bằng 0. `netstat -s`: `listen queue overflow` = 0 trước và sau Stress run-1.
 
-## 2. Lỗi trong Spike và Stress
+## 2. Tài nguyên (đọc kỹ, có một lỗi đo đã được sửa)
 
-Toàn bộ lỗi là `java.net.SocketException`: `Connection reset by peer` (~90%), `Connection reset`, `Broken pipe`. Không có lỗi nào có mã HTTP. Mỗi lỗi mất ≤ 42 ms. Chúng dồn thành cụm vài giây (Spike: giây 119–128 và 180–188; Stress: giây 620–660 và 690–720). Ở Stress, login chịu 77% số lỗi (≈ 15% request login).
+**Monitor CPU ban đầu đo thấp.** Phiên bản đầu của `scripts/monitor.py` lấy CPU từ mẫu thứ hai của `top -l 2 -s 1`. Hiệu chuẩn ngày 21/11 (`docs/analysis/probe/cpu-calibration-2000vu.csv`) cho thấy ở tải nặng nó đọc thấp khoảng 35–50% (`top -l 2 -s 1` ≈ 67%, `top -l 3 -s 2` ≈ 106%, tăng CPU time thực ≈ 105–137%). Monitor đã được sửa để tính từ chênh lệch CPU time tích luỹ và khớp với `top -s 2`.
 
-**Chưa xác định nguyên nhân.** Dữ kiện: backend không ghi log lỗi và không restart, `listen queue overflow` = 0, CPU `node` ở 65–80%. Ở Stress, lỗi bắt đầu khi RSS `node` vượt ~300 MB và đã giữ 3,000 thread trong hơn 20 giây, nhưng đây mới là tương quan. Probe giữ 3,000 thread chỉ 30 s không có lỗi nào. Để kết luận cần đo thêm (profile `node`, theo dõi event loop lag, thử chạy JMeter từ máy khác).
+- **Các cột `node_cpu` và `java_cpu` trong `resources.csv` của các lần chạy trước khi sửa (probe, Load run-1/2, Spike run-1/2, Stress run-1/2, Endurance run-1/2) không đáng tin.** Cột RSS và mọi số liệu từ `.jtl` không bị ảnh hưởng. Các con số "`node` CPU tối đa 72–80%" đã ghi ở các bản trước là sai (thấp).
+- **Số CPU đáng tin duy nhất ở tải bão hoà** đến từ Stress run-3 (monitor đã sửa), giây 480–720: `node` trung bình **101%** (tối đa 140%) của một core, `java` trung bình **129%** (tối đa 211%), trên máy 10 core. `htop` ở Spike run-2 (ảnh `spike-t140s.png`) cũng cho `node` ≈ 128%, `java` ≈ 155%.
+- **Diễn giải thận trọng:** `node` dùng ~1.0–1.4 core khi throughput chạm bình nguyên ~8,000–8,600 req/s, phù hợp với việc event loop của `node` (cùng thread pool của SQLite) là nút cổ chai. Đây vẫn chỉ là giả thuyết: JMeter cũng dùng 1.3–2 core và chưa tách được ảnh hưởng của loopback.
+- **RSS `node` (đáng tin):** Load 110–132 MB; Spike 225 MB; Endurance 149 → 193 MB (cả 2 lần); Stress **462 / 303 / 560 MB** (run-1/2/3), tăng dần theo tải và không về mức đầu ngay sau khi hạ tải.
 
-## 3. Điểm cần ghi vào báo cáo
+## 3. Lỗi trong Spike và Stress
 
-- "Điểm gãy" của Stress là: knee của latency (~2,100 thread), bình nguyên throughput (~8,000 req/s), rồi suy giảm (p95 ≥ 500 ms, lỗi reset, throughput giảm ~25%) khi giữ 3,000 thread.
-- Load chỉ dùng ~0.6% công suất đo được; kết quả PASS là tầm thường. Đây là tải "dự kiến", không phải tải tối đa.
-- Endurance 12 phút ở 4,740 req/s: RSS tăng nhẹ 174 → 194 MB (tương quan với giỏ hàng nằm trong RAM) nhưng 12 phút chưa đủ để kết luận có rò rỉ bộ nhớ. Vài đợt chậm ngắn không giải thích được (p99 360 ms ở giây ~300, 79 ms ở ~540).
-- Hạn chế: mỗi kịch bản một lần chạy, cùng một máy, closed model (coordinated omission), dữ liệu tổng hợp, SUT reseed khi restart.
+Toàn bộ lỗi là `java.net.SocketException`: `Connection reset by peer` (~90%), `Connection reset`, `Broken pipe`. Không có lỗi nào có mã HTTP. Mỗi lỗi mất ≤ 42 ms. Chúng dồn thành cụm vài giây. Ở Stress, login chịu 77–82% số lỗi (≈ 15% request login ở đoạn gãy).
 
-## 4. Chưa làm
+**Điều đã lặp lại ổn định ở cả 3 lần Stress:** lỗi bắt đầu ở giây 589–623, tức đúng lúc ramp chạm 3,000 thread (ramp 600 s); p95 ≥ 500 ms từ giây 460–570; throughput bình nguyên 8.1–8.6k req/s; canary hồi phục ngay. **Điều dao động mạnh:** tỷ lệ lỗi (0.66–1.18%) và số lỗi của Spike (229 so với 6,950, gấp 30 lần).
 
-- Screenshot JMeter cùng resource monitor khi chạy, và screenshot `fastfetch` (cần bạn chụp). Chưa có video demo.
-- Chưa mở `.jmx` trong JMeter GUI để chụp listener (Summary Report/Aggregate Report/View Results Tree) từ file `.jtl`.
-- `.jtl` thô của Spike/Stress/Endurance (176 MB, 400 MB+, 350 MB) vượt giới hạn 100 MB của GitHub, nên repo chứa bản `results.jtl.gz`. Bản raw nằm ở local (đã `.gitignore`).
+**Nguyên nhân chưa xác định.** Giả thuyết "lỗi bắt đầu khi RSS `node` vượt ~300 MB" **không được ủng hộ**: tỷ lệ lỗi của ba lần gần nhau (0.66–1.18%) trong khi RSS tối đa chênh nhau gần gấp đôi (303–560 MB), và run-2 có nhiều lỗi nhất với RSS thấp nhất. Dữ kiện còn lại: backend không ghi log lỗi và không restart, `listen queue overflow` = 0, lỗi bắt đầu quanh lúc đạt 3,000 kết nối đồng thời. Chưa đo được: số kết nối mở của `node`, event loop lag, giới hạn kết nối của hệ điều hành. Để kết luận cần đo thêm.
+
+## 4. Điểm cần ghi vào báo cáo
+
+- "Điểm gãy" của Stress: knee của latency (~2,100 thread, ~7,700 req/s), bình nguyên throughput ~8,000–8,600 req/s, rồi suy giảm khi giữ 3,000 thread (p95 tới ~1 s, lỗi reset 0.66–1.18%, throughput giảm ~25%).
+- Load chỉ dùng ~0.6% công suất đo được; kết quả PASS là tầm thường, đây là tải "dự kiến", không phải tải tối đa.
+- Endurance 12 phút ở ~4,730 req/s: RSS tăng 149 → 193 MB (tương quan với giỏ hàng nằm trong RAM) nhưng 12 phút chưa đủ để kết luận rò rỉ bộ nhớ.
+- Có những đợt chậm ngắn chưa giải thích được (p99 vài trăm ms trong một bucket, mọi label cùng chậm).
+- Hạn chế: 2–3 lần chạy mỗi kịch bản, cùng một máy, closed model (coordinated omission), dữ liệu tổng hợp, SUT reseed khi restart.
+
+## 5. Bằng chứng màn hình (`evidence/screenshots/`)
+
+Mỗi ảnh là toàn màn hình, trái: log JMeter (summariser mỗi 30 s), phải: `htop` chỉ gồm `node` và `java` cùng thanh CPU/RAM toàn máy. Ảnh được chụp tự động bằng `screencapture` ở các mốc thời gian (hậu tố `tNNNs` = giây kể từ lúc bắt đầu).
+
+| Tiền tố | Lần chạy | Mốc chụp |
+|---|---|---|
+| `load-*` | Load run-3 | 90, 180, 270 s, khi kết thúc |
+| `spike-*` | Spike run-2 | 40 (trước), 100, 140, 180 (trong burst), 260 s (sau), khi kết thúc |
+| `stress-*` | Stress run-2 | 120, 300, 420, 770 s (canary), khi kết thúc. Hai ảnh t560 và t700 đã bị loại vì chụp nhầm cửa sổ cũ |
+| `stress-run3-*` | Stress run-3 | 240, 420, 540, 600, 630, 650, 680, 740 (đang gãy), 780 s (canary), khi kết thúc |
+| `endurance-*` | Endurance run-2 | 120, 400, 740 s, khi kết thúc |
+
+Mỗi ảnh đã được kiểm tra bằng OCR (số `Active` và lỗi trong log khớp với mô hình tải của plan). Ảnh `stress-run3-t650s/t680s/t740s` là các khung hình đang gãy tốt nhất (bộ đếm lỗi 0.19% → 0.41% → 0.94%).
+
+## 6. Chưa làm
+
+- Screenshot `fastfetch` trong terminal của bạn (có file text `evidence/hardware/fastfetch.txt`).
+- Chụp 3 loại listener (Summary Report, Aggregate Report, View Results Tree) từ file `.jtl` trong JMeter GUI. Tôi không có quyền Accessibility để điều khiển GUI JMeter bằng script.
+- Video demo (bạn tự quay).
+- `.jtl` thô của Spike/Stress/Endurance run-1 (176 MB, 400 MB+, 350 MB) vượt giới hạn 100 MB của GitHub nên repo chứa `results.jtl.gz`. Các lần lặp (run-2, run-3) chỉ lưu report, `resources.csv` và `analysis.txt` trong git để tránh phình repo; `.jtl` của chúng nằm ở local.
