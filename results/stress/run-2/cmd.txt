@@ -1,0 +1,3 @@
+jmeter -n -t testplans/23120264_Stress_20261120.jmx -l results/stress/run-2/results.jtl -e -o results/stress/run-2/report 
+start 2026-11-21 12:30:28
+end   2026-11-21 12:44:39

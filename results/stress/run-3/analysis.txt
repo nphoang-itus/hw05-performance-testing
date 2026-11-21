@@ -1,0 +1,50 @@
+samples=3968826 duration~810s  main-flow=3967924
+whole run (main flow)        n= 3967924 req/s=   4899 avg=  64.3 p50=  10 p95=  209 p99= 1127 max= 5608 err=37297 (0.94%)
+
+window 0-720s:
+window (main flow)           n= 3967924 req/s=   5511 avg=  64.3 p50=  10 p95=  209 p99= 1127 max= 5608 err=37297 (0.94%)
+
+per label in window:
+  01 POST /api/login         n=  592039 req/s=    822 avg=  75.5 p50=  10 p95=  235 p99= 1266 max= 5608 err=27759 (4.69%)
+  02 GET /api/products?search= n=  563741 req/s=    783 avg=  68.6 p50=  12 p95=  254 p99= 1139 max= 5605 err=611 (0.11%)
+  03 GET /api/products/:id   n=  563280 req/s=    782 avg=  68.4 p50=  12 p95=  237 p99= 1148 max= 5591 err=1088 (0.19%)
+  04 GET /api/products?search= (2) n=  562802 req/s=    782 avg=  68.3 p50=  12 p95=  233 p99= 1147 max= 5606 err=1484 (0.26%)
+  05 GET /api/products/:id (2) n=  562330 req/s=    781 avg=  66.4 p50=  12 p95=  213 p99= 1116 max= 5580 err=1816 (0.32%)
+  06 POST /api/cart          n=  561942 req/s=    780 avg=  25.6 p50=   4 p95=   64 p99=  514 max= 5185 err=2178 (0.39%)
+  07 POST /api/checkout      n=  561790 req/s=    780 avg=  76.8 p50=  12 p95=  357 p99= 1198 max= 5601 err=2361 (0.42%)
+LOCKOUT (all)                n=      20 req/s=      0 avg=   4.6 p50=   2 p95=   26 p99=   26 max=   26 err=0 (0.00%)
+CANARY (all)                 n=     882 req/s=      1 avg=   1.3 p50=   1 p95=    3 p99=    4 max=   18 err=0 (0.00%)
+
+over time (30s buckets, main flow):  t  req/s  threads  p50  p95  p99  max  err
+      0     304    153    1    2    3    11    0
+     30     898    303    1    2    3    16    0
+     60    1495    453    1    2    3    12    0
+     90    2088    603    1    2    3    13    0
+    120    2688    753    1    2    3    29    0
+    150    3277    903    1    2    3    15    0
+    180    3865   1053    1    2    4    19    0
+    210    4458   1203    1    3   12    36    0
+    240    5034   1353    1    4    9    28    0
+    270    5601   1504    1    5   10    34    0
+    300    6172   1653    1    6   12    38    0
+    330    6745   1803    2    9   22    49    0
+    360    7290   1953    2   10   21    61    0
+    390    7706   2103    3   30   90   487    0
+    420    8328   2253    6   27   46   112    0
+    450    8330   2403   15   71  155   447    0
+    480    8530   2553   33   83  179   376    0
+    510    8444   2703   48  116  215   763    0
+    540    8860   2862   56  118  253  2018    0
+    570    7057   3000   63  945 1100  5208 3596
+    600    6216   3000   67 1011 1407  4685 4427
+    630    6237   3000   66 1273 1483  5608 6632
+    660    6460   3000   61 1129 1520  5218 13232
+    690    6183   3000   64 1080 1537  4170 9410
+
+resources in window: node cpu avg=87.1 max=139.5% | node rss first=97 max=560 last=545 MB | java cpu avg=117.5 max=210.6% | TIME_WAIT max=0
+whole-run node rss max=560 MB
+Connect>0 in window: 0.33% of samples
+
+SLO (D7) in window:
+  p95<500ms & err<1.0% for every label: FAIL ['01 POST /api/login']
+  node CPU<80.0%: FAIL (max 139.5) | node RSS<300.0MB: FAIL (max 560)

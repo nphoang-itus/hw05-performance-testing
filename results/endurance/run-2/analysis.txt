@@ -1,0 +1,39 @@
+samples=3557104 duration~780s  main-flow=3557084
+whole run (main flow)        n= 3557084 req/s=   4561 avg=   1.1 p50=   1 p95=    2 p99=    7 max=  446 err=0 (0.00%)
+
+window 60-780s:
+window (main flow)           n= 3413388 req/s=   4741 avg=   1.1 p50=   1 p95=    2 p99=    7 max=  446 err=0 (0.00%)
+
+per label in window:
+  01 POST /api/login         n=  487630 req/s=    677 avg=   1.2 p50=   1 p95=    2 p99=    8 max=  356 err=0 (0.00%)
+  02 GET /api/products?search= n=  487642 req/s=    677 avg=   1.2 p50=   1 p95=    2 p99=    7 max=  446 err=0 (0.00%)
+  03 GET /api/products/:id   n=  487655 req/s=    677 avg=   1.2 p50=   1 p95=    2 p99=    7 max=  381 err=0 (0.00%)
+  04 GET /api/products?search= (2) n=  487616 req/s=    677 avg=   1.2 p50=   1 p95=    2 p99=    7 max=  358 err=0 (0.00%)
+  05 GET /api/products/:id (2) n=  487618 req/s=    677 avg=   1.2 p50=   1 p95=    2 p99=    8 max=  356 err=0 (0.00%)
+  06 POST /api/cart          n=  487619 req/s=    677 avg=   0.5 p50=   0 p95=    1 p99=    3 max=  276 err=0 (0.00%)
+  07 POST /api/checkout      n=  487608 req/s=    677 avg=   1.4 p50=   1 p95=    2 p99=    8 max=  383 err=0 (0.00%)
+LOCKOUT (all)                n=      20 req/s=      0 avg=   0.8 p50=   1 p95=    4 p99=    4 max=    4 err=0 (0.00%)
+
+over time (60s buckets, main flow):  t  req/s  threads  p50  p95  p99  max  err
+    -60       0      6   15   15   15    15    0
+      0    2395   1201    1    2    3    23    0
+     60    4743   1201    1    2    5    59    0
+    120    4742   1200    1    2    3    29    0
+    180    4754   1200    1    2    3    34    0
+    240    4754   1200    1    2    3    25    0
+    300    4697   1200    1    5   76   446    0
+    360    4731   1200    1    2   18   106    0
+    420    4751   1200    1    2    5    50    0
+    480    4750   1200    1    2    3    24    0
+    540    4746   1200    1    2    3    21    0
+    600    4730   1200    1    2   15   297    0
+    660    4758   1200    1    2    3    35    0
+    720    4734   1200    1    2    6    67    0
+
+resources in window: node cpu avg=35.3 max=48.3% | node rss first=160 max=193 last=134 MB | java cpu avg=23.4 max=59.2% | TIME_WAIT max=0
+whole-run node rss max=193 MB
+Connect>0 in window: 0.08% of samples
+
+SLO (D7) in window:
+  p95<500ms & err<1.0% for every label: PASS
+  node CPU<80.0%: PASS (max 48.3) | node RSS<300.0MB: PASS (max 193)

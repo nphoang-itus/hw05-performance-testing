@@ -1,0 +1,1604 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795238820070,4,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-509,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,4
+1795238820086,1,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-516,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/102,0,0,1
+1795238820090,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-462,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=sony,0,0,0
+1795238820090,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-440,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820090,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-496,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820090,1,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-581,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=ultra,0,0,1
+1795238820103,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-476,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=earbuds,0,0,0
+1795238820103,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-577,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=32gb,0,0,0
+1795238820103,1,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-488,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=mouse,0,0,1
+1795238820115,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-432,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820115,1,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-532,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/3,0,0,1
+1795238820128,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-477,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=lenovo,0,0,0
+1795238820136,1,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-598,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=hp,0,0,1
+1795238820136,1,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-470,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,1
+1795238820151,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-510,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820152,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-502,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/44,0,0,0
+1795238820156,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-449,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820157,1,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-576,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/343,0,0,1
+1795238820159,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-519,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=headphone,0,0,0
+1795238820160,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-528,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=charger,0,0,0
+1795238820160,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-572,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820163,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-523,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820170,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-508,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=lenovo,0,0,0
+1795238820170,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-486,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820174,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-526,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=iphone,0,0,0
+1795238820174,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-536,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820188,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-556,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/98,0,0,0
+1795238820188,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-512,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/206,0,0,0
+1795238820190,1,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-575,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,1
+1795238820196,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-534,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820204,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-595,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/42,0,0,0
+1795238820204,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-530,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820205,1,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-489,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,1
+1795238820210,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-603,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=oppo,0,0,0
+1795238820215,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-578,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820218,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-490,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/393,0,0,0
+1795238820223,1,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-557,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,1
+1795238820224,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-518,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=16gb,0,0,0
+1795238820225,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-586,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820237,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-517,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820248,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-476,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/310,0,0,0
+1795238820249,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-563,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/263,0,0,0
+1795238820249,1,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-567,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,1
+1795238820254,1,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-477,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/347,0,0,0
+1795238820256,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-537,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820258,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-580,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/402,0,0,0
+1795238820260,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-598,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/401,0,0,0
+1795238820265,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-507,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820270,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-597,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820270,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-589,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/403,0,0,0
+1795238820274,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-462,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/182,0,0,0
+1795238820275,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-421,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=headphone,0,0,0
+1795238820275,1,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-542,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,1
+1795238820277,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-609,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820283,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-486,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820288,1,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-583,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=logitech,0,0,1
+1795238820296,1,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-596,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=dell,0,0,1
+1795238820299,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-521,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820306,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-530,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820307,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-432,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820307,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-544,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=hp,0,0,0
+1795238820332,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Broken pipe,Spike burst - 2500 VU 2-573,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2666,0,2500,2550,http://localhost:3000/api/products/433,0,0,0
+1795238820341,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-588,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820346,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-548,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=anker,0,0,0
+1795238820348,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-581,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/341,0,0,0
+1795238820349,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-522,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820352,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-540,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820355,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-565,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=oppo,0,0,0
+1795238820355,1,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-528,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/371,0,0,1
+1795238820358,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-566,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=sony,0,0,0
+1795238820358,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-575,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820374,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-536,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820376,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-508,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/385,0,0,0
+1795238820389,1,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-546,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,1
+1795238820390,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-535,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820412,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-486,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820415,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-578,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820417,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-637,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820417,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-615,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820421,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-567,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820421,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-440,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820427,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-512,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=cable,0,0,0
+1795238820432,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-632,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820433,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-490,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=webcam,0,0,0
+1795238820434,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-608,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820435,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-544,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/22,0,0,0
+1795238820435,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-635,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=ultra,0,0,0
+1795238820435,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-517,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820439,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-516,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=dell,0,0,0
+1795238820441,1,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-605,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=keyboard,0,0,1
+1795238820441,1,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-590,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/158,0,0,1
+1795238820449,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-607,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820450,1,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-526,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/49,0,0,1
+1795238820451,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-617,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820451,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-675,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/503,0,0,0
+1795238820456,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-623,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=ultra,0,0,0
+1795238820457,1,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-643,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=16gb,0,0,0
+1795238820464,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-449,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820464,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-523,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820465,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-621,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820476,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-589,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820476,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-593,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820479,1,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-573,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,1
+1795238820482,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-507,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820484,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-588,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820485,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-550,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/66,0,0,0
+1795238820487,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-545,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820487,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-638,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820490,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-470,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820490,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-604,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820490,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-522,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820495,1,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-488,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/24,0,0,1
+1795238820498,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-572,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820500,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-510,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820510,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-630,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/121,0,0,0
+1795238820510,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-489,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820510,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-642,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=cable,0,0,0
+1795238820516,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-519,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/77,0,0,0
+1795238820517,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-653,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=lenovo,0,0,0
+1795238820523,1,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-655,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/61,0,0,1
+1795238820523,1,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-628,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=xiaomi,0,0,1
+1795238820523,1,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-611,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=32gb,0,0,1
+1795238820531,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-670,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820533,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-661,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820535,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-591,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820535,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-625,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/258,0,0,0
+1795238820537,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-528,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820537,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-587,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820540,1,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-650,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=iphone,0,0,1
+1795238820548,1,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-527,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/349,0,0,1
+1795238820549,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-584,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=headphone,0,0,0
+1795238820549,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-544,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820552,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-540,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820553,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-633,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820555,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-629,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820555,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-680,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820561,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-595,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820563,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-562,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820566,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-603,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/280,0,0,0
+1795238820569,1,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-526,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,1
+1795238820569,1,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-712,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/183,0,0,1
+1795238820571,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-476,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820571,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-542,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820571,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-534,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820575,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-581,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820575,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-646,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=xiaomi,0,0,0
+1795238820576,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-583,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/281,0,0,0
+1795238820577,1,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-639,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,1
+1795238820584,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-512,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/346,0,0,0
+1795238820586,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-621,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820588,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-601,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=headphone,0,0,0
+1795238820589,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-637,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820590,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-574,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/239,0,0,0
+1795238820590,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-567,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820600,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-684,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=16gb,0,0,0
+1795238820600,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-522,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820601,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-605,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/405,0,0,0
+1795238820607,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-545,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820614,1,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-657,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/491,0,0,1
+1795238820615,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-688,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/491,0,0,0
+1795238820617,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-649,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820619,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-568,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/41,0,0,0
+1795238820619,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-623,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/497,0,0,0
+1795238820620,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-697,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820620,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-462,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=oppo,0,0,0
+1795238820620,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-588,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820623,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-638,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820623,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-609,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820623,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-508,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=sony,0,0,0
+1795238820627,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-575,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820627,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-565,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/480,0,0,0
+1795238820631,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-486,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820634,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-614,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820636,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-632,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820636,2,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset,Spike burst - 2500 VU 2-530,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2601,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820652,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-592,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=webcam,0,0,0
+1795238820652,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-663,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=dell,0,0,0
+1795238820653,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-624,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820653,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-648,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820653,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-628,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/66,0,0,0
+1795238820659,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-596,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/327,0,0,0
+1795238820659,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-644,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=lenovo,0,0,0
+1795238820666,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-630,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820667,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-564,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/231,0,0,0
+1795238820668,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-578,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820670,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-488,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=headphone,0,0,0
+1795238820670,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-681,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=xiaomi,0,0,0
+1795238820676,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-658,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/166,0,0,0
+1795238820677,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-595,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820682,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-440,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820688,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-550,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820691,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-621,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820691,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-635,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/235,0,0,0
+1795238820691,0,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-552,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=hp,0,0,0
+1795238820699,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-626,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820699,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-696,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820699,1,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-646,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/63,0,0,1
+1795238820700,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-516,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/199,0,0,0
+1795238820705,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-490,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/225,0,0,0
+1795238820719,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-560,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/472,0,0,0
+1795238820719,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-572,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820725,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-636,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/395,0,0,0
+1795238820738,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-462,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/264,0,0,0
+1795238820742,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-583,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820746,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-639,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820747,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-667,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820747,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-536,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820746,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-486,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820758,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-542,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820758,0,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-704,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/50,0,0,0
+1795238820758,1,SPIKE 02 GET /api/products?search=,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-640,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=32gb,0,0,1
+1795238820758,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-615,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820760,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-657,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=lenovo,0,0,0
+1795238820763,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Broken pipe,Spike burst - 2500 VU 2-567,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2773,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820764,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-508,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/50,0,0,0
+1795238820765,0,SPIKE 07 POST /api/checkout,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-608,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/checkout,0,0,0
+1795238820764,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Broken pipe,Spike burst - 2500 VU 2-670,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2773,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820772,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-691,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=mouse,0,0,0
+1795238820778,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-686,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820780,1,SPIKE 03 GET /api/products/:id,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-641,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/255,0,0,1
+1795238820782,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-652,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/cart,0,0,0
+1795238820792,1,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-662,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=charger,0,0,1
+1795238820809,0,SPIKE 05 GET /api/products/:id (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-659,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products/168,0,0,0
+1795238820809,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-470,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820809,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-664,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820812,0,SPIKE 04 GET /api/products?search= (2),Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-605,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/products?search=hp,0,0,0
+1795238820817,1,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-619,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,1
+1795238820820,0,SPIKE 01 POST /api/login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Connection reset by peer (connect failed),Spike burst - 2500 VU 2-638,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2352,0,2500,2550,http://localhost:3000/api/login,0,0,0
+1795238820832,0,SPIKE 06 POST /api/cart,Non HTTP response code: java.net.SocketException,Non HTTP response message: Broken pipe,Spike burst - 2500 VU 2-712,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: java.net.SocketException]]]
+
+****** comparison: [[[200                                             ]]]
+
+/",2773,0,2500,2550,http://localhost:3000/api/cart,0,0,0
