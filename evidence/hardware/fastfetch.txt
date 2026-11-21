@@ -1,0 +1,26 @@
+                     ..'          nphoang@SUPAR-Mega-Ukulele
+                 ,xNMM.           --------------------------
+               .OMMMMo            OS: macOS Golden Gate 27.2.1 (26B131) arm64
+               lMM"               Host: MacBook Pro (14-inch, 2024, Three Thunderbolt 4 ports)
+     .;loddo:.  .olloddol;.       Kernel: Darwin 27.2.0
+   cKMMMMMMMMMMNWMMMMMMMMMM0:     Uptime: 21 hours, 16 mins
+ .KMMMMMMMMMMMMMMMMMMMMMMMWd.     Packages: 141 (brew), 26 (brew-cask)
+ XMMMMMMMMMMMMMMMMMMMMMMMX.       Shell: zsh 5.9
+;MMMMMMMMMMMMMMMMMMMMMMMM:        Display (Color LCD): 3024x1964 @ 2x in 14", 120 Hz [Built-in]
+:MMMMMMMMMMMMMMMMMMMMMMMM:        Window Manager: Quartz Compositor 1.600.0
+.MMMMMMMMMMMMMMMMMMMMMMMMX.       WM Theme: Multicolor (Dark)
+ kMMMMMMMMMMMMMMMMMMMMMMMMWd.     Theme: Liquid Glass
+ 'XMMMMMMMMMMMMMMMMMMMMMMMMMMk    Font: .AppleSystemUIFont [System], Helvetica [User]
+  'XMMMMMMMMMMMMMMMMMMMMMMMMK.    Cursor: Fill - White, Outline - Black (32px)
+    kMMMMMMMMMMMMMMMMMMMMMMd      Terminal: claude
+     ;KMMMMMMMWXXWMMMMMMMk.       CPU: Apple M4 (4+6) @ 4.46 GHz
+       "cooc*"    "*coo'"         GPU: Apple M4 (10) @ 1.58 GHz [Integrated]
+                                  Memory: 13.84 GiB / 16.00 GiB (86%)
+                                  Swap: 6.25 GiB / 7.00 GiB (89%)
+                                  Disk (/): 353.48 GiB / 460.43 GiB (77%) - apfs [Read-only]
+                                  Local IP (en0): 172.16.1.85/16
+                                  Battery (bq40z651): 68% (5 hours, 39 mins remaining) [Discharging]
+                                  Locale: en_AU.UTF-8
+                                  
+                                  [40m   [41m   [42m   [43m   [44m   [45m   [46m   [47m   [m
+                                  [100m   [101m   [102m   [103m   [104m   [105m   [106m   [107m   [m

@@ -644,6 +644,149 @@ ok duyệt nha
 Smoke test bản thu nhỏ cho plan Endurance mới và Spike đã đổi, để chắc chúng chạy được trước khi ghi vào thiết kế.
 
 Spike thu nhỏ có 2 lỗi, cần xem là gì trước khi coi plan là ổn.
+
+`#12` và `#13` là thông báo tác vụ nền bị script đọc nhầm thành prompt; prompt thật của bạn là `#14`. Ghi vào audit rồi commit.
+
+Đã áp dụng các đề xuất vào plan (commit `2f44d1c` và `0e5b115`, chưa push). Ba plan đã đổi và plan Endurance mới chỉ chạy thử bản thu nhỏ, chưa chạy tải thật.
+
+| Plan | Cấu hình mới |
+|---|---|
+| Stress | 3,000 thread, ramp 600 s, giữ 120 s, think 0.1–0.4 s |
+| Spike | giữ nền 50 thread; burst 2,500 thread, think 0.1–0.4 s, vào trong 10 s |
+| Endurance | plan mới, 1,200 thread, ramp 60 s, giữ 12 phút, think 0.1–0.4 s, Summary Report, có lockout probe |
+| Load | giữ 100 thread |
+
+**Spike:** bản thu nhỏ có 2 lỗi lockout (403 thay vì 401). Lỗi do cách tôi chạy thử, không phải lỗi plan. Tôi chạy hai smoke test liền nhau mà không restart backend, nên `lock0001` vẫn bị khoá 180 s từ lần trước. Khi chạy chính thức phải restart giữa hai lần chạy (D10); `run-test.sh` đã làm việc này.
+
+**Điều chỉnh tài liệu:** `test-design.md` §3 và §8 đã ghi các thay đổi. Dòng audit số 11 ghi rõ `prompt-log.md #12` và `#13` là thông báo tác vụ nền bị script đọc nhầm thành prompt, prompt thật của bạn là `#14`.
+
+**Chưa kiểm chứng:**
+- Con số 1,200 thread của Endurance chỉ là ước lượng từ Little's Law dựa trên probe. Lần chạy thật mới cho biết có ổn định không, và RSS của `node` có vượt 300 MB không.
+- Các plan vẫn chưa được mở trong JMeter GUI.
+
+**Việc kế tiếp (2.2):** chạy chính thức lần lượt Load → Spike → Stress → Endurance, mỗi lần một lệnh:
+```
+bash scripts/run-test.sh testplans/<plan>.jmx results/<scenario>/run-1
+```
+Mỗi lần restart, seed, monitor và xuất HTML report. Riêng lúc chạy tôi không quay được màn hình hay chụp Activity Monitor cho bạn. Phần cần bạn làm khi chạy: chụp JMeter cùng Activity Monitor trong một khung hình để làm bằng chứng và cho video demo. Tôi chạy Load trước nhé, hay bạn muốn mở các `.jmx` trong GUI để kiểm tra trước?
+````
+
+---
+
+### #15 — 2026-11-21 11:05 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ok làm 2.2 đi
+````
+- **Output (verbatim, text only):**
+````text
+Bắt đầu 2.2 với Load. Tôi lưu thông tin phần cứng dạng text, rồi chạy Load chính thức ở nền để bạn kịp chụp màn hình (JMeter cùng Activity Monitor) trong lúc chạy.
+
+Áp lực bộ nhớ ổn (46% còn trống, swap là phần tồn đọng cũ), nên chạy được. Khởi động Load chính thức (360 s, khoảng 7 phút kể cả seed và tạo report).
+
+**Load run-1 đang chạy** (bắt đầu ~00:00, kéo dài khoảng 6 phút, sau đó tạo HTML report).
+
+Phần của bạn: trong lúc đang chạy, chụp **một khung hình có cả terminal JMeter và Activity Monitor** (cột CPU, Memory, Threads, lọc `node` và `java`) vào `evidence/screenshots/`. Đỉnh tải ở khoảng 60–360 s.
+
+Khi xong tôi sẽ phân tích kết quả Load, rồi chạy tiếp Spike → Stress → Endurance, mỗi lần báo bạn để chụp. Hardware đã lưu text ở `evidence/hardware/fastfetch.txt` (hostname `SUPAR-Mega-Ukulele.local`). Bạn vẫn cần chụp screenshot `fastfetch` trong terminal của bạn.
+````
+
+---
+
+### #16 — 2026-11-21 11:12 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>bb2f14k1s</task-id>
+<tool-use-id>toolu_01GcN2cNvVv95NcpPkmg5jKs</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/bb2f14k1s.output</output-file>
+<status>completed</status>
+<summary>Background command "bash scripts/run-test.sh testplans/23120264_Load_20261120.jmx results/load/run-1 &gt; /tmp/load-run1.out 2&gt;&amp;1; tail -4 /tmp/load-run1.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Load đã xong. Tôi viết một script phân tích dùng lại được (giai đoạn ổn định, p95 theo label, tài nguyên) thay vì phân tích ad hoc.
+
+Spike đang chạy (khởi động bằng `nohup`, nên tôi đặt một tác vụ nền chờ nó xong để được báo).
+
+**Load xong và đã commit** (PASS: 50 req/s, p95 ≤ 4 ms, 0 lỗi).
+
+**Spike run-1 đang chạy** (khoảng 6 phút; burst +2,500 thread vào giây 60, giữ tới ~190 s). Bạn chụp khung hình JMeter cùng Activity Monitor ở khoảng giây 70–190 để thấy đỉnh. Tôi sẽ phân tích khi xong.
+````
+
+---
+
+### #17 — 2026-11-21 11:18 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>bhj7kyf5g</task-id>
+<tool-use-id>toolu_01Rro4trFbJXsjQdwLQ74fVM</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/bhj7kyf5g.output</output-file>
+<status>completed</status>
+<summary>Background command "until grep -q "^done -&gt;" /tmp/spike-run1.out; do sleep 5; done; tail -3 /tmp/spike-run1.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Giờ chạy Stress chính thức (3,000 thread, ramp 600 s, giữ tới 720 s, rồi canary 90 s), tổng khoảng 14–15 phút kể cả tạo report.
+
+**Spike xong và đã commit.** Kết quả chính:
+
+| Giai đoạn | req/s | p95 | Lỗi |
+|---|---|---|---|
+| Trước spike (10–60 s) | 54 | 2 ms | 0 |
+| Trong spike (70–190 s) | ~8,460 | 110 ms (p99 183 ms, max 1.8 s) | **6,950 (≈0.68%)** |
+| Sau spike (200–330 s) | 24 | 3 ms | 0 |
+
+- **Baseline hồi phục ngay:** sau spike, p95 của nhóm nền về 2–3 ms ngay lập tức. 29 request của nhóm baseline bị lỗi trong lúc spike.
+- **Lỗi toàn bộ là `Connection reset by peer` hoặc `Broken pipe`**, mỗi lỗi mất ≤ 22 ms. Chúng dồn thành hai cụm ở giây 119–128 (đỉnh 1,824 lỗi/s) và 180–188.
+- **Nguyên nhân chưa xác định:** backend không có log lỗi, không restart, CPU lúc đó ~65%. Counter kernel `listen queue overflow` = 0. Tôi không đoán thêm. Các lần chạy sau có thêm snapshot `netstat -s` trước/sau để đối chiếu.
+- File `.jtl` raw của Spike là 176 MB, vượt giới hạn 100 MB/file của GitHub. Tôi commit bản `results.jtl.gz` (12 MB) và giữ raw ở local. Quy tắc này áp dụng cho Spike/Stress/Endurance. Load vẫn commit raw vì nhỏ.
+
+**Stress run-1 đang chạy** (khoảng 14–15 phút, thread tăng đều tới 3,000, knee dự kiến quanh giây ~400). Khung hình JMeter cùng Activity Monitor đẹp nhất ở khoảng 400–720 s.
+````
+
+---
+
+### #18 — 2026-11-21 11:34 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>b83junidq</task-id>
+<tool-use-id>toolu_01FAAmPX2nZnRcpUxbZavCKf</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/b83junidq.output</output-file>
+<status>completed</status>
+<summary>Background command "bash scripts/run-test.sh testplans/23120264_Stress_20261120.jmx results/stress/run-1 &gt; /tmp/stress-run1.out 2&gt;&amp;1; tail -3 /tmp/stress-run1.out" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Điểm gãy của Stress đã rõ và có số liệu. Lưu kết quả, commit, rồi chạy Endurance.
+
+**Stress xong và đã commit.** Backend gãy rõ ràng ở lần chạy chính thức:
+
+| Mốc | Giá trị |
+|---|---|
+| Knee | ~2,100 thread (giây ~390–420), ~7,700 req/s |
+| Bình nguyên | ~7,900–8,200 req/s |
+| p95 > 500 ms đầu tiên | khoảng giây 570 (3,000 thread) |
+| Lỗi đầu tiên | giây 623, tổng 26,427 lỗi (0.66%), toàn bộ là `Connection reset`/`Broken pipe` |
+| Sau khi gãy | throughput tụt về ~6,200 req/s (−25%), p95 ~1 s |
+| Hồi phục | canary 20 thread: p95 = 3 ms, 0 lỗi, ngay sau khi hạ tải |
+
+- **Login chịu lỗi nhiều nhất:** 20,244 trong 26,427 lỗi, tức khoảng 15% request login lỗi. Các request khác lỗi dưới 1%. Chưa rõ nguyên nhân: login là POST duy nhất vừa quét bảng `users` vừa ghi DB, nhưng đó chỉ là giả thuyết.
+- **RSS `node` tăng liên tục:** 56 → 364 MB (đỉnh 462 MB), vượt ngưỡng 300 MB. Sau khi hạ tải còn 257 MB rồi 118 MB.
+- **Lỗi và bộ nhớ có thể liên quan:** các cụm lỗi xuất hiện khi RSS vượt ~300 MB. Tôi chưa có bằng chứng nhân quả.
+- **Loại trừ:** counter kernel `listen queue overflow` = 0 trước và sau lần chạy.
+- **Lockout probe** đúng như thiết kế (401, 401, 403, 403).
+
+**Endurance run-1 đang chạy** (khoảng 13 phút + tạo report). Tôi chờ nó xong rồi phân tích, đặc biệt xem RSS có tăng theo thời gian không.
 ````
 
 ---
