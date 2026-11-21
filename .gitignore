@@ -9,3 +9,8 @@ eshop-sut-fithcmus/
 
 # exploratory probes: too large, not deliverables (summaries live in docs/analysis/)
 results/probe/
+
+# raw .jtl of the big runs exceed GitHub's 100 MB file limit: committed as results.jtl.gz instead (raw kept locally)
+results/spike/run-*/results.jtl
+results/stress/run-*/results.jtl
+results/endurance/run-*/results.jtl
