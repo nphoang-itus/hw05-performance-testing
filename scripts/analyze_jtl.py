@@ -66,6 +66,7 @@ def main():
         e0 = int(rs[0]["epoch"]); rw = [r for r in rs if a.t0 <= int(r["epoch"]) - e0 <= a.t1 + 5]
         f = lambda k, rr: [float(r[k]) for r in rr if r[k]]
         ncpu, nrss, jcpu = f("node_cpu", rw), f("node_ps_rss_mb", rw), f("java_cpu", rw)
+        if not ncpu: ncpu, jcpu = [0.0], [0.0]
         tw = [int(r["time_wait"]) for r in rs if r["time_wait"]]
         print(f"\nresources in window: node cpu avg={sum(ncpu)/len(ncpu):.1f} max={max(ncpu):.1f}% | node rss first={nrss[0]:.0f} max={max(nrss):.0f} last={nrss[-1]:.0f} MB | java cpu avg={sum(jcpu)/len(jcpu):.1f} max={max(jcpu):.1f}% | TIME_WAIT max={max(tw) if tw else 'n/a'}")
         allr = f("node_ps_rss_mb", rs); print(f"whole-run node rss max={max(allr):.0f} MB")
