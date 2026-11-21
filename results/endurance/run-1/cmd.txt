@@ -1,0 +1,3 @@
+jmeter -n -t testplans/23120264_Endurance_20261120.jmx -l results/endurance/run-1/results.jtl -e -o results/endurance/run-1/report 
+start 2026-11-21 11:36:15
+end   2026-11-21 11:49:52
