@@ -79,7 +79,7 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 
 ## 5. Agent Skill (10đ)
 
-- [ ] Skill đóng gói workflow performance testing và phân tích log, để tái dùng cho endpoint khác. Vị trí gợi ý: `.claude/skills/perf-testing/`.
+- [x] Skill đóng gói workflow performance testing và phân tích log, để tái dùng cho endpoint khác. Vị trí gợi ý: `.claude/skills/perf-testing/`.
 - [ ] Video demo (YouTube) dùng skill trên **một nhóm endpoint hoàn chỉnh**, quay end-to-end.
 
 ## 6. Tài liệu bắt buộc

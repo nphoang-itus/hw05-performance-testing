@@ -46,16 +46,17 @@
 | 19 | **Task 2: write-up of the misinterpretation hunt and optimisation triage**<br>Time: 21/11/2026<br>Prompt: student asked Claude to do the remaining tasks on their behalf (`chore-turns.md`) | `docs/analysis/task2-ai-analysis.md`: 9 verified misreadings, thresholds, feasible/hallucinated triage of 10 proposals. | PENDING | Every correction cites raw data or SUT source lines. No optimisation was run, so effect sizes are marked unverified. One Claude slip was caught and fixed before commit (wrong RSS column). | Student review: pending. |
 | 20 | **Task 3: continuous performance testing proposal + `scripts/perf_gate.py`**<br>Time: 21/11/2026<br>Prompt: same instruction (`chore-turns.md`) | `docs/ci-proposal.md` (mermaid flow chart, gating rules, trade-offs, sample workflow) and a working p95/error regression gate. | PENDING | Thresholds come from measured run-to-run noise (Load p95 3,3,3 ms; Stress p99 298–1127 ms). Gate verified on real data: Load vs Load PASS, Endurance vs Stress FAIL. The GitHub Actions workflow itself was **not** run. | Student review: pending. |
 | 21 | **Agent Skill proposal, then self-review (this turn)**<br>Time: 21/11/2026<br>Prompts: `ok đề xuất Agent Skill trước` (`prompt-log.md #33`) and `Thực hiện tự review để cải thiện (nếu có)` (`prompt-log.md #34`) | First a skill design (6 steps, scripts parametrised by an endpoint-group file). Then a self-review that produced `docs/skill-proposal.md` with 5 corrections: R1 misread "endpoint group" (assignment §5 means read-/auth-heavy/transactional, not one workflow); R2 YAML unavailable (no PyYAML), use JSON; R3 missed AI-log automation (assignment §2); R4 duplicated scripts, keep `scripts/` canonical; R5 refactor risk, regeneration of the 4 plans is byte-identical (`git status testplans` clean) so it becomes the acceptance test. | INCOMPLETE | Claude's first proposal contained R1–R4; it was caught by re-reading the assignment text and checking the environment, not by the student. Nothing is implemented yet; the skill is still a design. | Student review: pending. |
+| 22 | **Write the Agent Skill, demo group read-heavy (this turn)**<br>Time: 21/11/2026<br>Prompt: `ok viết skill cho tôi, demo chốt read-heavy` (`prompt-log.md #35`) | `.claude/skills/perf-testing/` (SKILL.md, analysis-rules.md, scenarios.md, JSON templates, bootstrap.sh); `gen_jmx.py` refactored to read a JSON spec; `docs/skill-demo/` (4 read-heavy plans, one real 3-min Load run, README); `docs/skill-demo-outline.md` (storyboard, not narration). | INCOMPLETE | Claude verified: regenerated EShop plans are byte-identical to the committed ones (4/4), read-heavy 20 s smoke and a 3-min Load run both ran (8,189 samples, 0 errors, p95 2 ms), bootstrap copy generates an identical plan. Gaps: only Load was run for the demo group (Stress/Spike/Endurance plans generated, not run); `seed_data.py` is still EShop-specific; the HTML-report-vs-raw percentile gap (rule 1) did not reproduce in this low-latency run; tested on this SUT only. The demo video and its narration are the student's. | Student review: pending. |
 
 ## 4. Summary of AI Accuracy
 
 | Metric | Count | Percentage |
 |---|---|---|
-| Total AI-generated artifacts audited | 21 | 100% |
+| Total AI-generated artifacts audited | 22 | 100% |
 | VALID | 0 | 0% |
-| INVALID | 2 | 10% |
-| INCOMPLETE | 11 | 52% |
-| PENDING (not yet reviewed) | 8 | 38% |
+| INVALID | 2 | 9% |
+| INCOMPLETE | 12 | 55% |
+| PENDING (not yet reviewed) | 8 | 36% |
 
 ## 5. Conclusion — When should AI be used (or not)?
 

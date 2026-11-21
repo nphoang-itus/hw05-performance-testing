@@ -1494,7 +1494,66 @@ Tôi tự review đề xuất bằng cách kiểm tra những giả định chư
 Kết quả tự review: tìm được 5 vấn đề trong đề xuất vừa rồi. Ghi bản đã sửa vào repo.
 
 Theo CLAUDE.md, chạy `ailog.py`, thêm hàng audit và commit.
+
+Tự review tìm ra 5 lỗi trong đề xuất đầu. Bản đã sửa nằm ở `docs/skill-proposal.md`, đã commit (chưa push), chưa viết code nào.
+
+| # | Lỗi | Cách phát hiện | Sửa |
+|---|---|---|---|
+| R1 | Tôi hiểu sai "endpoint group". Đề §5 nói là 3 nhóm (read-heavy, auth-heavy, transactional), không phải một workflow | Đọc lại đề | Demo skill trên một nhóm trọn vẹn, đề xuất read-heavy. Cách này cũng tránh rủi ro trùng workflow với thành viên khác |
+| R2 | Đề xuất mô tả endpoint bằng YAML, nhưng máy không có PyYAML (`ModuleNotFoundError`) | Chạy thử `import yaml` | Dùng JSON |
+| R3 | Bỏ sót việc tự động ghi AI log và audit, mà đề §2 khuyến khích đưa vào skill | Đọc lại đề | Thêm bước 7 gọi `ailog.py` và thêm hàng audit |
+| R4 | Định copy script vào thư mục skill nên sẽ có hai bản dễ lệch nhau | Suy ra từ cách tài liệu hiện tại trỏ vào `scripts/` | Giữ `scripts/` làm bản chuẩn; skill chỉ chứa `SKILL.md`, `reference/`, `templates/` và `bootstrap.sh` |
+| R5 | Sợ refactor `gen_jmx.py` làm đổi các plan đã dùng để chạy | Chạy lại `gen_jmx.py`: `git status testplans` sạch, tức plan sinh ra giống hệt bản đã commit | Dùng làm bài kiểm thử chấp nhận: plan sinh từ JSON phải khớp từng byte với 4 file `.jmx` |
+
+Về audit: row 21 ghi tổng 21 artifact (INVALID 2, INCOMPLETE 11, PENDING 8). Lần chạy `ailog.py` này dựng lại toàn bộ `prompt-log.md`, nên lượt "làm hộ các phần còn lại" mà bạn bảo không cần ghi cũng xuất hiện trong đó. Tôi không lọc riêng vì script dựng lại toàn bộ log và tôi không muốn sửa log theo ý mình. Nếu bạn muốn tách lượt đó ra, lần sau mở đầu prompt bằng `[chore]`.
+
+Bạn có đồng ý để tôi bắt đầu viết skill không? Nếu có, tôi cần bạn chốt nhóm demo: read-heavy (đề xuất) hay transactional.
 ````
 - **Files written/edited by AI:** `docs/skill-proposal.md`
+
+---
+
+### #35 — 2026-11-21 16:41 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ok viết skill cho tôi, demo chốt read-heavy
+````
+- **Output (verbatim, text only):**
+````text
+Đọc nốt `run-test.sh` và `analyze_jtl.py` trước khi refactor để đảm bảo demo read-heavy chạy được qua cùng pipeline.
+
+Refactor `gen_jmx.py` sang chế độ đọc spec JSON, giữ nguyên đầu ra cho EShop. Trước tiên tạo hai file spec.
+
+T1 đạt: 4 plan sinh từ JSON **khớp từng byte** với bản đã commit. Chạy T2: sinh plan read-heavy và smoke test 20 giây.
+
+T2 đạt. Chạy bản demo Load thật 3 phút ở nền, trong lúc đó viết `SKILL.md` và các file tham chiếu.
+
+Thông báo trên chỉ là lệnh khởi chạy nền kết thúc, chưa phải lần chạy. Kiểm tra tiến trình thật.
+
+Lần chạy đang diễn ra (~4 phút). Viết `SKILL.md` và các file tham chiếu trong lúc chờ.
+
+Đang chờ lần chạy demo kết thúc (khoảng 2–3 phút); tôi sẽ phân tích ngay khi xong.
+````
+- **Files written/edited by AI:** `.claude/skills/perf-testing/SKILL.md`, `.claude/skills/perf-testing/reference/analysis-rules.md`, `.claude/skills/perf-testing/reference/scenarios.md`, `.claude/skills/perf-testing/bootstrap.sh`, `docs/skill-demo-outline.md`
+
+---
+
+### #36 — 2026-11-21 16:46 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>bg776ai15</task-id>
+<tool-use-id>toolu_01PXmY6Kqf5xPvV8H4cVKMG5</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/bg776ai15.output</output-file>
+<status>completed</status>
+<summary>Background command "while pgrep -f "scripts/run-test.sh" &gt;/dev/null; do sleep 5; done; echo finished" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+Demo chạy thật xong: 8.189 samples, 0 lỗi, p95 = 2 ms ở cả 4 label. Ghi tài liệu từ số thật, kiểm tra dung lượng, cập nhật audit và commit.
+````
 
 ---

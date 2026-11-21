@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 """Generate the JMeter test plans from docs/test-design.md (sections 2-3).
 
-  python3 scripts/gen_jmx.py            # writes testplans/23120264_{Load,Stress,Spike,Endurance}_<date>.jmx
+  python3 scripts/gen_jmx.py                         # EShop full workflow -> testplans/23120264_{Load,Stress,Spike,Endurance}_<date>.jmx
+  python3 scripts/gen_jmx.py --spec .claude/skills/perf-testing/templates/read-heavy.json --out docs/skill-demo
+                                                     # any endpoint group described in a JSON spec (see the perf-testing skill)
 
 Every number that the design may tune is a JMeter property with the design default, e.g.
 `${__P(threads,100)}`, so a plan can be smoke-tested without editing it:
   jmeter -n -t testplans/23120264_Load_20261120.jmx -Jthreads=1 -Jramp=1 -Jduration=20 -l /tmp/x.jtl
 """
+import argparse
+import json
 import os
 import sys
 from xml.sax.saxutils import escape, quoteattr
 
 STUDENT = "23120264"
 DATE = "20261120"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "testplans")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+OUT = os.path.join(ROOT, "testplans")
+DEFAULT_SPEC = os.path.join(ROOT, ".claude", "skills", "perf-testing", "templates", "eshop-full-workflow.json")
+SPEC = {}  # endpoint-group spec, loaded in main()
 
 SAVE_CONFIG = """<objProp>
   <name>saveConfig</name>
@@ -169,35 +176,35 @@ def sampler(label, method, path, body=None, children=""):
 AUTH = lambda: header_manager("Authorization: Bearer ${token}", [("Authorization", "Bearer ${token}")])
 
 
+def step_xml(step, prefix):
+    children = AUTH() if step.get("auth") else ""
+    for a in step.get("assertions", []):
+        if a["type"] == "code":
+            children += assert_code(a["expect"])
+        elif a["type"] == "json":
+            children += assert_json(a["path"], a["name"], a.get("expected"))
+        elif a["type"] == "body":
+            children += assert_body_contains(a["text"], a["name"])
+        else:
+            sys.exit(f"unknown assertion type {a['type']!r}")
+    for e in step.get("extract", []):
+        children += json_extract(e["var"], e["path"], e["name"])
+    return sampler(prefix + step["label"], step["method"], step["path"], step.get("body"), children)
+
+
 def workflow(prefix=""):
-    """The 7-request iteration of docs/test-design.md section 2."""
-    p = prefix
-    login = sampler(
-        f"{p}01 POST /api/login", "POST", "/api/login",
-        '{"email":"${email}","password":"${password}"}',
-        assert_code(200) + assert_json("$.token", "Assert token present") + json_extract("token", "$.token", "Extract token"))
-    rest = (
-        sampler(f"{p}02 GET /api/products?search=", "GET", "/api/products?search=${keyword1}", None,
-                assert_code(200) + assert_json("$[0].id", "Assert at least one product"))
-        + sampler(f"{p}03 GET /api/products/:id", "GET", "/api/products/${product_id1}", None,
-                  assert_code(200) + assert_json("$.id", "Assert id matches", "${product_id1}"))
-        + sampler(f"{p}04 GET /api/products?search= (2)", "GET", "/api/products?search=${keyword2}", None,
-                  assert_code(200) + assert_json("$[0].id", "Assert at least one product"))
-        + sampler(f"{p}05 GET /api/products/:id (2)", "GET", "/api/products/${product_id2}", None,
-                  assert_code(200) + assert_json("$.id", "Assert id matches", "${product_id2}"))
-        + sampler(f"{p}06 POST /api/cart", "POST", "/api/cart",
-                  '{"id":${cart_product_id},"name":"${cart_name}","price":${cart_price},"quantity":${quantity}}',
-                  AUTH() + assert_code(200) + assert_body_contains("Added to cart", "Assert Added to cart"))
-        + sampler(f"{p}07 POST /api/checkout", "POST", "/api/checkout",
-                  '{"total_amount":${total_amount},"shipping_address":"${shipping_address}"}',
-                  AUTH() + assert_code(200) + assert_json("$.orderId", "Assert orderId present")
-                  + json_extract("orderId", "$.orderId", "Extract orderId")))
-    guard = node(f"""<IfController guiclass="IfControllerPanel" testclass="IfController" testname="Only if login succeeded" enabled="true">
+    """One iteration of the endpoint group described by SPEC["steps"].
+    With guard_after=N the steps after the first N run only if the Nth succeeded (e.g. after login)."""
+    steps = [step_xml(st, prefix) for st in SPEC["steps"]]
+    n = SPEC.get("guard_after")
+    if n is None:
+        return "".join(steps)
+    guard = node(f"""<IfController guiclass="IfControllerPanel" testclass="IfController" testname={quoteattr(SPEC.get("guard_name", "Only if previous step succeeded"))} enabled="true">
   {sprop("IfController.condition", "${JMeterThread.last_sample_ok}")}
   {bprop("IfController.evaluateAll", False)}
   {bprop("IfController.useExpression", True)}
-</IfController>""", rest)
-    return login + guard
+</IfController>""", "".join(steps[n:]))
+    return "".join(steps[:n]) + guard
 
 
 def lockout_workflow():
@@ -230,9 +237,7 @@ def thread_group(name, threads, ramp, delay, duration, children, loops="-1"):
 
 
 def main_group(name, threads, ramp, delay, duration, think, prefix=""):
-    children = (csv_dataset("users.csv", "email,password")
-                + csv_dataset("browse.csv", "keyword1,product_id1,keyword2,product_id2")
-                + csv_dataset("order.csv", "cart_product_id,cart_name,cart_price,quantity,total_amount,shipping_address")
+    children = ("".join(csv_dataset(d["file"], d["vars"]) for d in SPEC["datasets"])
                 + header_manager("Content-Type: application/json", [("Content-Type", "application/json")])
                 + think_timer(*think)
                 + workflow(prefix))
@@ -240,6 +245,8 @@ def main_group(name, threads, ramp, delay, duration, think, prefix=""):
 
 
 def lockout_group(delay_default):
+    if not SPEC.get("lockout", False):
+        return ""
     children = (csv_dataset("lockout.csv", "lock_email,lock_password,lock_wrong")
                 + header_manager("Content-Type: application/json", [("Content-Type", "application/json")])
                 + lockout_workflow())
@@ -278,11 +285,15 @@ def test_plan(title, comments, groups, listener_xml):
 
 
 # ---------------------------------------------------------------- the plans (docs/test-design.md section 3)
+def plan_title(kind):
+    tag = SPEC.get("tag", "")
+    return f"HW05 {kind} test ({STUDENT})" + (f" - {tag}" if tag else "")
+
+
 def load_plan():
     groups = (main_group("Load - 100 VU", "${__P(threads,100)}", "${__P(ramp,60)}", "0", "${__P(duration,360)}", (1000, 2000))
               + lockout_group(30))
-    return test_plan("HW05 Load test (23120264)",
-                     "Load: 100 threads, ramp 60 s, hold to 360 s, think 1-3 s. Listener: Summary Report.",
+    return test_plan(plan_title("Load"), SPEC["comments"]["Load"],
                      groups, listener("summary"))
 
 
@@ -291,8 +302,7 @@ def stress_plan():
               + main_group("Canary - recovery probe (20 VU)", "${__P(canary_threads,20)}", "1",
                            "${__P(canary_delay,720)}", "${__P(canary_duration,90)}", (1000, 2000), prefix="CANARY ")
               + lockout_group(300))
-    return test_plan("HW05 Stress test (23120264)",
-                     "Stress: ramp to 3000 threads over 600 s then hold, think 0.1-0.4 s (knee seen at ~2000 threads in the probe); canary of 20 threads starts after the main group ends. Listener: Aggregate Report.",
+    return test_plan(plan_title("Stress"), SPEC["comments"]["Stress"],
                      groups, listener("aggregate"))
 
 
@@ -301,25 +311,38 @@ def spike_plan():
               + main_group("Spike burst - 2500 VU", "${__P(spike_threads,2500)}", "${__P(spike_ramp,10)}",
                            "${__P(spike_delay,60)}", "${__P(spike_duration,130)}", (100, 300), prefix="SPIKE ")
               + lockout_group(30))
-    return test_plan("HW05 Spike test (23120264)",
-                     "Spike: 50 threads baseline (think 1-3 s), +2500 threads (think 0.1-0.4 s) in 10 s at t=60 s, held ~120 s. Listener: View Results Tree (errors only).",
+    return test_plan(plan_title("Spike"), SPEC["comments"]["Spike"],
                      groups, listener("tree", error_only=True))
 
 
 def endurance_plan():
     groups = (main_group("Endurance - 1200 VU steady", "${__P(threads,1200)}", "${__P(ramp,60)}", "0", "${__P(duration,780)}", (100, 300))
               + lockout_group(60))
-    return test_plan("HW05 Endurance test (23120264)",
-                     "Endurance: 1200 threads (~70% of the ~6800 req/s knee found by the probe), ramp 60 s, 12 min steady, think 0.1-0.4 s. Listener: Summary Report.",
+    return test_plan(plan_title("Endurance"), SPEC["comments"]["Endurance"],
                      groups, listener("summary"))
 
 
 PLANS = {"Load": load_plan, "Stress": stress_plan, "Spike": spike_plan, "Endurance": endurance_plan}
 
-if __name__ == "__main__":
+def main():
+    global SPEC, OUT, STUDENT, DATE
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--spec", default=DEFAULT_SPEC, help="endpoint-group JSON spec")
+    ap.add_argument("--out", default=OUT, help="output directory")
+    ap.add_argument("--student", default=STUDENT)
+    ap.add_argument("--date", default=DATE)
+    a = ap.parse_args()
+    SPEC = json.load(open(a.spec, encoding="utf-8"))
+    OUT, STUDENT, DATE = a.out, a.student, a.date
+    tag = SPEC.get("tag", "")
     os.makedirs(OUT, exist_ok=True)
     for name, build in PLANS.items():
-        path = os.path.normpath(os.path.join(OUT, f"{STUDENT}_{name}_{DATE}.jmx"))
+        stem = f"{STUDENT}_{name}" + (f"_{tag}" if tag else "") + f"_{DATE}"
+        path = os.path.normpath(os.path.join(OUT, stem + ".jmx"))
         with open(path, "w", encoding="utf-8") as f:
             f.write(build())
         print("wrote", path)
+
+
+if __name__ == "__main__":
+    main()

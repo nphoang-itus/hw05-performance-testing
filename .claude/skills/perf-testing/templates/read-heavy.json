@@ -1,0 +1,86 @@
+{
+ "_doc": "Read-heavy endpoint group only (product search + product detail). No login, no lockout probe. Needs data/browse.csv.",
+ "tag": "ReadHeavy",
+ "datasets": [
+  {
+   "file": "browse.csv",
+   "vars": "keyword1,product_id1,keyword2,product_id2"
+  }
+ ],
+ "lockout": false,
+ "guard_after": null,
+ "steps": [
+  {
+   "label": "01 GET /api/products?search=",
+   "method": "GET",
+   "path": "/api/products?search=${keyword1}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$[0].id",
+     "name": "Assert at least one product"
+    }
+   ]
+  },
+  {
+   "label": "02 GET /api/products/:id",
+   "method": "GET",
+   "path": "/api/products/${product_id1}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$.id",
+     "name": "Assert id matches",
+     "expected": "${product_id1}"
+    }
+   ]
+  },
+  {
+   "label": "03 GET /api/products?search= (2)",
+   "method": "GET",
+   "path": "/api/products?search=${keyword2}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$[0].id",
+     "name": "Assert at least one product"
+    }
+   ]
+  },
+  {
+   "label": "04 GET /api/products/:id (2)",
+   "method": "GET",
+   "path": "/api/products/${product_id2}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$.id",
+     "name": "Assert id matches",
+     "expected": "${product_id2}"
+    }
+   ]
+  }
+ ],
+ "comments": {
+  "Load": "Read-heavy group, Load: 100 threads, ramp 60 s, think 1-3 s. Listener: Summary Report.",
+  "Stress": "Read-heavy group, Stress: ramp to 3000 threads, think 0.1-0.4 s, canary after the main group. Listener: Aggregate Report.",
+  "Spike": "Read-heavy group, Spike: 50 baseline threads + 2500-thread burst at t=60 s. Listener: View Results Tree (errors only).",
+  "Endurance": "Read-heavy group, Endurance: 1200 threads, 12 min steady. Listener: Summary Report."
+ }
+}

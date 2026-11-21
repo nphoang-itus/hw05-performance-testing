@@ -1,0 +1,162 @@
+{
+ "_doc": "Full EShop workflow (auth + read + transactional). Reproduces testplans/*.jmx byte for byte.",
+ "tag": "",
+ "datasets": [
+  {
+   "file": "users.csv",
+   "vars": "email,password"
+  },
+  {
+   "file": "browse.csv",
+   "vars": "keyword1,product_id1,keyword2,product_id2"
+  },
+  {
+   "file": "order.csv",
+   "vars": "cart_product_id,cart_name,cart_price,quantity,total_amount,shipping_address"
+  }
+ ],
+ "lockout": true,
+ "guard_after": 1,
+ "guard_name": "Only if login succeeded",
+ "steps": [
+  {
+   "label": "01 POST /api/login",
+   "method": "POST",
+   "path": "/api/login",
+   "body": "{\"email\":\"${email}\",\"password\":\"${password}\"}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$.token",
+     "name": "Assert token present"
+    }
+   ],
+   "extract": [
+    {
+     "var": "token",
+     "path": "$.token",
+     "name": "Extract token"
+    }
+   ]
+  },
+  {
+   "label": "02 GET /api/products?search=",
+   "method": "GET",
+   "path": "/api/products?search=${keyword1}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$[0].id",
+     "name": "Assert at least one product"
+    }
+   ]
+  },
+  {
+   "label": "03 GET /api/products/:id",
+   "method": "GET",
+   "path": "/api/products/${product_id1}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$.id",
+     "name": "Assert id matches",
+     "expected": "${product_id1}"
+    }
+   ]
+  },
+  {
+   "label": "04 GET /api/products?search= (2)",
+   "method": "GET",
+   "path": "/api/products?search=${keyword2}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$[0].id",
+     "name": "Assert at least one product"
+    }
+   ]
+  },
+  {
+   "label": "05 GET /api/products/:id (2)",
+   "method": "GET",
+   "path": "/api/products/${product_id2}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$.id",
+     "name": "Assert id matches",
+     "expected": "${product_id2}"
+    }
+   ]
+  },
+  {
+   "label": "06 POST /api/cart",
+   "method": "POST",
+   "path": "/api/cart",
+   "auth": true,
+   "body": "{\"id\":${cart_product_id},\"name\":\"${cart_name}\",\"price\":${cart_price},\"quantity\":${quantity}}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "body",
+     "text": "Added to cart",
+     "name": "Assert Added to cart"
+    }
+   ]
+  },
+  {
+   "label": "07 POST /api/checkout",
+   "method": "POST",
+   "path": "/api/checkout",
+   "auth": true,
+   "body": "{\"total_amount\":${total_amount},\"shipping_address\":\"${shipping_address}\"}",
+   "assertions": [
+    {
+     "type": "code",
+     "expect": 200
+    },
+    {
+     "type": "json",
+     "path": "$.orderId",
+     "name": "Assert orderId present"
+    }
+   ],
+   "extract": [
+    {
+     "var": "orderId",
+     "path": "$.orderId",
+     "name": "Extract orderId"
+    }
+   ]
+  }
+ ],
+ "comments": {
+  "Load": "Load: 100 threads, ramp 60 s, hold to 360 s, think 1-3 s. Listener: Summary Report.",
+  "Stress": "Stress: ramp to 3000 threads over 600 s then hold, think 0.1-0.4 s (knee seen at ~2000 threads in the probe); canary of 20 threads starts after the main group ends. Listener: Aggregate Report.",
+  "Spike": "Spike: 50 threads baseline (think 1-3 s), +2500 threads (think 0.1-0.4 s) in 10 s at t=60 s, held ~120 s. Listener: View Results Tree (errors only).",
+  "Endurance": "Endurance: 1200 threads (~70% of the ~6800 req/s knee found by the probe), ramp 60 s, 12 min steady, think 0.1-0.4 s. Listener: Summary Report."
+ }
+}
