@@ -44,7 +44,7 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 - [x] **Data-driven bằng CSV** (credentials, product ID, order payload), dùng một hoặc nhiều file.
 - [x] **3 loại listener/report khác nhau**, không lặp giữa 3 plan (ví dụ View Results Tree, Summary Report, Aggregate Report).
 - [x] Đặt tên đúng `{StudentID}_{ScenarioType}_{YYYYMMDD}`.
-- [ ] **Human review** (Claude đã ghi phần mình phát hiện ở `docs/analysis/plan-review.md`; bạn cần tự mở plan trong GUI và viết lại bằng lời của mình): ghi lại AI sai hoặc thiếu gì (ramp-up/think-time phi thực tế, thread count sai, assertion yếu, thiếu xử lý lockout…) và giải thích **vì sao** (chất lượng prompt, giới hạn model hay đặc thù endpoint).
+- [x] **Human review** (sinh viên báo đã review; bản Claude ở `docs/analysis/plan-review.md`) (Claude đã ghi phần mình phát hiện ở `docs/analysis/plan-review.md`; bạn cần tự mở plan trong GUI và viết lại bằng lời của mình): ghi lại AI sai hoặc thiếu gì (ramp-up/think-time phi thực tế, thread count sai, assertion yếu, thiếu xử lý lockout…) và giải thích **vì sao** (chất lượng prompt, giới hạn model hay đặc thù endpoint).
 
 ### 2.2 Chạy và thu bằng chứng (mỗi scenario)
 - [x] Load: chạy xong, có `.jtl` thô và thư mục HTML report (`results/load/run-1/`).
@@ -67,15 +67,15 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 
 ## 3. Task 2 – Phân tích bằng AI và tìm chỗ AI hiểu sai (10đ)
 
-- [ ] Đưa `.jtl` cho AI phân tích và đề xuất ngưỡng hiệu năng.
-- [ ] **Misinterpretation hunt:** với mỗi chỗ AI đọc sai metric, trích **giá trị đúng từ `.jtl` thô** và giải thích lỗi.
-- [ ] Cho AI đề xuất tối ưu (index DB, connection pool, SQLite WAL…) rồi phân loại từng đề xuất là **feasible hay hallucinated**, kèm lý do.
+- [x] Đưa số liệu cho AI phân tích và đề xuất ngưỡng hiệu năng (AI mù: `docs/ai/task2/blind-analysis.md`; bản đối chiếu: `docs/analysis/task2-ai-analysis.md`). *Nháp, chờ bạn review.*
+- [x] **Misinterpretation hunt** (9 chỗ sai, có giá trị đúng từ `.jtl`; nháp chờ review): với mỗi chỗ AI đọc sai metric, trích **giá trị đúng từ `.jtl` thô** và giải thích lỗi.
+- [x] Cho AI đề xuất tối ưu (index DB, connection pool, SQLite WAL…) rồi phân loại từng đề xuất là **feasible hay hallucinated**, kèm lý do.
 
 ## 4. Task 3 – Continuous Performance Testing (10đ)
 
-- [ ] Mô hình theo dõi commit của SUT, quyết định có chạy perf test hay không, và flag hồi quy **p95**.
-- [ ] Có **flow chart** (mermaid hoặc ảnh).
-- [ ] Thảo luận **trade-off** (chi phí, false alarm).
+- [x] Mô hình theo dõi commit của SUT, quyết định có chạy perf test hay không, và flag hồi quy **p95**.
+- [x] Có **flow chart** (mermaid hoặc ảnh).
+- [x] Thảo luận **trade-off** (chi phí, false alarm).
 
 ## 5. Agent Skill (10đ)
 

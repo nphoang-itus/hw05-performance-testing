@@ -42,16 +42,19 @@
 | 15 | **Status question: how many tests are left? (this turn)**<br>Time: 21/11/2026<br>Prompt: `ủa còn bao nhiêu cái test nữa? hiện tôi đang cần dùng máy` (`prompt-log.md #26`) | Answer: one test (Stress run-3, ~8 of 14 min done), none after it; offered wait or stop. | PENDING | Figures taken from `cmd.txt` start time and the live `jmeter.out`, not estimated. Claude did not pause the run on its own. | Student review: pending. |
 | 16 | **Student chose option 1: wait for the run to finish (this turn)**<br>Time: 21/11/2026<br>Prompt: `1` (`prompt-log.md #27`) | Claude waited without starting anything else, then reported when the machine was free (13:19). | PENDING | Followed the student's choice; no extra load was started so the measurement stayed clean. | Student review: pending. |
 | 17 | **Student asked to open and screenshot the 3 listener types + fastfetch (this turn)**<br>Time: 21/11/2026<br>Prompt: `Thực hiện mở và chụp cho tôi 3 loại listener, tôi sẽ cấp quyền và fastfetch` (`prompt-log.md #29`) | Claude drove the JMeter GUI (CGEvent clicks, file dialog navigation) and took 3 screenshots from real `.jtl` data: Summary Report (Load run-1, 16,425 samples), Aggregate Report (a 620–660 s slice of Stress run-1, 279,294 samples, because the 600 MB file is too heavy for the GUI), View Results Tree (Spike run-1 errors, `Connection reset by peer`). Plus the fastfetch screenshot. | INCOMPLETE | Meets assignment §2.2 listener evidence, but the Aggregate screenshot is a slice, not the full run (error 7.91% vs 0.66–1.18% whole-run), so it must be labelled as such (done in `run-summary.md` §5). Claude's first attempts typed paths into the file dialog and lost characters (`could not open file`); fixed by clicking through folders. No `.jmx` was saved. | Student review: pending. |
+| 18 | **Task 2: blind-AI analysis of the HTML-report statistics (subagent)**<br>Time: 21/11/2026<br>Prompt: subagent prompt asking for findings, SLOs, root-cause hypotheses and 10 optimisations from `docs/ai/task2/input-for-blind-analyst.md` only (not in `prompt-log.md`, see `chore-turns.md`) | `docs/ai/task2/blind-analysis.md`: per-scenario findings, SLO tables, hypotheses H1–H9, 10 optimisation proposals. | INVALID | Claude checked against raw `.jtl`, `resources.csv` and SUT source: Stress ceiling 4.9k req/s is a whole-run average (real plateau 8.1–8.6k, knee ≈2,100 threads); canary runs 721–810 s, after the load, so it proves nothing about queueing; report p95 1000 ms vs exact 169 ms; invented bcrypt, stock and `cart_items`; Spike 0.64% from a single run (6,950 vs 229 errors). Correct: all 6,950 Spike errors are `SocketException`. See `docs/analysis/task2-ai-analysis.md` §2 (assignment §Task 2, misinterpretation hunt). | Student review: pending. |
+| 19 | **Task 2: write-up of the misinterpretation hunt and optimisation triage**<br>Time: 21/11/2026<br>Prompt: student asked Claude to do the remaining tasks on their behalf (`chore-turns.md`) | `docs/analysis/task2-ai-analysis.md`: 9 verified misreadings, thresholds, feasible/hallucinated triage of 10 proposals. | PENDING | Every correction cites raw data or SUT source lines. No optimisation was run, so effect sizes are marked unverified. One Claude slip was caught and fixed before commit (wrong RSS column). | Student review: pending. |
+| 20 | **Task 3: continuous performance testing proposal + `scripts/perf_gate.py`**<br>Time: 21/11/2026<br>Prompt: same instruction (`chore-turns.md`) | `docs/ci-proposal.md` (mermaid flow chart, gating rules, trade-offs, sample workflow) and a working p95/error regression gate. | PENDING | Thresholds come from measured run-to-run noise (Load p95 3,3,3 ms; Stress p99 298–1127 ms). Gate verified on real data: Load vs Load PASS, Endurance vs Stress FAIL. The GitHub Actions workflow itself was **not** run. | Student review: pending. |
 
 ## 4. Summary of AI Accuracy
 
 | Metric | Count | Percentage |
 |---|---|---|
-| Total AI-generated artifacts audited | 17 | 100% |
+| Total AI-generated artifacts audited | 20 | 100% |
 | VALID | 0 | 0% |
-| INVALID | 1 | 6% |
-| INCOMPLETE | 10 | 59% |
-| PENDING (not yet reviewed) | 6 | 35% |
+| INVALID | 2 | 10% |
+| INCOMPLETE | 10 | 50% |
+| PENDING (not yet reviewed) | 8 | 40% |
 
 ## 5. Conclusion — When should AI be used (or not)?
 
