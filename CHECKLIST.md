@@ -50,8 +50,8 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 - [x] Load: chạy xong, có `.jtl` thô và thư mục HTML report (`results/load/run-1/`).
 - [x] Stress: chạy xong, có `.jtl` (nén gzip vì > 100 MB) và HTML report (`results/stress/run-1/`).
 - [x] Spike: chạy xong, có `.jtl` (nén gzip vì > 100 MB) và HTML report (`results/spike/run-1/`).
-- [ ] Screenshot JMeter cùng resource monitor của backend cho mỗi lần chạy.
-- [ ] Hardware report: screenshot `fastfetch`/`screenfetch` và bảng spec, hostname khớp các HW trước.
+- [x] Screenshot JMeter cùng resource monitor của backend cho mỗi lần chạy (`evidence/screenshots/`, 3 ảnh listener `listener-*`).
+- [ ] Hardware report: screenshot `fastfetch` đã có (`evidence/hardware/fastfetch-screenshot.png`); bạn cần đối chiếu hostname với các HW trước và tự đưa bảng spec vào report.
 - [x] Khi Stress/Spike chạm lockout (3 lần sai), **reset** giữa các lần chạy và ghi lại các bước reset (`scripts/prepare-run.sh`, mô tả ở `docs/analysis/run-summary.md`).
 - [x] **Endurance/soak test** 10–15 phút ở tải ổn định, để tìm ngưỡng của máy, kèm số liệu cụ thể (max stable RPS ≈ 7,700 từ Stress, Endurance ổn định 4,740 req/s, RSS ≤ 194 MB; xem `docs/analysis/run-summary.md`).
 - [x] Lưu `.jtl` **đầy đủ**, không chỉ summary.

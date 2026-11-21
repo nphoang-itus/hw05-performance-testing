@@ -64,9 +64,17 @@ Mỗi ảnh là toàn màn hình, trái: log JMeter (summariser mỗi 30 s), ph�
 
 Mỗi ảnh đã được kiểm tra bằng OCR (số `Active` và lỗi trong log khớp với mô hình tải của plan). Ảnh `stress-run3-t650s/t680s/t740s` là các khung hình đang gãy tốt nhất (bộ đếm lỗi 0.19% → 0.41% → 0.94%).
 
+### Ảnh 3 loại listener (JMeter GUI, dữ liệu thật từ `.jtl`)
+
+| Ảnh | Plan mở trong GUI | Dữ liệu nạp qua Browse |
+|---|---|---|
+| `listener-1-summary-report-load.png` | Load (Summary Report) | `results/load/run-1/results.jtl` (toàn bộ, 16,425 samples, 0.00% lỗi) |
+| `listener-2-aggregate-report-stress.png` | Stress (Aggregate Report) | **Lát cắt 620–660 s** của `results/stress/run-1/results.jtl` (279,294 samples, lỗi 7.91%; riêng login 32.19%). File gốc 600 MB quá nặng cho GUI, nên cột Throughput/lỗi của ảnh này là của cửa sổ 40 s ở đỉnh tải, **không** phải toàn run (toàn run: 0.66–1.18%). Lát cắt lưu ở `results/probe/stress-run1-620-660s.jtl` (gitignored) |
+| `listener-3-view-results-tree-spike.png` | Spike (View Results Tree, errors only) | `results/spike/run-1-errors.jtl`; mẫu đang chọn: `SPIKE 01 POST /api/login`, `Connection reset by peer` |
+
+Ảnh `fastfetch`: `evidence/hardware/fastfetch-screenshot.png` (kèm `fastfetch.txt`, `hostname.txt`). Các file `.jmx` không bị lưu lại sau khi mở (chọn *No* ở hộp thoại Save).
+
 ## 6. Chưa làm
 
-- Screenshot `fastfetch` trong terminal của bạn (có file text `evidence/hardware/fastfetch.txt`).
-- Chụp 3 loại listener (Summary Report, Aggregate Report, View Results Tree) từ file `.jtl` trong JMeter GUI. Tôi không có quyền Accessibility để điều khiển GUI JMeter bằng script.
 - Video demo (bạn tự quay).
 - `.jtl` thô của Spike/Stress/Endurance run-1 (176 MB, 400 MB+, 350 MB) vượt giới hạn 100 MB của GitHub nên repo chứa `results.jtl.gz`. Các lần lặp (run-2, run-3) chỉ lưu report, `resources.csv` và `analysis.txt` trong git để tránh phình repo; `.jtl` của chúng nằm ở local.

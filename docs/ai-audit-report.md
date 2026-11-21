@@ -41,16 +41,17 @@
 | 14 | **Status check: is it finished? (this turn)**<br>Time: 21/11/2026<br>Prompt: `hiện tôi thấy nó xong rồi nè, check cho tôi` (`prompt-log.md #24`) | Checked `cmd.txt`, `jmeter.out`, running processes and screenshots. | PENDING | Claude verified from files that Spike run-2 was done but Stress run-2 was still running (hit 909 errors at ~630 s); it did not simply agree the whole chain was done. It also examined a Spike screenshot and spotted the htop/monitor CPU mismatch (row 13). | Student review: pending. |
 | 15 | **Status question: how many tests are left? (this turn)**<br>Time: 21/11/2026<br>Prompt: `ủa còn bao nhiêu cái test nữa? hiện tôi đang cần dùng máy` (`prompt-log.md #26`) | Answer: one test (Stress run-3, ~8 of 14 min done), none after it; offered wait or stop. | PENDING | Figures taken from `cmd.txt` start time and the live `jmeter.out`, not estimated. Claude did not pause the run on its own. | Student review: pending. |
 | 16 | **Student chose option 1: wait for the run to finish (this turn)**<br>Time: 21/11/2026<br>Prompt: `1` (`prompt-log.md #27`) | Claude waited without starting anything else, then reported when the machine was free (13:19). | PENDING | Followed the student's choice; no extra load was started so the measurement stayed clean. | Student review: pending. |
+| 17 | **Student asked to open and screenshot the 3 listener types + fastfetch (this turn)**<br>Time: 21/11/2026<br>Prompt: `Thực hiện mở và chụp cho tôi 3 loại listener, tôi sẽ cấp quyền và fastfetch` (`prompt-log.md #29`) | Claude drove the JMeter GUI (CGEvent clicks, file dialog navigation) and took 3 screenshots from real `.jtl` data: Summary Report (Load run-1, 16,425 samples), Aggregate Report (a 620–660 s slice of Stress run-1, 279,294 samples, because the 600 MB file is too heavy for the GUI), View Results Tree (Spike run-1 errors, `Connection reset by peer`). Plus the fastfetch screenshot. | INCOMPLETE | Meets assignment §2.2 listener evidence, but the Aggregate screenshot is a slice, not the full run (error 7.91% vs 0.66–1.18% whole-run), so it must be labelled as such (done in `run-summary.md` §5). Claude's first attempts typed paths into the file dialog and lost characters (`could not open file`); fixed by clicking through folders. No `.jmx` was saved. | Student review: pending. |
 
 ## 4. Summary of AI Accuracy
 
 | Metric | Count | Percentage |
 |---|---|---|
-| Total AI-generated artifacts audited | 16 | 100% |
+| Total AI-generated artifacts audited | 17 | 100% |
 | VALID | 0 | 0% |
 | INVALID | 1 | 6% |
-| INCOMPLETE | 9 | 56% |
-| PENDING (not yet reviewed) | 6 | 38% |
+| INCOMPLETE | 10 | 59% |
+| PENDING (not yet reviewed) | 6 | 35% |
 
 ## 5. Conclusion — When should AI be used (or not)?
 
