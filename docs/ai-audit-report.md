@@ -45,16 +45,17 @@
 | 18 | **Task 2: blind-AI analysis of the HTML-report statistics (subagent)**<br>Time: 21/11/2026<br>Prompt: subagent prompt asking for findings, SLOs, root-cause hypotheses and 10 optimisations from `docs/ai/task2/input-for-blind-analyst.md` only (not in `prompt-log.md`, see `chore-turns.md`) | `docs/ai/task2/blind-analysis.md`: per-scenario findings, SLO tables, hypotheses H1–H9, 10 optimisation proposals. | INVALID | Claude checked against raw `.jtl`, `resources.csv` and SUT source: Stress ceiling 4.9k req/s is a whole-run average (real plateau 8.1–8.6k, knee ≈2,100 threads); canary runs 721–810 s, after the load, so it proves nothing about queueing; report p95 1000 ms vs exact 169 ms; invented bcrypt, stock and `cart_items`; Spike 0.64% from a single run (6,950 vs 229 errors). Correct: all 6,950 Spike errors are `SocketException`. See `docs/analysis/task2-ai-analysis.md` §2 (assignment §Task 2, misinterpretation hunt). | Student review: pending. |
 | 19 | **Task 2: write-up of the misinterpretation hunt and optimisation triage**<br>Time: 21/11/2026<br>Prompt: student asked Claude to do the remaining tasks on their behalf (`chore-turns.md`) | `docs/analysis/task2-ai-analysis.md`: 9 verified misreadings, thresholds, feasible/hallucinated triage of 10 proposals. | PENDING | Every correction cites raw data or SUT source lines. No optimisation was run, so effect sizes are marked unverified. One Claude slip was caught and fixed before commit (wrong RSS column). | Student review: pending. |
 | 20 | **Task 3: continuous performance testing proposal + `scripts/perf_gate.py`**<br>Time: 21/11/2026<br>Prompt: same instruction (`chore-turns.md`) | `docs/ci-proposal.md` (mermaid flow chart, gating rules, trade-offs, sample workflow) and a working p95/error regression gate. | PENDING | Thresholds come from measured run-to-run noise (Load p95 3,3,3 ms; Stress p99 298–1127 ms). Gate verified on real data: Load vs Load PASS, Endurance vs Stress FAIL. The GitHub Actions workflow itself was **not** run. | Student review: pending. |
+| 21 | **Agent Skill proposal, then self-review (this turn)**<br>Time: 21/11/2026<br>Prompts: `ok đề xuất Agent Skill trước` (`prompt-log.md #33`) and `Thực hiện tự review để cải thiện (nếu có)` (`prompt-log.md #34`) | First a skill design (6 steps, scripts parametrised by an endpoint-group file). Then a self-review that produced `docs/skill-proposal.md` with 5 corrections: R1 misread "endpoint group" (assignment §5 means read-/auth-heavy/transactional, not one workflow); R2 YAML unavailable (no PyYAML), use JSON; R3 missed AI-log automation (assignment §2); R4 duplicated scripts, keep `scripts/` canonical; R5 refactor risk, regeneration of the 4 plans is byte-identical (`git status testplans` clean) so it becomes the acceptance test. | INCOMPLETE | Claude's first proposal contained R1–R4; it was caught by re-reading the assignment text and checking the environment, not by the student. Nothing is implemented yet; the skill is still a design. | Student review: pending. |
 
 ## 4. Summary of AI Accuracy
 
 | Metric | Count | Percentage |
 |---|---|---|
-| Total AI-generated artifacts audited | 20 | 100% |
+| Total AI-generated artifacts audited | 21 | 100% |
 | VALID | 0 | 0% |
 | INVALID | 2 | 10% |
-| INCOMPLETE | 10 | 50% |
-| PENDING (not yet reviewed) | 8 | 40% |
+| INCOMPLETE | 11 | 52% |
+| PENDING (not yet reviewed) | 8 | 38% |
 
 ## 5. Conclusion — When should AI be used (or not)?
 

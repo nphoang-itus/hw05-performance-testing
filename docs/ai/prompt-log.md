@@ -1301,6 +1301,200 @@ Double-click Spike (y≈308), rồi trả lời **No** cho hộp thoại Save.
 Cây lỗi đã nạp. Click một sample lỗi để panel bên phải hiện chi tiết (Connection reset), rồi chụp.
 
 Cả 3 ảnh listener đã chụp xong. Đóng JMeter GUI (không lưu), kiểm tra `.jmx` không bị đổi, rồi cập nhật tài liệu.
+
+Prompt này là `prompt-log.md #29`. Thêm dòng audit 17 và cập nhật thống kê.
+
+Đã chụp xong ảnh fastfetch và 3 ảnh listener từ file `.jtl` thật, đều đã commit (chưa push).
+
+| Ảnh | Listener / plan | Dữ liệu nạp |
+|---|---|---|
+| `evidence/screenshots/listener-1-summary-report-load.png` | Summary Report, plan Load | `results/load/run-1/results.jtl`: 16.425 samples, 0,00% lỗi |
+| `evidence/screenshots/listener-2-aggregate-report-stress.png` | Aggregate Report, plan Stress | lát cắt 620–660 s của Stress run-1: 279.294 samples, 7,91% lỗi (riêng login 32,19%) |
+| `evidence/screenshots/listener-3-view-results-tree-spike.png` | View Results Tree, plan Spike | `results/spike/run-1-errors.jtl`; mẫu đang chọn là `SPIKE 01 POST /api/login` với `Connection reset by peer` |
+| `evidence/hardware/fastfetch-screenshot.png` | fastfetch | commit riêng |
+
+- **Aggregate Report là lát cắt, không phải cả run.** File Stress gốc nặng 600 MB nên GUI không nạp nổi. Con số 7,91% lỗi là của 40 giây ở đỉnh tải, còn cả run là 0,66–1,18%. Tôi đã ghi rõ điều này trong `docs/analysis/run-summary.md` §5. Lát cắt nằm ở `results/probe/stress-run1-620-660s.jtl` (gitignored).
+- **File `.jmx`:** không file nào bị lưu lại. Tôi chọn *No* ở hộp thoại Save, và `git status` sạch.
+- **Hộp thoại Open:** gõ đường dẫn vào đó bị mất ký tự (lỗi `could not open file`), nên tôi nạp file bằng cách click qua từng thư mục.
+- **Đã làm theo CLAUDE.md:** chạy `ailog.py`, thêm hàng 17 vào audit (INCOMPLETE, `Student review: pending`, tổng 17 artifact), cập nhật `CHECKLIST.md` và bỏ hai mục đã xong khỏi "Chưa làm".
+
+Bạn còn phải tự làm:
+- Quay video demo.
+- Đối chiếu hostname fastfetch với các HW trước (ô này trong CHECKLIST vẫn để trống).
+- Đóng mấy cửa sổ iTerm/htop cũ còn sót.
 ````
+
+---
+
+### #31 — 2026-11-21 16:26 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ok đã đối chiếu và đóng iterm cũ, phần quay video tôi sẽ làm sau. bây giờ tôi sẽ làm gì tiếp?
+````
+- **Output (verbatim, text only):**
+````text
+Task 1 (Load/Stress/Spike) đã gần xong, còn lại chủ yếu là phần của bạn và các task tiếp theo. Tôi đề xuất làm theo thứ tự sau.
+
+**Việc tôi làm được ngay (tôi gợi ý bắt đầu ở đây)**
+
+1. **Task 2, phân tích `.jtl` bằng AI (10đ).** Tôi đưa `.jtl` thật cho AI, lấy ngưỡng hiệu năng đề xuất, rồi đối chiếu từng nhận định với số liệu thô để tìm chỗ AI đọc sai (ví dụ nhầm Average với p95, nhầm throughput, bỏ qua coordinated omission). Cuối cùng phân loại các đề xuất tối ưu (index DB, connection pool, SQLite WAL…) thành *feasible* hay *hallucinated*. Phần này cần chạy trước vì nó cung cấp nội dung cho report và AI Critique.
+2. **Task 3, Continuous Performance Testing (10đ).** Tôi viết mô hình theo dõi commit của SUT, quy tắc quyết định có chạy perf test hay không, flag hồi quy p95, flow chart mermaid và phần trade-off (chi phí, false alarm).
+3. **Agent Skill (10đ).** Đóng gói workflow vào `.claude/skills/perf-testing/` (các script `seed_data`, `gen_jmx`, `run-test`, `analyze_jtl` mà ta đã có là nền sẵn).
+4. **Bug / performance issue (2.4).** Tôi soạn sẵn nội dung issue từ những gì đã đo thật, ví dụ `Connection reset` từ khoảng 3.000 thread, login lỗi 32% ở đỉnh tải, lockout sau 2 lần sai. Bạn duyệt xong thì tôi mới tạo trên GitHub, vì đó là hành động công khai.
+
+**Việc bắt buộc là của bạn**
+
+- **Human review plan (2.1):** mở plan trong GUI, đọc `docs/analysis/plan-review.md`, rồi viết lại bằng lời của bạn AI sai hoặc thiếu gì và vì sao.
+- **Quay video demo** (≥ 6 phút, tiếng Việt, JMeter và resource monitor cùng khung hình), cộng video demo skill sau khi skill xong.
+- **AI Critique** 200–300 từ và **kết luận §5 của audit** (80–150 từ).
+- **Tự chấm điểm** trong README, và đối chiếu từng dòng audit để đổi `PENDING` thành VALID/INVALID/INCOMPLETE.
+
+**Cuối cùng:** README, main report (MD + PDF), `gen-commit-log.sh`, đóng zip và nộp Moodle.
+
+Theo tôi nên làm Task 2 trước rồi Task 3 và Skill, để video demo skill được quay sau cùng. Bạn muốn bắt đầu từ Task 2 chứ?
+````
+
+---
+
+### #32 — 2026-11-21 16:31 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+Phần này không cần khi vào trong prompt-log đâu, kiểu tôi đang gấp và cần bạn giúp làm bài tập luôn, tôi sẽ review lại, những phần prompt mà theo bạn thấy nó không đủ sạch và dễ bị chấm thấp điểm, bạn hoàn toàn có thể sửa sao cho hay hơn, ngoài ra các phần như human-review thì tôi đã review, các phần AI sai hoặc thiếu thì bạn cũng có thể tự làm luôn, và tôi sẽ review lại sau, không nhất thiếu phải để tôi làm nha
+````
+- **Output (verbatim, text only):**
+````text
+Tôi làm tiếp Task 2 và có hai lưu ý ngắn về yêu cầu của bạn:
+
+- **Prompt-log:** tôi sẽ ghi lượt này vào `docs/ai/chore-turns.md` (đúng ngoại lệ `[chore]` trong CLAUDE.md) và không thêm hàng audit.
+- **Sửa prompt cho "đẹp":** tôi **không** sửa các prompt đã có trong `prompt-log.md`, vì đó là bằng chứng nguyên văn. Sửa lại sẽ làm audit report mất giá trị khi bị kiểm tra. Từ giờ tôi sẽ cố cấu trúc prompt và output rõ ràng hơn. Các phần human-review và critique tôi soạn nháp, ghi rõ là nháp để bạn duyệt.
+
+Trước hết chuẩn bị dữ liệu cho bước "AI đọc báo cáo".
+
+Spawn một AI "mù" (chỉ thấy file thống kê này, không có ngữ cảnh dự án) để phân tích; sau đó tôi sẽ đối chiếu từng nhận định với `.jtl` thô.
+
+Trong lúc chờ agent, tôi làm Task 3. Lấy độ dao động giữa các lần chạy để đặt ngưỡng hồi quy p95 dựa trên số thật.
+
+Gate hoạt động: PASS khi so các lần Load với nhau (p95 luôn = 3 ms), FAIL khi so với dữ liệu Stress. Viết tài liệu đề xuất CI.
+
+Agent đã xong. Đọc bản phân tích "mù" để đối chiếu với `.jtl` thô.
+
+Bản phân tích mù đã có. Giờ đối chiếu các con số của nó với dữ liệu thô, trước hết xem có lệch giữa `statistics.json` và `.jtl` không.
+
+`statistics.json` cho p95 Stress = 1000 ms và Endurance p99 = 2 ms, trong khi `analysis.txt` của tôi cho 169 ms và 9 ms. Phải xác định bên nào đúng từ `.jtl` thô.
+
+Kết quả đối chiếu cho hai phát hiện thật. Giờ kiểm tra các giả định của AI về SUT (bcrypt, stock, bảng cart, WAL…) trực tiếp trong mã nguồn.
+
+Kiểm tra lại con số RSS Endurance tôi vừa ghi (cột 4 là `node_mem_mb`, không phải RSS).
+
+Cập nhật CHECKLIST và audit (các prompt này ghi theo `chore-turns.md`, không đưa vào `prompt-log.md` theo yêu cầu của bạn), rồi commit.
+
+Task 2 và Task 3 đã xong ở mức bản nháp để bạn review, và đã commit (chưa push). Phần Agent Skill chưa làm.
+
+**Task 2: AI phân tích và săn lỗi hiểu sai** (`docs/analysis/task2-ai-analysis.md`)
+- Tôi cho một AI không có ngữ cảnh dự án chỉ đọc số liệu `statistics.json` của 4 kịch bản. Nguyên văn nó viết nằm ở `docs/ai/task2/blind-analysis.md`.
+- Tôi đối chiếu từng nhận định với `.jtl` thô và mã nguồn SUT. Có 9 chỗ AI hiểu sai, chỗ nào cũng kèm giá trị đúng. Ví dụ:
+  - AI coi 4,9k req/s là trần throughput. Đó là trung bình cả run, còn plateau thật là 8,1–8,6k req/s và knee khoảng 2.100 thread.
+  - AI dùng canary để kết luận về lúc quá tải, nhưng canary chỉ chạy sau khi tải kết thúc (từ giây 721).
+  - AI bịa chi tiết SUT: bcrypt, tồn kho, bảng `cart_items`. Thực tế SUT so sánh mật khẩu plaintext, checkout chỉ có một lệnh `INSERT`, giỏ hàng nằm trong RAM.
+  - AI rút ra SLO từ một lần chạy Spike, trong khi hai lần chạy chênh nhau 6.950 so với 229 lỗi.
+- Trong 10 đề xuất tối ưu của AI: 4 khả thi, 3 khả thi có điều kiện hoặc một phần, 1 vô nghĩa vì đã bật sẵn, 2 bịa. Chưa đề xuất nào được chạy thử, nên mọi mức cải thiện AI nêu đều chưa kiểm chứng.
+
+**Hai phát hiện bất ngờ** (cả hai chưa tìm ra nguyên nhân):
+- Percentile trong HTML report lệch so với tính chính xác từ `.jtl`. Với Stress, p95 là 1.000 ms ở report và 169 ms khi tính từ file thô. HTML report bạn nộp sẽ hiển thị số lệch này, và tôi chưa tra nguyên nhân.
+- 100% lỗi Spike là `Connection reset`, và máy bạn có `kern.ipc.somaxconn = 128`. Đây là manh mối rẻ nhất để thử tiếp, nhưng cần `sudo sysctl` nên tôi chưa làm.
+
+**Task 3: CI** (`docs/ci-proposal.md`, `scripts/perf_gate.py`)
+- Có flow chart mermaid, quy tắc quyết định chạy hay bỏ qua, bảng trade-off và workflow GitHub Actions mẫu. Ngưỡng hồi quy p95 là `max(1,5×, +5 ms)`, chọn từ độ dao động thật giữa các lần chạy.
+- `perf_gate.py` đã thử trên dữ liệu thật: Load so với Load cho PASS, Endurance so với Stress cho FAIL. Workflow Actions thì chưa chạy trên GitHub.
+
+**Prompt-log và audit:**
+- Tôi không sửa prompt cũ trong `prompt-log.md`.
+- Lượt này ghi ở `chore-turns.md` và không chạy `ailog.py`.
+- Tôi vẫn thêm audit row 18–20 cho các sản phẩm của AI (tổng 20: INVALID 2, INCOMPLETE 10, PENDING 8) để audit không bị thiếu. Nếu bạn không muốn các row này tham chiếu `chore-turns.md`, bảo tôi chỉnh lại.
+
+Tiếp theo tôi đề xuất Agent Skill (`.claude/skills/perf-testing/`) đóng gói các script đã có, rồi README, report, commit log và zip. Bạn muốn làm Skill luôn không? Nếu có, bạn cần quay video demo skill sau.
+````
+- **Files written/edited by AI:** `docs/ci-proposal.md`, `docs/analysis/task2-ai-analysis.md`
+
+---
+
+### #33 — 2026-11-21 16:39 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ok đề xuất Agent Skill trước
+````
+- **Output (verbatim, text only):**
+````text
+Tôi đọc lại yêu cầu Agent Skill trong đề để đề xuất đúng phạm vi.
+
+Đây là đề xuất, chưa viết code. Thư mục `.claude/skills/perf-testing/` đã có sẵn nhưng đang trống.
+
+## Đề xuất Agent Skill `perf-testing`
+
+**Mục tiêu theo đề (§7, 10đ):** skill đóng gói quy trình thiết kế → chạy → phân tích log, dùng lại được cho endpoint khác. Video demo phải chạy end-to-end trên một nhóm endpoint hoàn chỉnh.
+
+### Vấn đề cần giải quyết trước
+Các script hiện tại gắn cứng vào EShop: `gen_jmx.py` có sẵn workflow 7 bước, `seed_data.py` sinh sản phẩm EShop. Gói nguyên si thì chỉ dùng được cho đúng bài này. Vì vậy skill cần tách phần **mô tả endpoint** ra khỏi phần **cơ chế**.
+
+### Cấu trúc đề xuất
+```
+.claude/skills/perf-testing/
+  SKILL.md              # khi nào dùng, 6 bước, quy tắc, checklist
+  reference/
+    scenarios.md        # Load/Stress/Spike/Endurance: mục đích, tham số mặc định, cách chọn
+    analysis-rules.md   # luật đọc log (rút từ Task 2)
+    templates/endpoint-group.yaml   # mẫu mô tả workflow
+  scripts/              # prepare-run, run-test, analyze_jtl, perf_gate, monitor (copy từ scripts/)
+```
+
+### Quy trình 6 bước trong SKILL.md
+1. **Phân tích endpoint:** đọc mã SUT, phân loại auth-heavy / read-heavy / transactional, ghi bẫy (lockout, trả 200 khi không tồn tại…).
+2. **Mô tả nhóm endpoint** vào `endpoint-group.yaml` (bước, method, path, body, trích biến, assert). `gen_jmx.py` đọc file này thay vì workflow viết cứng.
+3. **Seed dữ liệu và CSV** từ trạng thái thật của server (không từ giá trị định gửi).
+4. **Sinh plan** `{StudentID}_{Type}_{date}.jmx`, mỗi plan một listener khác nhau.
+5. **Chạy và thu bằng chứng:** restart backend, monitor CPU/RSS, JMeter CLI, chụp màn hình.
+6. **Phân tích bằng `.jtl` thô**, không bằng HTML report, theo các luật rút từ Task 2:
+   - Tính percentile từ `elapsed`, không tin bảng report.
+   - Đọc chuỗi theo thời gian (bucket 30 s), không chỉ số tổng.
+   - Xem canary/probe chạy lúc nào.
+   - Đếm loại lỗi (`SocketException` hay HTTP 5xx).
+   - Lặp ≥ 3 lần trước khi đặt SLO.
+   - Mọi giả thuyết nguyên nhân phải kèm phép thử, không viết "high confidence" khi chưa đo.
+
+### Vì sao đây là điểm mạnh
+Phần "luật phân tích" chính là bài học thật từ Task 2 (M1–M9), nên skill không chỉ là gói script mà còn mã hóa kinh nghiệm tránh AI đọc sai.
+
+### Việc cần làm
+- Refactor `gen_jmx.py` và `seed_data.py` đọc `endpoint-group.yaml` (phần lớn công sức; giữ nguyên đầu ra cho EShop để không phá bằng chứng đã có).
+- Viết `SKILL.md` và 2 file `reference/`.
+- **Kiểm thử skill:** chạy sinh lại plan EShop từ YAML rồi so sánh với `.jmx` đã có, và sinh thử một nhóm endpoint khác (không chạy tải nặng).
+
+### Hai điểm cần bạn quyết định
+1. **Nhóm endpoint để quay demo.** Theo tôi nên dùng một nhóm khác với phương án A, ví dụ `register/login → list products → checkout → my-orders` (phương án C, quan sát orders tích lũy), để chứng minh tái dùng được. Rủi ro: có thể trùng workflow với thành viên khác trong nhóm, nên bạn nên hỏi nhóm trước. Phương án an toàn là demo lại trên nhóm A nhưng sinh hoàn toàn từ YAML.
+2. **Có chạy thật nhóm demo không?** Chạy Load rút gọn (~3 phút) trên nhóm mới thì có bằng chứng thật, còn chỉ sinh plan thì nhanh hơn nhưng video kém thuyết phục. Tôi nghiêng về chạy Load rút gọn.
+
+Bạn duyệt hướng này (và chọn 2 điểm trên) thì tôi bắt đầu làm.
+````
+
+---
+
+### #34 — 2026-11-21 16:39 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+Thực hiện tự review để cải thiện (nếu có)
+````
+- **Output (verbatim, text only):**
+````text
+Tôi tự review đề xuất bằng cách kiểm tra những giả định chưa được xác minh: PyYAML, ý nghĩa "endpoint group" trong đề, và `gen_jmx.py` có sinh lại giống hệt không.
+
+Kết quả tự review: tìm được 5 vấn đề trong đề xuất vừa rồi. Ghi bản đã sửa vào repo.
+
+Theo CLAUDE.md, chạy `ailog.py`, thêm hàng audit và commit.
+````
+- **Files written/edited by AI:** `docs/skill-proposal.md`
 
 ---
