@@ -51,7 +51,7 @@ scripts/                         # chuẩn, dùng chung: gen_jmx, seed_data, pre
 
 ## 5. Demo video (phần của bạn)
 
-Đề xuất demo **group read-heavy** (`GET /api/products?search=` + `GET /api/products/:id`): không có lockout, không cần login, chạy Load ~3 phút, rồi phân tích bằng skill và chỉ ra ít nhất một luật trong `analysis-rules.md` bắt được lỗi đọc số. Transactional là phương án dự phòng. Kịch bản quay (không phải lời thuyết minh) sẽ ở `docs/skill-demo-outline.md`; giọng thuyết minh là của bạn.
+Đề xuất demo **group read-heavy** (`GET /api/products?search=` + `GET /api/products/:id`): không có lockout, không cần login, chạy Load ~3 phút, rồi phân tích bằng skill và chỉ ra ít nhất một luật trong `analysis-rules.md` bắt được lỗi đọc số. Transactional là phương án dự phòng. Kịch bản quay (không phải lời thuyết minh) sẽ ở `docs/skill-demo-full-script.md`; giọng thuyết minh là của bạn.
 
 ## 6. Giới hạn cần nói thật
 
