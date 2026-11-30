@@ -57,9 +57,9 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 - [x] Lưu `.jtl` **đầy đủ**, không chỉ summary.
 
 ### 2.3 Video demo
-- [ ] YouTube **unlisted**, tổng ≥ **6 phút** (có thể chia clip theo scenario).
-- [ ] JMeter và resource monitor **cùng một khung hình**.
-- [ ] Giọng tự thuyết minh bằng **tiếng Việt**.
+- [x] YouTube **unlisted**, tổng ≥ **6 phút** (có thể chia clip theo scenario). Link: https://youtu.be/MFZF3_yKDE8 (sinh viên báo đã quay; Claude chỉ kiểm tra link tồn tại qua oEmbed, **chưa xem nội dung**, nên thời lượng và chế độ unlisted do bạn tự xác nhận).
+- [x] JMeter và resource monitor **cùng một khung hình** (sinh viên báo; Claude chưa xem video).
+- [x] Giọng tự thuyết minh bằng **tiếng Việt** (sinh viên báo; Claude chưa xem video).
 
 ### 2.4 Bug / performance issue
 - [ ] Ghi các lỗi thật (error response, crash, functional regression) lên GitHub Issues của repo kèm screenshot.
@@ -100,7 +100,7 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 - [ ] 3 test plan đúng quy ước tên
 - [ ] 3 `.jtl` thô + 3 thư mục HTML report
 - [ ] Screenshot resource monitor và hardware spec
-- [ ] Link YouTube unlisted (demo + skill demo)
+- [ ] Link YouTube unlisted (demo + skill demo). Demo test: https://youtu.be/MFZF3_yKDE8 (đã có). Skill demo: chưa có
 - [ ] AI Critique + AI Audit Report (MD + PDF)
 - [ ] Git commit log (txt)
 - [ ] Bug report + screenshot Issues (nếu có)

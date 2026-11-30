@@ -1821,6 +1821,26 @@ bây giờ hãy ghép cả nội dung thoại lẫn các bước chi tiết th�
 - **Output (verbatim, text only):**
 ````text
 Đang chỉnh tên các nút trong bước 1.4 cho khớp với tên thật trong plan, rồi gộp file cũ vào file mới và commit.
+
+Kịch bản hoàn chỉnh nằm ở `docs/demo-video-full-script.md`, đã commit `a6efa06` (chưa push). Mỗi bước có phần **Làm** (lệnh gõ, file mở, chỗ bấm) và phần **Nói** (lời đọc). Hai file cũ `demo-video-script.md` và `demo-video-narration.md` đã được gộp vào đây và xóa, lịch sử vẫn còn trong git.
+
+**Nội dung**
+- Phần 0 (chuẩn bị, không quay): nguyên tắc trung thực, bố cục màn hình, biến môi trường, cách mở htop và chạy thử. Cách htop dễ nhất là chờ log in `summary +` rồi mới gõ lệnh, không cần canh `sleep 17`.
+- Clip 1, giới thiệu và cấu trúc plan, khoảng 4 phút. Tên các nút trong GUI khớp với tên thật trong plan, ví dụ `Load - 100 VU`, `Only if login succeeded`, `Assert id matches`.
+- Clip 2–4: Load, Spike, Stress chạy trực tiếp bản rút gọn. Lệnh `run-test.sh` đầy đủ, đoạn phân tích, và lời nói có nhánh "có lỗi" và "0 lỗi".
+- Clip 5: Endurance chiếu lại lần chạy trước, HTML report, ba loại listener, tổng kết, hạn chế, kết.
+- Cuối file có checklist sau khi quay và bảng xử lý sự cố.
+
+**Thêm một script nhỏ.** Tôi thêm `scripts/demo_helpers.py` để có lệnh gọn trên màn hình thay cho các lệnh `cut` hay `grep` ra kết quả lộn xộn:
+- `python3 scripts/demo_helpers.py lockout <results.jtl>` in chuỗi 401, 401, 403, 403 của lockout probe.
+- `python3 scripts/demo_helpers.py errors <results.jtl>` in loại lỗi, label bị lỗi và khoảng thời gian lỗi.
+- Tôi đã chạy cả hai trên dữ liệu thật của lần chạy thử và kết quả đúng.
+
+**Chưa kiểm chứng**
+- Đường bấm trong GUI (Browse file listener) và thời gian từng bước, vì tôi không thao tác GUI lần này. Bạn nên làm thử một lượt.
+- Số trong `[ ]` đến từ một lần chạy thử duy nhất. Khi quay, hãy đọc số trên màn hình lúc đó.
+
+Audit đã thêm row 27 (PENDING) và dựng lại `prompt-log.md`. Khi quay xong, bạn gửi link YouTube để tôi gắn vào README và CHECKLIST.
 ````
 - **Files written/edited by AI:** `docs/demo-video-full-script.md`
 

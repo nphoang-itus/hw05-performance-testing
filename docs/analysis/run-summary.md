@@ -76,5 +76,5 @@ Mỗi ảnh đã được kiểm tra bằng OCR (số `Active` và lỗi trong l
 
 ## 6. Chưa làm
 
-- Video demo (bạn tự quay).
+- Video demo test: đã quay, https://youtu.be/MFZF3_yKDE8 (sinh viên báo). Video demo Agent Skill: chưa quay.
 - `.jtl` thô của Spike/Stress/Endurance run-1 (176 MB, 400 MB+, 350 MB) vượt giới hạn 100 MB của GitHub nên repo chứa `results.jtl.gz`. Các lần lặp (run-2, run-3) chỉ lưu report, `resources.csv` và `analysis.txt` trong git để tránh phình repo; `.jtl` của chúng nằm ở local.
