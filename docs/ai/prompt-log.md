@@ -1780,8 +1780,48 @@ Ba lần chạy thử (Load, Spike, Stress, tổng khoảng 12 phút) đang ch�
 ````
 - **Output (verbatim, text only):**
 ````text
-(no text)
+Tôi đang ghi audit và commit phần việc này. Trước đó cần xác định đúng số thứ tự prompt.
+
+Tôi đã chạy thật cả 3 bản rút gọn của kịch bản và viết lời thuyết minh theo từng cảnh vào `docs/demo-video-narration.md`. Tôi chạy bằng CLI, không quay video và không mở htop. Đã commit `175e9a6`, chưa push.
+
+**Cách dùng file lời nói**
+- Lời đọc theo từng cảnh của 5 clip, tiếng Việt nói tự nhiên, xưng "mình". Bạn sửa lại cho hợp giọng.
+- Số trong dấu `[ ]` là số lần chạy thử của tôi. Khi quay, hãy đọc số trên màn hình lúc đó. Số không có ngoặc là số các lần chạy chính thức.
+- Mỗi cảnh có nhánh tuỳ kết quả thực tế, ví dụ Spike 0 lỗi.
+
+**Kết quả lần chạy thử** (dữ liệu nằm ở `/tmp/hw05-rehearsal-1413/`, ngoài repo, không phải kết quả chính thức)
+
+| Bản rút gọn | Thời gian | Kết quả |
+|---|---|---|
+| Load (100 thread, 120 s) | ≈ 2 phút | 5,454 mẫu, 0 lỗi, p95 3 ms, SLO PASS |
+| Spike (burst 2,500 thread) | ≈ 2 phút | 3,373 lỗi (1,38%). Toàn bộ là `SocketException` ở request login của nhóm burst. Luồng chính 0 lỗi, p95 lên 606 ms trong burst rồi về 3 ms sau burst |
+| Stress (3,000 thread, ramp 180 s) | ≈ 5 phút | 15,426 lỗi (1,07%), toàn bộ là `Connection reset`. Lỗi đầu tiên ở giây 212, lúc đủ 3,000 thread. Throughput đạt khoảng 8,7–8,9k req/s. Canary 0 lỗi |
+
+**Những điều cần biết**
+- Stress rút gọn có gãy, nên có cảnh để chỉ. Khác bản chính thức ở chỗ p95 không vượt 500 ms, chỉ có lỗi kết nối. Đừng nói "giống hệt bản chính thức".
+- Số lỗi Spike dao động mạnh giữa các lần chạy (chính thức là 6,950 và 229). Máy bạn có thể cho số khác, nên lời nói có nhánh 0 lỗi.
+- Tôi sửa hai chỗ sai của chính mình. Kịch bản ghi burst "≈ 100× nền", đúng ra là 50× số thread. Một câu nói rằng login hay lỗi vì mở kết nối mới nhiều hơn, nhưng tôi chưa kiểm chứng, nên đã đổi thành giả thuyết.
+- Nguyên nhân `Connection reset` vẫn chưa xác định. Lời nói giữ đúng điều đó, đừng nói "server sập".
+- Đây là lời gợi ý. Giọng nói và cách diễn đạt cuối cùng là của bạn.
+
+Audit đã thêm row 25 và 26 (PENDING).
+
+Khi quay xong, bạn gửi link YouTube để tôi gắn vào README và CHECKLIST. Sau đó tôi có thể làm README và main report như đã đề xuất.
 ````
 - **Files written/edited by AI:** `docs/demo-video-narration.md`
+
+---
+
+### #42 — 2026-11-30 14:36 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+bây giờ hãy ghép cả nội dung thoại lẫn các bước chi tiết thực hiện đi, như chạy lệnh, mở file,... á, kiểu 1 kịch bản hoàn chỉnh luôn
+````
+- **Output (verbatim, text only):**
+````text
+Đang chỉnh tên các nút trong bước 1.4 cho khớp với tên thật trong plan, rồi gộp file cũ vào file mới và commit.
+````
+- **Files written/edited by AI:** `docs/demo-video-full-script.md`
 
 ---
