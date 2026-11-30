@@ -1845,3 +1845,64 @@ Audit đã thêm row 27 (PENDING) và dựng lại `prompt-log.md`. Khi quay xon
 - **Files written/edited by AI:** `docs/demo-video-full-script.md`
 
 ---
+
+### #43 — 2026-11-30 15:16 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+đây là link Test demo, thực hiện bổ sung vào các chỗ cần thiết: https://youtu.be/MFZF3_yKDE8
+````
+- **Output (verbatim, text only):**
+````text
+Đã thêm link demo test vào các chỗ cần thiết và commit `67abd61` (chưa push).
+
+| File | Thay đổi |
+|---|---|
+| `README.md` | Mục Demo video ghi `https://youtu.be/MFZF3_yKDE8` (trước đó là `TODO`) |
+| `CHECKLIST.md` §2.3 | Tick 3 mục video, kèm ghi chú rằng đây là do bạn báo |
+| `CHECKLIST.md` §7 | Dòng "Link YouTube" ghi demo test đã có, skill demo chưa có |
+| `docs/analysis/run-summary.md` §6 | Cập nhật: video demo test đã quay, video Agent Skill chưa quay |
+
+**Điều tôi chưa kiểm chứng.** Tôi chỉ kiểm tra link có tồn tại: YouTube trả về tiêu đề "Software Testing - HW05 - Demo Performance Testing" đúng kênh của bạn. Tôi không xem nội dung video. Vì vậy 4 yêu cầu sau là bạn tự xác nhận:
+- Video dài ≥ 6 phút.
+- JMeter và resource monitor cùng một khung hình.
+- Giọng thuyết minh là tiếng Việt của bạn.
+- Chế độ hiển thị là Unlisted (không phải Public).
+
+Audit đã thêm row 28 (PENDING).
+
+**Còn thiếu liên quan đến video.** Link video Agent Skill vẫn là `TODO` trong README. Kịch bản quay nằm ở `docs/skill-demo-outline.md`. Nếu bạn muốn, tôi có thể viết bản kịch bản có lời nói theo kiểu của phần demo test.
+````
+
+---
+
+### #44 — 2026-11-30 15:18 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ok tôi xác nhận, giờ tôi demo skill, hãy viết cho tôi kịch bản tương tự (tuy nhiên ở cái kịch bản cũ bạn tách biệt phần chạy với lời nói dẫn đến tôi ko rõ nội dung nói chạy cái gì, hãy trình bày lại sao cho hợp lí hơn và để tôi biết khi tôi chạy phần nào thì tôi nói phần đó
+````
+- **Output (verbatim, text only):**
+````text
+Tôi đang kiểm tra vì sao plan Load của EShop không còn khớp từng byte khi sinh lại, trước đó đã khớp cả 4 file.
+
+Plan Load đã khôi phục và khớp từng byte với bản sinh ra. Giờ tôi chạy thử phần chạy thật của demo skill.
+
+Lần chạy thử Load read-heavy (khoảng 2,5 phút) đang chạy. Tôi sẽ viết kịch bản sau khi có số liệu thật.
+````
+
+---
+
+### #45 — 2026-11-30 15:21 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+continue đi
+````
+- **Output (verbatim, text only):**
+````text
+Lần chạy thử đã xong. Giờ tôi thử các lệnh phân tích còn lại.
+````
+- **Files written/edited by AI:** `docs/skill-demo-full-script.md`
+
+---

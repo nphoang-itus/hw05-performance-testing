@@ -3,8 +3,9 @@
 
   python3 scripts/demo_helpers.py lockout <results.jtl>   # lockout probe: label -> HTTP code
   python3 scripts/demo_helpers.py errors  <results.jtl>   # failed samples by type, label, and time window
+  python3 scripts/demo_helpers.py percentiles <run-dir>   # exact percentiles from results.jtl vs report/statistics.json (rule 1)
 """
-import collections, csv, sys
+import collections, csv, json, sys
 
 
 def rows(path):
@@ -34,6 +35,16 @@ def errors(path):
     print(f"\nfirst error at {ts[0]:.1f}s, last at {ts[-1]:.1f}s (seconds since first sample)")
 
 
+def percentiles(run):
+    e = sorted(int(r["elapsed"]) for r in rows(f"{run}/results.jtl") if r["label"][:2].isdigit())
+    tot = json.load(open(f"{run}/report/statistics.json"))["Total"]
+    pick = lambda p: e[min(len(e) - 1, int(len(e) * p / 100))]
+    print(f"main-flow samples: {len(e)}   (ms)")
+    print(f'{"":22}{"median":>8}{"p90":>8}{"p95":>8}{"p99":>8}')
+    print(f'{"exact, from .jtl":22}{pick(50):>8}{pick(90):>8}{pick(95):>8}{pick(99):>8}')
+    print(f'{"HTML report":22}{tot["medianResTime"]:>8}{tot["pct1ResTime"]:>8}{tot["pct2ResTime"]:>8}{tot["pct3ResTime"]:>8}')
+
+
 if __name__ == "__main__":
     cmd, path = (sys.argv + [None, None])[1:3]
-    {"lockout": lockout, "errors": errors}.get(cmd, lambda p: sys.exit(__doc__))(path)
+    {"lockout": lockout, "errors": errors, "percentiles": percentiles}.get(cmd, lambda p: sys.exit(__doc__))(path)

@@ -40,6 +40,16 @@ So `report/statistics.json` với percentile tính chính xác từ `results.jtl
 
 Ở lần chạy này **không có chênh lệch**. Chênh lệch đã quan sát ở Stress run-1 (p95: 1.000 so với 169 ms) và Endurance (p99: 2 so với 9 ms) xuất hiện ở các run lớn, nên luật vẫn đáng kiểm tra nhưng demo này không tái hiện được lỗi. Nguyên nhân chênh lệch chưa được tra cứu.
 
+Kiểm tra lại ngày 30/11/2026 bằng `python3 scripts/demo_helpers.py percentiles <run-dir>`:
+
+| Run | Nguồn | median | p90 | p95 | p99 |
+|---|---|---|---|---|---|
+| read-heavy Load (demo, 5.474 mẫu) | tính từ `.jtl` / HTML report | 1 / 1,0 | 2 / 2,0 | 3 / 3,0 | 5 / 5,0 |
+| EShop Stress run-2 (4.235.055 mẫu) | tính từ `.jtl` | 21 | 100 | 132 | 298 |
+| EShop Stress run-2 | HTML report | 65,0 | 119,0 | 131,0 | 156,0 |
+
+Chênh lệch tái hiện ở run lớn (median 21 so với 65, p99 298 so với 156) và không xuất hiện ở run nhẹ. Nguyên nhân vẫn chưa xác định.
+
 ## 4. Giới hạn
 
 - Chỉ chạy Load cho nhóm read-heavy; plan Stress/Spike/Endurance của nhóm được sinh ra nhưng **chưa chạy**.
