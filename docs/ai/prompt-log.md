@@ -1655,7 +1655,133 @@ ok, bay giờ tôi sẽ quay video demo test, hãy viết cho tôi kịch bản 
 - **Output (verbatim, text only):**
 ````text
 Tôi đang viết kịch bản quay demo vào `docs/demo-video-script.md`, dựa trên tham số thật của plan và các lần chạy đã có.
+
+Kịch bản nằm ở `docs/demo-video-script.md` và đã commit (`8232c08`, chưa push). Tôi chưa chạy thử các cấu hình rút gọn trong đó, nên bạn cần chạy thử trước khi quay.
+
+**Cách quay.** Bản chính thức dài 6–13 phút mỗi plan nên không quay trực tiếp được. Video gồm 5 clip, khoảng 15–17 phút, đều ≥ 6 phút theo đề:
+
+| Clip | Nội dung | Thời lượng |
+|---|---|---|
+| 1 | Hardware, workflow, cấu trúc plan trong GUI (CSV, extractor, assertion, If Controller, timer, lockout probe, 3 loại listener), bước reset | ≈ 4 phút |
+| 2 | **Load** chạy trực tiếp, rút gọn (ramp 20 s, duration 120 s) | ≈ 3 phút |
+| 3 | **Spike** chạy trực tiếp, rút gọn (burst ở giây 30, giữ 30 s) | ≈ 3,5 phút |
+| 4 | **Stress** chạy trực tiếp, rút gọn (ramp 180 s, duration 240 s, có canary) | ≈ 5,5 phút |
+| 5 | **Endurance** chiếu từ lần chạy chính thức trước đó, rồi HTML report, listener, bảng kết quả, hạn chế | ≈ 4 phút |
+
+Mỗi bước có lệnh cụ thể, cảnh cần chiếu và ý nên nói. Các con số trong phần lời gợi ý đều lấy từ `run-summary.md`. Khung hình gồm terminal chạy JMeter và `htop` (chỉ `node` và `java`) cạnh nhau, đúng bố cục các ảnh bằng chứng. Script dùng lại lệnh `htop` của `evidence-run.sh`.
+
+**Việc cần làm trước khi quay**
+1. **Chạy thử cả 3 bản rút gọn, không quay.** Spike và Stress rút gọn có thể cho kết quả khác bản chính thức. Ví dụ, Stress với ramp 180 s có thể gãy ở chỗ khác hoặc không gãy. Kịch bản bảo bạn nói đúng điều quan sát được. Nếu kết quả khác hẳn, báo tôi để chỉnh tham số.
+2. **Đừng chạy lại cho đến khi ra lỗi đẹp.** Spike chính thức có 6,950 lỗi ở run-1 nhưng chỉ 229 ở run-2. Nếu lần quay ra 0 lỗi, hãy nói đúng như vậy.
+3. **Nói rõ trong video** rằng các lần chạy là bản rút gọn và Endurance là lần chạy trước đó. Không để người xem hiểu là chạy trực tiếp.
+4. Đóng GUI JMeter trước mỗi lần chạy CLI, tắt thông báo, và dùng tên thư mục kết quả mới mỗi lần (`run-test.sh` từ chối thư mục đã có).
+
+Giọng thuyết minh là của bạn. Cột "lời gợi ý" chỉ để bạn nắm ý và số được phép nói. Quay xong, bạn gửi link YouTube để tôi gắn vào README và CHECKLIST.
+
+Tôi đã thêm audit row 23 và 24 (cả hai PENDING) và dựng lại `prompt-log.md`.
 ````
 - **Files written/edited by AI:** `docs/demo-video-script.md`
+
+---
+
+### #39 — 2026-11-30 14:09 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+hiện tôi đang đọc kịch bản và phần setup ban đầu này chưa hiểu lắm, có thể giải thích kỹ hơn ko?
+htop trong lúc chạy: run-test.sh restart backend nên PID node đổi. Mở htop ở pane phải sau khi backend đã lên (khoảng 17 s sau khi bấm chạy), bằng đúng lệnh mà scripts/evidence-run.sh đã dùng:
+
+sleep 17; htop -p $(lsof -tiTCP:3000 -sTCP:LISTEN | head -1),$(pgrep -f ApacheJMeter.jar | head -1)
+````
+- **Output (verbatim, text only):**
+````text
+Lệnh này làm một việc: mở `htop` chỉ hiện hai tiến trình `node` (backend) và `java` (JMeter). Nó cần chờ vì hai tiến trình đó chưa tồn tại lúc bạn bấm chạy test.
+
+## Vì sao không mở htop ngay từ đầu
+
+`run-test.sh` làm theo thứ tự này:
+
+1. Gọi `prepare-run.sh`, tắt backend cũ rồi khởi động backend mới. PID của `node` đổi, nên PID bạn thấy trước đó không còn dùng được.
+2. Seed dữ liệu, chờ vài giây cho `node` rảnh.
+3. Mới khởi động JMeter (`java`). Lúc này JMeter mới có PID.
+
+Nếu bạn mở `htop` theo PID cũ, tiến trình đã chết và htop hiện trống. Nếu mở lúc JMeter chưa chạy, htop không có PID của JMeter để theo dõi.
+
+## Giải thích từng phần của lệnh
+
+```bash
+sleep 17; htop -p $(lsof -tiTCP:3000 -sTCP:LISTEN | head -1),$(pgrep -f ApacheJMeter.jar | head -1)
+```
+
+| Phần | Ý nghĩa |
+|---|---|
+| `sleep 17;` | Chờ 17 giây để backend mới lên và JMeter kịp khởi động. Con số 17 là ước lượng từ các lần chạy trước, không phải giá trị chính xác. |
+| `htop -p A,B` | Chỉ hiện các tiến trình có PID là A và B, cách nhau bằng dấu phẩy. |
+| `$(lsof -tiTCP:3000 -sTCP:LISTEN \| head -1)` | Tìm PID của tiến trình đang lắng nghe cổng 3000, tức là `node`. `-t` chỉ in PID, `head -1` lấy dòng đầu. |
+| `$(pgrep -f ApacheJMeter.jar \| head -1)` | Tìm PID của tiến trình có chuỗi `ApacheJMeter.jar` trong dòng lệnh, tức là JMeter. |
+
+Phần trong `$( ... )` được shell chạy **sau** khi `sleep 17` kết thúc, nên nó lấy được PID mới.
+
+## Các bước làm
+
+1. Chia iTerm2 làm hai pane, trái và phải.
+2. Ở pane phải, gõ sẵn lệnh `sleep 17; htop -p ...` nhưng **chưa bấm Enter**.
+3. Ở pane trái, bấm Enter lệnh `bash scripts/run-test.sh ...`.
+4. Chuyển sang pane phải và bấm Enter ngay. Đếm 17 giây bắt đầu từ lúc bạn bấm Enter ở pane phải, nên hai lần bấm càng sát nhau càng tốt.
+5. Khi htop hiện ra, bấm `H` để ẩn từng thread của Java, nhìn cho gọn.
+
+## Nếu htop hiện thiếu một tiến trình
+
+Nếu chỉ thấy `node` mà không thấy `java`, tức là 17 giây chưa đủ để JMeter khởi động. Bấm `q` để thoát, rồi chạy lại lệnh **không có** `sleep 17;`:
+
+```bash
+htop -p $(lsof -tiTCP:3000 -sTCP:LISTEN | head -1),$(pgrep -f ApacheJMeter.jar | head -1)
+```
+
+Lúc này cả hai tiến trình đã chạy nên lệnh sẽ lấy đúng PID. Đây cũng là cách đơn giản nhất nếu bạn không muốn canh thời gian: chờ đến khi log bên trái bắt đầu in dòng `summary` rồi mới gõ lệnh này.
+
+Phần `$(lsof ...)` sẽ trả về rỗng nếu backend không chạy. Khi đó `htop -p` chỉ nhận một PID hoặc báo lỗi, nên bạn sẽ thấy ngay.
+
+Bạn muốn tôi thêm cách "chờ rồi gõ" vào kịch bản thay cho `sleep 17` không?
+````
+
+---
+
+### #40 — 2026-11-30 14:13 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+Hiện tại tôi muốn bạn thực hiện tự demo mẫu cho tôi và ghi lại lời nói tự nhiên ứng với từng phần, tôi sẽ dựa vào nó để đọc luôn
+````
+- **Output (verbatim, text only):**
+````text
+Tôi sẽ chạy thật 3 bản rút gọn bằng đúng lệnh trong kịch bản để biết kết quả thực tế, rồi viết lời thuyết minh dựa trên đó. Trong lúc chạy (khoảng 12 phút), bạn đừng dùng máy nặng để số đo không bị lệch.
+
+Thông báo này chỉ là lệnh khởi động đã xong, chưa phải kết quả chạy. Tôi kiểm tra tiến trình thật.
+
+Chạy thật đã bắt đầu. Tôi chờ đến khi cả 3 lần chạy xong.
+
+Ba lần chạy thử (Load, Spike, Stress, tổng khoảng 12 phút) đang chạy trên máy của bạn. Tôi sẽ viết lời thuyết minh khi chạy xong và có số liệu thật. Bạn đừng dùng máy nặng trong lúc này.
+````
+
+---
+
+### #41 — 2026-11-30 14:23 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+<task-notification>
+<task-id>bacpmx5f8</task-id>
+<tool-use-id>toolu_015MDLfEj9R7ZNMmXXJw6iwQ</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/tasks/bacpmx5f8.output</output-file>
+<status>completed</status>
+<summary>Background command "D=$(cat /tmp/hw05-rehearsal-dir); until [ -f $D/done ]; do sleep 15; done; echo finished; ls $D" completed (exit code 0)</summary>
+</task-notification>
+````
+- **Output (verbatim, text only):**
+````text
+(no text)
+````
+- **Files written/edited by AI:** `docs/demo-video-narration.md`
 
 ---

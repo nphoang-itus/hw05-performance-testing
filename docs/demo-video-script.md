@@ -13,7 +13,7 @@
 1. **Chạy trực tiếp chỉ là bản rút gọn.** Bản chính thức dài: Load 360 s, Spike 330 s, Stress 720 s + canary, Endurance 780 s. Trong video, nói rõ "đây là bản rút gọn để demo, bản chính thức đã chạy trước đó và có `.jtl`, report trong repo". Lệnh có `-J` hiện trên màn hình nên người xem tự thấy.
 2. **Endurance không chạy trực tiếp** (13 phút). Chiếu kết quả của lần chạy chính thức (`results/endurance/run-2/`, ảnh `evidence/screenshots/endurance-*.png`) và nói rõ là chạy trước.
 3. **Đừng chạy lại cho đến khi ra lỗi đẹp.** Spike chính thức có 6,950 lỗi ở run-1 nhưng chỉ 229 ở run-2. Bản rút gọn có thể ra 0 lỗi. Nếu vậy, nói thẳng "lần này không thấy lỗi, các lần chính thức dao động từ 229 đến 6,950" thay vì chạy lại.
-4. **Chạy thử (rehearsal) cả 3 bản rút gọn trước khi quay.** Tôi chưa chạy các tham số rút gọn dưới đây, nên chưa biết kết quả. Xem mục 1.
+4. **Chạy thử (rehearsal) cả 3 bản rút gọn trước khi quay.** Tôi đã chạy thử một lần (30/11/2026, kết quả ở `docs/demo-video-narration.md`): Load 0 lỗi, Spike 3,373 lỗi, Stress 15,426 lỗi. Số trên máy bạn sẽ lệch, nhất là Spike. Xem mục 1.
 5. Đóng GUI JMeter trước mỗi lần chạy CLI (GUI ngốn heap, làm méo kết quả; xem `docs/test-design.md` D1).
 6. Đừng mở app khác hoặc bấm chuyển cửa sổ trong lúc chạy. Cắm điện. Tắt thông báo (Do Not Disturb).
 
@@ -100,7 +100,7 @@ bash scripts/run-test.sh testplans/23120264_Spike_20261120.jmx $D/spike \
 
 | # | Thao tác | Lời gợi ý |
 |---|---|---|
-| 3.1 (20 s) | Trước khi chạy, nói về hình dạng tải | Nền 50 thread (≈ 25 req/s), sau đó đột ngột 2,500 thread think ngắn, ≈ 100× nền, vượt bình nguyên ≈ 8–9k req/s của máy |
+| 3.1 (20 s) | Trước khi chạy, nói về hình dạng tải | Nền 50 thread (≈ 25 req/s), sau đó đột ngột thêm 2,500 thread think ngắn (gấp 50 lần số thread nền), tải đề nghị vượt bình nguyên ≈ 8–9k req/s của máy |
 | 3.2 (90 s) | Theo dõi log và htop qua 3 giai đoạn: trước, trong, sau burst | So `Active` thread, req/s, lỗi (`Err:`) của từng đợt. `node` và `java` tăng CPU lúc burst. Chỉ nói số bạn thực sự thấy |
 | 3.3 (60 s) | `python3 scripts/analyze_jtl.py $D/spike --bucket 10` | Đọc 3 giai đoạn trước-trong-sau: p95, lỗi, req/s. Hồi phục = nhóm nền trở lại p95 2–3 ms ngay sau burst (bản chính thức) |
 | 3.4 (30 s) | Nếu có lỗi: `cut -d, -f4,5 $D/spike/results.jtl \| sort \| uniq -c \| sort -rn \| head` | Lỗi không phải HTTP 5xx mà là `java.net.SocketException` (Connection reset). Chính thức: 6,950 lỗi ở run-1 và 229 ở run-2. **Nếu lần này 0 lỗi, nói đúng như vậy**; không chạy lại cho ra lỗi |
@@ -108,7 +108,7 @@ bash scripts/run-test.sh testplans/23120264_Spike_20261120.jmx $D/spike \
 
 ### Clip 4: Stress (rút gọn, ≈ 5,5 phút)
 
-Ramp 0 → 3,000 thread trong 180 s (thay vì 600 s), giữ tới 240 s, canary từ giây 240 để xem hồi phục. **Tôi chưa chạy cấu hình này.** Chính thức knee ≈ 2,100 thread và lỗi chỉ xuất hiện khi chạm 3,000 thread; ramp ngắn hơn có thể làm điểm gãy xuất hiện khác đi, nên chạy thử trước và chỉ nói điều quan sát được.
+Ramp 0 → 3,000 thread trong 180 s (thay vì 600 s), giữ tới 240 s, canary từ giây 240 để xem hồi phục. Tôi đã chạy thử cấu hình này một lần: lỗi `Connection reset` xuất hiện ở giây 212 khi đủ 3,000 thread, p95 không vượt 500 ms. Chính thức knee ≈ 2,100 thread và lỗi chỉ xuất hiện khi chạm 3,000 thread; ramp ngắn hơn có thể làm điểm gãy xuất hiện khác đi, nên chạy thử trước và chỉ nói điều quan sát được.
 
 ```bash
 bash scripts/run-test.sh testplans/23120264_Stress_20261120.jmx $D/stress \
