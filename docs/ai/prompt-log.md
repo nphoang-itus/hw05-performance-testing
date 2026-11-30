@@ -1554,6 +1554,108 @@ Lần chạy đang diễn ra (~4 phút). Viết `SKILL.md` và các file tham ch
 - **Output (verbatim, text only):**
 ````text
 Demo chạy thật xong: 8.189 samples, 0 lỗi, p95 = 2 ms ở cả 4 label. Ghi tài liệu từ số thật, kiểm tra dung lượng, cập nhật audit và commit.
+
+Skill `perf-testing` đã viết xong và chạy thử với nhóm read-heavy, đã commit (chưa push).
+
+**Những gì có trong repo**
+- **`.claude/skills/perf-testing/`:**
+  - `SKILL.md` với 7 bước, mô tả schema spec và các quy tắc cứng.
+  - `reference/analysis-rules.md` gồm 10 luật phân tích rút từ Task 2, mỗi luật gắn với một lỗi thật đã gặp.
+  - `reference/scenarios.md`.
+  - Hai template JSON: `eshop-full-workflow.json` và `read-heavy.json`.
+  - `bootstrap.sh` để copy skill sang dự án khác.
+- **`scripts/gen_jmx.py`:** giờ đọc spec JSON qua `--spec`, `--out`, `--student`, `--date`.
+- **Phần demo:**
+  - `docs/skill-demo/` chứa 4 plan read-heavy, kết quả một lần chạy Load thật và README.
+  - `docs/skill-demo-outline.md` là dàn ý quay (chỉ thao tác, không có lời thuyết minh).
+
+**Kiểm thử**
+
+| Kiểm thử | Kết quả |
+|---|---|
+| Sinh lại 4 plan EShop từ JSON | Khớp từng byte với 4 file `.jmx` đã commit |
+| Smoke 20 s trên nhóm read-heavy | 166 mẫu, 0 lỗi |
+| `bootstrap.sh` sang thư mục mới, sinh lại plan | Plan giống hệt |
+| Demo Load thật 3 phút (100 thread) | 8.189 mẫu, 0 lỗi, p95 = 2 ms ở cả 4 label, SLO PASS, node CPU trung bình 4% |
+
+**Giới hạn, nói thẳng**
+- Demo mới chạy Load một lần. Plan Stress, Spike, Endurance của nhóm được sinh ra nhưng chưa chạy.
+- `seed_data.py` vẫn chỉ dành cho EShop. SUT khác phải tự viết phần dữ liệu.
+- Luật 1 (percentile từ `.jtl` thô, không tin bảng HTML report) **không tái hiện** trong demo này: report và `.jtl` cho số giống hệt. Chênh lệch chỉ thấy ở Stress và Endurance, nơi latency lớn. Tôi đã ghi thẳng điều này trong `docs/skill-demo/README.md`, nên khi quay đừng trình bày luật 1 như thể demo vừa bắt được lỗi.
+- Skill mới thử trên SUT này, chỉ hỗ trợ JMeter.
+
+**Việc của bạn cho phần Skill**
+- Đọc lại `SKILL.md` và các luật, và quay video demo theo dàn ý, thuyết minh bằng tiếng Việt của bạn.
+- Chạy `run-test.sh` với thư mục kết quả mới (ví dụ `load-run-2`), vì script từ chối thư mục đã tồn tại.
+
+Audit đã thêm row 22 (tổng 22: INVALID 2, INCOMPLETE 12, PENDING 8) và `prompt-log.md` đã dựng lại.
+
+Còn lại: README (bảng tự chấm, test summary), main report MD + PDF, `gen-commit-log.sh`, đóng zip. Bạn muốn tôi làm README và main report tiếp không?
 ````
+
+---
+
+### #37 — 2026-11-30 13:59 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+bây giờ tôi cần làm những task gì để hoàn thành bài tập này
+````
+- **Output (verbatim, text only):**
+````text
+Phần kỹ thuật (chạy test, Task 2, Task 3, Skill) đã xong dưới dạng bản nháp, đang chờ bạn review. Việc còn lại gồm ba nhóm: việc chỉ bạn làm được, việc tôi làm được ngay, và việc đóng gói cuối.
+
+## A. Việc chỉ bạn làm được (đề không cho AI làm thay)
+
+| # | Việc | Ghi chú |
+|---|---|---|
+| 1 | **Quay video demo test** (≥ 6 phút, YouTube unlisted) | JMeter và resource monitor phải cùng một khung hình, thuyết minh tiếng Việt bằng giọng của bạn. |
+| 2 | **Quay video demo Skill** (YouTube unlisted) | Làm theo `docs/skill-demo-outline.md`. Chạy `run-test.sh` với thư mục kết quả mới, ví dụ `load-run-2`. |
+| 3 | **AI Critique** 200–300 từ (MD + PDF) | Tự viết: AI sai hoặc thiên lệch ở đâu, vì sao không phát hiện, nguyên tắc rút ra. Tôi có thể đưa bản dàn ý để bạn viết theo. |
+| 4 | **Kết luận §5 của Audit Report** | Phần này là của bạn. |
+| 5 | **Review mọi bản nháp** | Gồm `plan-review.md`, `task2-ai-analysis.md`, `ci-proposal.md`, `skill-proposal.md` và `SKILL.md`. Đổi các verdict PENDING (8 dòng) trong audit thành VALID, INVALID hoặc INCOMPLETE theo đánh giá của bạn. |
+| 6 | **Hardware report** | Đã có ảnh fastfetch. Bạn cần đối chiếu hostname với các HW trước và đưa bảng spec vào report (CHECKLIST dòng 54). |
+| 7 | **Điền điểm tự chấm** | Bảng §8, rồi đặt tên zip đúng `…_Performance_<NNN>.zip`. |
+| 8 | **Nộp Moodle** trước deadline | Nộp trễ không được chấp nhận. |
+
+## B. Việc tôi làm được ngay, nếu bạn đồng ý
+
+1. **README.md**: bảng tự chấm (để trống điểm), test summary, nhóm endpoint đã phủ, ngưỡng Endurance kèm số, và chỗ trống cho link video.
+2. **Main report (MD + PDF)**: tổng hợp từ `run-summary.md`, `task2-ai-analysis.md`, `ci-proposal.md` và `skill-demo/README.md`. Phần critique về AI sẽ ghi rõ là bản nháp để bạn sửa.
+3. **Bug và performance issue (2.4)**: tôi soạn nội dung trước. Các lỗi thật dự kiến là `Connection reset` ở Spike và Stress, unknown id trả 200 `{}`, và checkout tin `total_amount` từ client. Chỉ tạo Issue trên GitHub sau khi bạn duyệt, vì repo public. Tôi cần chụp screenshot trang Issues sau khi tạo.
+4. **Xuất PDF** cho Main report và Audit Report.
+
+## C. Đóng gói cuối (sau khi A và B xong)
+
+1. Chạy `bash scripts/gen-commit-log.sh` để sinh commit log (txt).
+2. Điền link YouTube vào README, `git push`, và kiểm tra repo public có đủ plan và data.
+3. Chạy `bash scripts/make-zip.sh` để đóng zip theo danh sách §7, rồi kiểm tra tên file và nội dung.
+
+## Thứ tự đề nghị
+
+Bạn đang gấp, nên theo thứ tự này:
+1. Tôi làm B1, B2, B3 và B4 trước. Việc này không phụ thuộc video.
+2. Bạn quay hai video trong lúc đó, rồi viết AI Critique.
+3. Bạn review các bản nháp và đổi verdict PENDING.
+4. Tôi gắn link vào README, chạy commit log, đóng zip, rồi bạn nộp.
+
+Hai điều cần lưu ý. Nếu muốn có lỗi để báo trong 2.4, tôi cần chạy lại bước tái hiện từng lỗi để có screenshot thật. Khoảng 30% sinh viên bị gọi bảo vệ miệng, nên bạn nên đọc kỹ các bản nháp của tôi trước khi nộp.
+
+Bạn muốn tôi bắt đầu với B1 và B2 (README và Main report) không?
+````
+
+---
+
+### #38 — 2026-11-30 14:02 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ok, bay giờ tôi sẽ quay video demo test, hãy viết cho tôi kịch bản đầy đủ để tôi thực hiện demo
+````
+- **Output (verbatim, text only):**
+````text
+Tôi đang viết kịch bản quay demo vào `docs/demo-video-script.md`, dựa trên tham số thật của plan và các lần chạy đã có.
+````
+- **Files written/edited by AI:** `docs/demo-video-script.md`
 
 ---
