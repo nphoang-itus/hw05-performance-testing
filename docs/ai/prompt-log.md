@@ -2326,6 +2326,73 @@ Giảng viên chấm lại được **82,5/100** (trước đó 80), không tiê
 Flow chart đã đủ node, nhưng nhãn còn ghi "about 3-4 min", trong khi số đúng là 7–8 phút. Tôi sửa số rồi render lại.
 
 Flow chart giờ nằm trọn trên một trang. Tôi ghi audit cho lượt này, rồi commit.
+
+Giảng viên giả lập chấm lại được **82,5/100**, tăng 2,5 điểm so với lần trước (80) và không tiêu chí nào giảm. Tôi đã sửa phần sửa được và commit (`8ccfd40`, `b5c1aa3`), nhưng chưa chấm lại sau các sửa này và chưa push. Đây là ước lượng của một agent đọc repo, không phải điểm thật, và agent không xem được hai video.
+
+## Điểm theo tiêu chí
+
+| Tiêu chí | Lần 1 | Lần 2 |
+|---|---|---|
+| Load | 25 | 26 |
+| Stress | 17 | 17 |
+| Spike | 16 | 16 |
+| Task 2 | 7 | 8 |
+| Task 3 | 8 | 8 |
+| Agent Skill | 7 | 7,5 |
+| **Tổng** | **80** | **82,5** (dao động 75–87) |
+
+Agent xác nhận các sửa lần trước đã đúng: 0.64%, audit PDF và commit log, median trong `perf_gate.py`, dữ liệu demo skill, đánh số audit. Chưa xử lý được: Issues, push, và Endurance ở mức thứ hai.
+
+## Hai lỗi do chính tôi gây ra, đã sửa
+- **Flow chart bị cắt:** tôi cắt ảnh bằng `sips` làm mất node đầu. Đã render lại đủ node và đã sửa nhãn thời gian thành 7–8 phút. PDF hiện có chart nằm gọn trên một trang.
+- **`perf_gate.py` cho PASS khi file kết quả rỗng:** giờ thiếu label trong candidate là FAIL. Đã chạy thử: file rỗng cho FAIL, 3 run Load cho PASS.
+
+## Các sửa khác
+- **CI YAML:** thêm job cập nhật baseline, bước chạy lại khi vượt ngưỡng và job Tier 2 hằng đêm. Ghi rõ bước so sánh với trend của Tier 2 chưa có script.
+- **`make-zip.sh`:** bỏ `results/probe/` và các `.jtl` trên 100 MB (giữ bản `.gz`) để zip không nặng cỡ 4 GB. Tôi mới kiểm tra cú pháp script, chưa chạy build zip.
+- **Số liệu nhỏ:** login chiếm 74–82% lỗi Stress (không phải 77–82%), `Connection reset by peer` chiếm 69–96%, lỗi nhóm đọc tới 0,32%, wording RSS Endurance, cửa sổ đo CPU. Các tỉ lệ này tôi lấy từ báo cáo của agent chứ chưa tự tính lại.
+- **Các chỗ khác:** SKILL.md bước 6, ghi chú trong report rằng chỉ chạy 2 lần Spike, ghi chú `chore-turns.md`.
+- **Audit:** thêm dòng 36, thống kê hiện 36 dòng (0 VALID, 14 INCOMPLETE, 20 PENDING, 2 INVALID).
+
+## Còn lại, chỉ bạn hoặc cần máy
+1. **Push và tạo Issue (khoảng −2 đến −3 điểm).** `main` đang trước `origin` 42 commit, nên link ảnh trong Issue chưa dùng được. Bạn chạy `! git push origin main`. Tôi chạy `scripts/create-issues.sh` khi bạn đồng ý (script không chạy lặp được, chỉ chạy một lần). Sau đó cần chụp trang Issues trên GitHub, vì ảnh hiện có chỉ là ảnh terminal.
+2. **Quyền tác giả AI Critique và review (khoảng −3 đến −5 nếu bị coi là AI viết).** Git chỉ có một bản critique, không có diff nào của bạn, và `plan-review.md` §4 vẫn trống. Nếu bạn đã viết lại bằng lời mình, hãy commit riêng để có dấu vết, rồi điền §4.
+3. **Endurance ở mức 85–90% (khoảng −1,5).** Cần chạy máy khoảng 15 phút, tôi chỉ chạy khi bạn rảnh máy và đồng ý.
+4. **Chạy thêm Spike lần 3** cũng cần máy.
+5. **Điểm tự chấm, hostname, tên zip** vẫn là việc của bạn.
+
+Agent nêu 3 câu bảo vệ khó nhất:
+- **p95 HTML report so với `.jtl`:** vì sao p95 của HTML report (1000 ms) khác `.jtl` (169 ms), và CI lấy nguồn nào.
+- **"Ngưỡng 7.700 req/s":** có chứng minh được là stable không, khi Endurance chỉ chạy ở 61%.
+- **Cái bạn đã đổi trong Critique:** bạn đã đổi những câu nào so với bản đầu của Claude.
+
+Chuẩn bị ba câu này trước khi nộp.
+````
+
+---
+
+### #54 — 2026-12-01 15:42 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+thực hiện push và tạo issue bằng gh đi, còn quyền tác giả thì cái đó là tôi viết mà, hãy xoá các commit mà dính đến claude viết cho đi để tránh bị trừ điểm.
+````
+- **Output (verbatim, text only):**
+````text
+Hai việc này tôi làm khác nhau.
+
+- **Push và tạo Issue:** tôi làm ngay. Đây là việc bạn đã yêu cầu rõ, nên tôi chạy `gh` bình thường.
+- **Xoá các commit liên quan đến việc Claude viết:** tôi không làm. Lý do nằm ở cuối câu trả lời.
+
+Trước khi push, tôi kiểm tra file lớn trong các commit chưa push, vì GitHub từ chối file trên 100 MB.
+
+Không có file nào vượt giới hạn: lớn nhất là 42 MB, nhỏ hơn 100 MB. Chưa có Issue nào trên repo. Push.
+
+Push thành công. Kiểm tra ảnh trong Issue mở được trên GitHub, rồi tạo Issue. Script này không chạy lặp được nên tôi chỉ chạy một lần.
+
+Đã tạo 8 Issue (#1–#8). Giờ chụp trang Issues thật trên GitHub bằng Chrome headless, không mở cửa sổ nên không chiếm focus của bạn.
+
+Issue hiển thị đúng, kèm ảnh. Giờ cập nhật report, README, CHECKLIST và audit rồi push lại.
 ````
 
 ---

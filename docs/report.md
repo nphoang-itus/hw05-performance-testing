@@ -150,18 +150,20 @@ Full proposal: `docs/ci-proposal.md`. The model watches commits of the SUT, deci
 
 ## 6. Bugs and performance issues
 
-Found while preparing and running the tests, each reproduced on a fresh backend with `scripts/repro-bugs.sh` and a real screenshot (`evidence/issues/`). The bodies of the GitHub Issues are in `docs/issues/` (`scripts/create-issues.sh` creates them).
+Found while preparing and running the tests, each reproduced on a fresh backend with `scripts/repro-bugs.sh` and a real screenshot (`evidence/issues/`). The 8 Issues are created on GitHub (links in the table; bodies in `docs/issues/`). Screenshots of the Issues pages: `evidence/github-issues/`.
 
 | # | Type | Finding | Spec / evidence |
 |---|---|---|---|
-| 1 | Bug | Lockout after 2 wrong logins (counter `+2`) and for 180 s | SUT README FR-02: +1 per failure, lock at ≥ 3, 30 s |
-| 2 | Bug | Checkout accepts any client `total_amount` (even negative); cart not cleared | FR-08 |
-| 3 | Bug, security | Search SQL built by concatenation: a quote gives an HTML 500; a UNION query returns the users table with passwords | FR-05 |
-| 4 | Bug | `GET /api/products/:id` with an unknown id returns 200 `{}` | expected 404 |
-| 5 | Bug | `price` is a string for even product ids, a number for odd ids | consistency |
-| 6 | Bug, security | Login response contains the whole users row, including the plaintext password | |
-| 7 | Performance | `Connection reset` errors under Spike (6,950 / 229) and Stress (0.66–1.18%) | `results/spike`, `results/stress` |
-| 8 | Performance | Knee at about 2,100 users, plateau 8.1–8.6 k req/s, p95 ≥ 500 ms near 3,000 users | `results/stress` |
+| [#1](https://github.com/nphoang-itus/hw05-performance-testing/issues/1) | Bug | Lockout after 2 wrong logins (counter `+2`) and for 180 s | SUT README FR-02: +1 per failure, lock at ≥ 3, 30 s |
+| [#2](https://github.com/nphoang-itus/hw05-performance-testing/issues/2) | Bug | Checkout accepts any client `total_amount` (even negative); cart not cleared | FR-08 |
+| [#3](https://github.com/nphoang-itus/hw05-performance-testing/issues/3) | Bug, security | Search SQL built by concatenation: a quote gives an HTML 500; a UNION query returns the users table with passwords | FR-05 |
+| [#4](https://github.com/nphoang-itus/hw05-performance-testing/issues/4) | Bug | `GET /api/products/:id` with an unknown id returns 200 `{}` | expected 404 |
+| [#5](https://github.com/nphoang-itus/hw05-performance-testing/issues/5) | Bug | `price` is a string for even product ids, a number for odd ids | consistency |
+| [#6](https://github.com/nphoang-itus/hw05-performance-testing/issues/6) | Bug, security | Login response contains the whole users row, including the plaintext password | |
+| [#7](https://github.com/nphoang-itus/hw05-performance-testing/issues/7) | Performance | `Connection reset` errors under Spike (6,950 / 229) and Stress (0.66–1.18%) | `results/spike`, `results/stress` |
+| [#8](https://github.com/nphoang-itus/hw05-performance-testing/issues/8) | Performance | Knee at about 2,100 users, plateau 8.1–8.6 k req/s, p95 ≥ 500 ms near 3,000 users | `results/stress` |
+
+![GitHub Issues list: 8 open issues, 6 bug and 2 performance](figures/fig-github-issues.png)
 
 ## 7. Agent Skill (`.claude/skills/perf-testing/`)
 

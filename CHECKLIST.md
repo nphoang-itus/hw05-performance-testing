@@ -62,8 +62,8 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 - [x] Giọng tự thuyết minh bằng **tiếng Việt** (sinh viên báo; Claude chưa xem video).
 
 ### 2.4 Bug / performance issue
-- [ ] Ghi các lỗi thật (error response, crash, functional regression) lên GitHub Issues của repo kèm screenshot.
-- [ ] Performance issue (latency cao, error rate tăng) nên ghi nhưng không bị trừ điểm nếu không có.
+- [x] Ghi các lỗi thật lên GitHub Issues của repo kèm screenshot: 6 bug (#1-#6) và 2 performance issue (#7-#8), ảnh repro trong `evidence/issues/`, ảnh trang GitHub trong `evidence/github-issues/`.
+- [x] Performance issue (latency cao, error rate tăng) nên ghi nhưng không bị trừ điểm nếu không có.
 
 ## 3. Task 2 – Phân tích bằng AI và tìm chỗ AI hiểu sai (10đ)
 
@@ -88,8 +88,8 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 - [x] **AI Audit Report** (MD + PDF: `docs/ai-audit-report.md`, `.pdf`; §5 do sinh viên viết, §6 do Claude soạn theo sự thật, sinh viên cần xác nhận). Mỗi lượt ghi tên tool, ngày giờ, prompt, output (có thể tái dùng `scripts/ailog.py` của HW04).
 - [ ] **AI Critique** 200–300 từ (MD + PDF), **do bạn tự viết**: AI sai/thiên lệch/thiếu ở đâu, vì sao không phát hiện, nguyên tắc rút ra.
 - [ ] **Git commit log** (file text). Mỗi bước một commit: từng test plan, AI analysis, đề xuất CI.
-- [ ] Repo public chứa test plan và data file.
-- [ ] Bug report kèm screenshot Issues (nếu có).
+- [x] Repo public chứa test plan và data file (đã push, `main` khớp `origin/main`).
+- [x] Bug report kèm screenshot Issues (nếu có).
 - [~] **README.md** (đã có test summary; cột tự chấm còn trống) gồm bảng tự chấm điểm và test summary: scenario đã chạy, nhóm endpoint phủ, ngưỡng endurance (kèm số), số bug/perf issue, link video demo.
 
 ## 7. Đóng gói và nộp
