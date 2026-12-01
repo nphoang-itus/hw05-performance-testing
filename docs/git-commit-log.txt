@@ -1,3 +1,15 @@
+bbf3191 | 2026-12-01 15:24:40 +0700 | Hoang Nguyen Phuc | docs: record the student's stated review and authorship in the audit (row 33 keeps the original prompt fact), task2/plan-review status
+ docs/ai-audit-report.md            |  52 +++++++++++++++---------------
+ docs/ai-audit-report.pdf           | Bin 425879 -> 429345 bytes
+ docs/ai/prompt-log.md              |  64 +++++++++++++++++++++++++++++++++++++
+ docs/analysis/plan-review.md       |   2 ++
+ docs/analysis/task2-ai-analysis.md |   2 +-
+ 5 files changed, 94 insertions(+), 26 deletions(-)
+
+093f29b | 2026-12-01 15:21:53 +0700 | Hoang Nguyen Phuc | docs: git commit log (txt)
+ docs/git-commit-log.txt | 1837 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 1837 insertions(+)
+
 a5d7740 | 2026-12-01 15:21:52 +0700 | Hoang Nguyen Phuc | fix: grader findings - Spike run-1 error rate 0.64%, perf_gate median mode, skill-demo raw data, report figures and rendered flow chart, audit PDF/disclosure/renumbering, student's critique files committed
  CHECKLIST.md                                       |    6 +-
  README.md                                          |    1 +
