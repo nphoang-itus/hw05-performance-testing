@@ -33,5 +33,7 @@ Phạm vi: các file trong `testplans/` do `scripts/gen_jmx.py` sinh (bản nhá
 
 ## 4. Ghi chú của sinh viên (tự điền)
 
+> Sinh viên khai đã mở các plan trong GUI và review (01/12/2026). Các ô dưới đây chưa được điền nội dung; phần review bằng lời của sinh viên cần ghi ở đây hoặc trong `docs/report.md` §3.5.
+
 - [ ] AI sai/thiếu gì mà bạn tự phát hiện thêm khi mở file trong GUI:
 - [ ] Giải thích vì sao (chất lượng prompt / giới hạn model / đặc thù endpoint):

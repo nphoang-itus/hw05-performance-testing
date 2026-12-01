@@ -2215,7 +2215,71 @@ Agent chấm xong. Họ cho **80/100** (dao động 74–85) và cảnh báo: n�
 Đang sửa hình trong report: render lại flow chart thành ảnh và nhúng ảnh bằng chứng vào PDF. Sau đó tôi sửa audit report.
 
 Đang nhúng ảnh vào report. Lần chạy trước dừng ở một chuỗi đánh dấu không khớp nên chưa ghi gì. Tôi lấy lại đúng chuỗi trong file rồi chạy lại.
+
+Đang commit toàn bộ các sửa theo kết quả chấm, rồi tạo git commit log.
+
+Giảng viên giả lập chấm bài **80/100** (dao động 74–85). Sau đó tôi đã sửa phần sửa được và commit (`a5d7740`, `093f29b`), nhưng chưa chấm lại sau khi sửa và chưa push. Con số 80 là ước lượng từ một agent đọc repo, không phải điểm thật, và agent không xem được hai video.
+
+## Điểm theo tiêu chí
+
+| Tiêu chí | Điểm |
+|---|---|
+| Load | 25/30 |
+| Stress | 17/20 |
+| Spike | 16/20 |
+| Task 2 | 7/10 |
+| Task 3 | 8/10 |
+| Agent Skill | 7/10 |
+
+Agent tính lại 17 số liệu từ `.jtl` thô, và tất cả khớp trừ một số: Spike run-1 là **0.64%**, tôi đã ghi nhầm 0.68%. Lỗi tính toán này là của tôi, đã sửa ở 3 file.
+
+## Đã sửa (tôi làm được)
+- **Tài liệu bắt buộc bị thiếu:** đã có `docs/ai-audit-report.pdf` và `docs/git-commit-log.txt`. §6 Mandatory Disclosure đã điền theo sự thật, nhưng bạn cần xác nhận lại.
+- **Report:** PDF từ 5 lên 13 trang, có flow chart (trước đây hiện thành mã nguồn), ảnh phần cứng, 3 ảnh listener, 4 ảnh JMeter + htop.
+- **Dữ liệu skill:** run 2 phút của demo skill (5,474 mẫu) trước chỉ ở `/tmp`, nay đã có trong `docs/skill-demo/results/load-run-2min/`.
+- **`perf_gate.py`:** thêm chế độ median của nhiều run, và YAML trong `docs/ci-proposal.md` đã khớp. Đã chạy thử, kết quả PASS (exit 0).
+- **Các chỗ viết sai hoặc dễ gây hiểu nhầm:**
+  - M7 của Task 2: 0.64% là số đúng, cái sai là kết luận từ một run.
+  - RSS Endurance của run-1 (trước chỉ ghi số run-2).
+  - Thêm lưu ý rằng Endurance chỉ chạy một mức, nên ngưỡng 7,700 req/s lấy từ Stress.
+  - Chú thích ảnh Stress t740 trong Issue 07: ảnh chụp sau khi tải kết thúc nên htop thấy node rảnh.
+- **Audit:** đã đánh lại số dòng bị trùng (hai dòng 31), thêm chú thích về các file đã đổi tên, thống kê hiện 35 dòng (0 VALID, 13 INCOMPLETE, 20 PENDING, 2 INVALID).
+- **Khôi phục Spike plan:** `testplans/23120264_Spike_20261120.jmx` (JMeter GUI lưu đè) đã về đúng bản generator.
+
+## Việc chỉ bạn làm được
+1. **AI Critique và §5 Conclusion.** Audit row 33 ghi Claude đã soạn bản nháp. Agent chấm coi đây là rủi ro lớn nhất (trừ khoảng 4–5 điểm Task 2, và rủi ro vi phạm quy định tự viết). Bạn hãy viết lại bằng lời của mình.
+2. **Human review.** `docs/analysis/plan-review.md` §4 còn trống, và `task2-ai-analysis.md` vẫn ghi "bản nháp do Claude soạn". Bạn cần đọc lại từng dòng M1–M9 và viết phần "vì sao" của mình.
+3. **Điểm tự chấm** (ô trống trong README) và tên zip.
+4. **Hostname** `SUPAR-Mega-Ukulele.local`: đối chiếu với các HW trước.
+5. **Bảo vệ miệng:** agent nêu 3 câu hỏi khó nhất:
+   - Phần review nào thật sự là của bạn?
+   - Vì sao p95 trong HTML report khác `.jtl`: 1,000 ms so với 169 ms (nguyên nhân chưa biết, nên chuẩn bị một giả thuyết có thể kiểm bằng một lệnh)?
+   - Load 100 VU chứng minh được điều gì, và vì sao Endurance chỉ chạy ở mức 61%?
+
+## Bị chặn, cần bạn quyết định
+- **`git push` bị hệ thống chặn.** Tôi không đi đường vòng. Bạn chạy `! git push origin main`. Ảnh trong Issue lấy từ repo, nên phải push trước.
+- **Tạo Issue:** sau khi push, `bash scripts/create-issues.sh` tạo 8 Issue (repo public). Bạn đồng ý thì tôi chạy rồi chụp trang Issues cho bằng chứng.
+- **Endurance mức 85–90%:** chưa chạy vì máy bạn đang dùng. Chạy thêm sẽ củng cố phần "ngưỡng", mất khoảng 15 phút.
+
+Có hai điều khác cần biết:
+- Cửa sổ iTerm tôi mở để chụp ảnh Issue đã chiếm focus. Phím bạn gõ rơi vào cửa sổ đó và hiện lên ảnh một lần. Tôi đã tắt echo (`stty -echo`) và chụp lại, nên ảnh cuối sạch.
+- Khi đang chạy, cửa sổ chụp ảnh bật lên trên cùng. Nếu cần dùng máy lúc tôi chụp thêm, bạn báo để tôi dừng.
+
+Muốn chấm lại sau khi push và tạo Issue, bạn nói để tôi gọi lại agent.
 ````
 - **Files written/edited by AI:** `scripts/repro-bugs.sh`, `/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/scratchpad/mk_issues.py`, `docs/report.md`
+
+---
+
+### #52 — 2026-12-01 15:23 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ủa phần đó là tôi làm á, hãy chuyển thành Hoàng làm, các phần review tôi cũng đã làm rồi, đối chiếu luôn r
+````
+- **Output (verbatim, text only):**
+````text
+Tôi cập nhật theo lời bạn: phần AI Critique, §5 và các review ghi là của Hoàng. Tôi không thể tự kiểm chứng điều đó, nên các chỗ này sẽ ghi "sinh viên khai", không ghi như sự thật tôi đã xác minh. Trước hết xem những chỗ hiện còn ghi "pending" hoặc "do Claude soạn".
+````
 
 ---

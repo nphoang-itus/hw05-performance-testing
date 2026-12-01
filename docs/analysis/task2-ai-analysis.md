@@ -1,6 +1,6 @@
 # Task 2 — AI phân tích kết quả và săn lỗi hiểu sai (Misinterpretation hunt)
 
-> **Bản nháp do Claude soạn, chờ sinh viên review.** Mọi "giá trị đúng" bên dưới được tính lại từ `.jtl` thô hoặc đọc từ mã nguồn SUT, không lấy từ trí nhớ.
+> **Bản nháp do Claude soạn; sinh viên khai đã review và đối chiếu (01/12/2026).** Mọi "giá trị đúng" bên dưới được tính lại từ `.jtl` thô hoặc đọc từ mã nguồn SUT, không lấy từ trí nhớ.
 
 ## 1. Cách làm
 
