@@ -1,3 +1,22 @@
+fc33d7d | 2026-12-01 15:44:24 +0700 | Hoang Nguyen Phuc | docs: GitHub Issues #1-#8 created and linked, GitHub page screenshots, audit row 37
+ CHECKLIST.md                           |   8 ++--
+ README.md                              |   2 +-
+ docs/ai-audit-report.md                |   9 +++--
+ docs/ai-audit-report.pdf               | Bin 440601 -> 446272 bytes
+ docs/ai/prompt-log.md                  |  67 +++++++++++++++++++++++++++++++++
+ docs/figures/fig-github-issues.png     | Bin 0 -> 397485 bytes
+ docs/report.md                         |  20 +++++-----
+ docs/report.pdf                        | Bin 4226398 -> 4609600 bytes
+ evidence/github-issues/issue-1.png     | Bin 0 -> 449423 bytes
+ evidence/github-issues/issue-3.png     | Bin 0 -> 404267 bytes
+ evidence/github-issues/issue-7.png     | Bin 0 -> 499603 bytes
+ evidence/github-issues/issues-list.png | Bin 0 -> 210412 bytes
+ 12 files changed, 88 insertions(+), 18 deletions(-)
+
+b5c1aa3 | 2026-12-01 15:37:27 +0700 | Hoang Nguyen Phuc | docs: refresh git commit log
+ docs/git-commit-log.txt | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
 8ccfd40 | 2026-12-01 15:37:26 +0700 | Hoang Nguyen Phuc | fix: second grading - cropped CI chart, perf_gate fails on missing labels, CI YAML Tier 2/baseline/retry, zip size, small numeric corrections, audit row 36
  .claude/skills/perf-testing/SKILL.md    |   2 +-
  docs/ai-audit-report.md                 |   7 ++---
