@@ -1902,6 +1902,39 @@ continue đi
 - **Output (verbatim, text only):**
 ````text
 Lần chạy thử đã xong. Giờ tôi thử các lệnh phân tích còn lại.
+
+Kịch bản demo skill đã viết xong ở `docs/skill-demo-full-script.md` (commit `529fddc` và `3ab3868`, chưa push). Nó thay file `skill-demo-outline.md` cũ, đã bị xóa.
+
+**Cách trình bày mới.** Mỗi bước chia thành các khoảnh khắc theo đúng thứ tự trên màn hình. Mỗi khoảnh khắc có khối **▶ LÀM** (lệnh, file mở, chỗ bấm), ngay sau đó là khối **🎤 NÓI**. Tiêu đề của khối nói ghi rõ thời điểm: *trước khi bấm Enter*, *trong lúc chạy*, hay *khi kết quả hiện ra*. Làm gì thì nói đúng phần đó.
+
+**6 phần, khoảng 12–14 phút**
+
+| Phần | Nội dung |
+|---|---|
+| 1 | Giới thiệu `SKILL.md`, 7 bước, cấu trúc thư mục |
+| 2 | Bước 1 của skill: gọi `/perf-testing` để Claude phân tích nhóm read-heavy, đối chiếu `server.js` dòng 144, 161, 162, kiểm chứng bằng `curl` |
+| 3 | Bước 2 và 4: file JSON spec, sinh 4 plan, `cmp` với plan đã commit, sinh lại 4 plan EShop, `bootstrap.sh` sang thư mục mới |
+| 4 | Bước 3: dữ liệu và reset |
+| 5 | Bước 5: chạy Load rút gọn (ramp 20 s, duration 120 s) với log và htop cùng khung hình |
+| 6 | Bước 6–7: `analyze_jtl.py`, luật 1, `perf_gate.py` PASS và FAIL, `ailog.py`, giới hạn |
+
+**Đã chạy thử trước khi viết.** Chạy thật các lệnh trong kịch bản trên máy này:
+- 4 plan read-heavy sinh ra khớp từng byte với bản trong repo.
+- Load read-heavy: 5,474 mẫu, 0 lỗi, p95 3 ms, `perf_gate` PASS (exit 0).
+- Thêm lệnh `percentiles` vào `scripts/demo_helpers.py`. Luật 1 **tái hiện được** ở Stress run-2: median 21 ms tính từ `.jtl` so với 65 ms trong HTML report, p99 298 so với 156. Ở lần chạy nhẹ thì không có chênh lệch. Nguyên nhân chênh lệch vẫn chưa xác định, lời nói cũng ghi vậy. Tôi đã ghi kết quả này vào `docs/skill-demo/README.md`.
+- Khi kiểm tra, tôi phát hiện `gate FAIL` cần so với một run khác tải. Kịch bản dùng Load so với Stress và nói rõ đây không phải hồi quy thật, chỉ để minh hoạ.
+
+**Một lỗi của tôi đã sửa.** Lúc quay demo test, JMeter GUI đã lưu đè `testplans/23120264_Load_20261120.jmx` (lúc 14:51). Lệnh `git add -A` trong commit `67abd61` của tôi đã commit nhầm bản đó, và nó không còn khớp với bản sinh ra. Tôi đã khôi phục bản gốc từ commit trước và kiểm tra khớp từng byte. Kịch bản mới nhắc bạn chỉ mở bản copy trong thư mục tạm và chọn **No** khi JMeter hỏi lưu.
+
+**Điều chưa kiểm chứng.** Câu trả lời của Claude ở bước 2.2 mỗi lần một khác. Kịch bản chỉ liệt kê các điểm đã kiểm chứng trong `server.js`, và bảo bạn nói "mình chưa thấy trong code" nếu Claude nêu điều gì khác. Tôi cũng chưa thao tác thử GUI nào của bước này.
+
+**Phát hiện thêm có thể dùng cho mục Issues (2.4).** Khi thử `curl`, tôi thấy hai điểm thật trên SUT:
+- `GET /api/products?search='` trả lỗi 500 HTML kèm nguyên văn lỗi SQLite (`SQLITE_ERROR: unrecognized token`), vì từ khoá được ghép thẳng vào câu SQL.
+- `GET /api/products/2` trả `price` dạng chuỗi, còn `/products/1` trả dạng số.
+
+Tôi chưa tạo Issue nào. Muốn soạn nội dung Issue kèm screenshot thì bạn báo tôi.
+
+Audit đã thêm row 29 (PENDING). Quay xong, bạn gửi link YouTube của video skill để tôi gắn vào README và CHECKLIST.
 ````
 - **Files written/edited by AI:** `docs/skill-demo-full-script.md`
 

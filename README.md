@@ -4,7 +4,7 @@
 - **SUT:** EShop – https://github.com/ttbhanh/eshop-sut (local copy: `../eshop-sut-fithcmus`), backend API on `:3000`
 - **Tools:** Apache JMeter, AI: Claude Code (claude-sonnet-5-5), resource monitor: Activity Monitor / htop
 - **GitHub repo (public):** https://github.com/nphoang-itus/hw05-performance-testing
-- **Demo video (unlisted YouTube):** https://youtu.be/MFZF3_yKDE8
+- **Demo video (unlisted YouTube):** https://youtu.be/pHvcusCc0Z8
 - **Skill demo video:** `TODO`
 
 ## Workflow under test (endpoint option A)
