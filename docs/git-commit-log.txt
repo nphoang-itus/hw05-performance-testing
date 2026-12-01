@@ -1,3 +1,14 @@
+53e2037 | 2026-12-01 15:55:49 +0700 | Hoang Nguyen Phuc | fix: restore audit row 33 (missing from the working copy), integrity note, refresh PDFs
+ docs/ai-audit-report.md  |   9 +++++----
+ docs/ai-audit-report.pdf | Bin 446272 -> 456885 bytes
+ docs/ai-critique.pdf     | Bin 18535 -> 37394 bytes
+ docs/report.pdf          | Bin 4609600 -> 4609600 bytes
+ 4 files changed, 5 insertions(+), 4 deletions(-)
+
+ed4423d | 2026-12-01 15:55:01 +0700 | Hoang Nguyen Phuc | docs: refresh git commit log
+ docs/git-commit-log.txt | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 4314056 | 2026-12-01 15:55:00 +0700 | Hoang Nguyen Phuc | chore: allow-list make-zip.sh with size check, README self-assessment and package notes, audit row 38
  CHECKLIST.md            |  2 +-
  README.md               | 19 +++++++-----
