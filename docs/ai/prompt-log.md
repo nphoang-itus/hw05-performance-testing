@@ -1987,6 +1987,76 @@ SUT đang chạy. Tôi kiểm chứng các bẫy bằng request GET (chỉ đọ
 Thêm một phép đo nhỏ: độ chọn lọc (selectivity) của các keyword trong `browse.csv` ảnh hưởng thế nào đến kích thước response.
 
 Phân tích xong, giờ làm bước audit bắt buộc theo CLAUDE.md.
+
+Đây là turn #47. Tôi thêm hàng audit 31 và cập nhật thống kê §4 (31 artifacts: PENDING 16 → 17).
+
+# Phân tích nhóm read-heavy: `GET /api/products?search=` và `GET /api/products/:id`
+
+Tôi đã đọc `server.js` (dòng 141–165) và `database.js`, rồi kiểm chứng từng bẫy bằng request GET thật vào SUT đang chạy. Chưa tạo file phân tích nào. Chỉ có hai file audit bắt buộc theo CLAUDE.md được cập nhật và commit (`37f64bc`).
+
+## Cơ chế của 2 endpoint
+
+| | `GET /api/products?search=` | `GET /api/products/:id` |
+|---|---|---|
+| Query | `SELECT * … WHERE name LIKE '%${q}%'`, nối chuỗi trực tiếp (dòng 144) | `WHERE id = ?`, có tham số hoá (dòng 160) |
+| Chi phí | Full table scan, không phân trang | Tra theo primary key, rất rẻ |
+| Auth | Không cần | Không cần |
+| Chi phí tăng theo | Số row **và** độ phủ của keyword | Gần như hằng số |
+
+## Các bẫy cần xử lý
+
+### A. Bẫy về tính đúng (assertion)
+1. **id không tồn tại vẫn trả `200 {}`** (dòng 161). Đã kiểm chứng với `99999`, `abc` và `-1`. Chỉ assert status code thì lỗi sẽ không bị phát hiện, nên phải assert `$.id == ${product_id}`.
+2. **id chẵn trả `price` kiểu string** (dòng 162). Ví dụ id=2 trả `"28000000"`, id=1 trả `30000000`. Đừng assert `price` là number. Nếu assert thì một nửa request sẽ fail giả.
+3. **`id=1.0` vẫn ra sản phẩm 1** vì SQLite tự ép kiểu. Nên chỉ dùng id nguyên trong CSV để kết quả có thể đoán trước.
+4. **Search không có kết quả vẫn là `200 []`.** Assert "là mảng JSON" thì đúng, nhưng assert "mỗi phần tử có `id`" sẽ pass với mảng rỗng. Cần chắc keyword trong CSV luôn có kết quả. Hiện 24 keyword đều có ít nhất 6 row, nên ổn.
+5. **Search chỉ khớp cột `name`, không khớp `description`.** `điện` trả `[]` dù mô tả có chữ đó. Dùng keyword ASCII lấy từ tên sản phẩm, đúng như `test-design.md` §4.
+
+### B. Bẫy do input (nhiễu error rate)
+6. **Ký tự `'` làm query vỡ**, trả `500` với body HTML `<h1>Database Error</h1>`. Body này không phải JSON, nên JSON assertion cũng sẽ lỗi theo. Tránh ký tự đặc biệt trong CSV.
+7. **`%` và chuỗi rỗng trả cả bảng** (133 KB, 505 row). Nếu CSV có dòng trống hoặc `%` thì request đó nặng hơn hẳn các request khác. Bản thân chuỗi `' OR '1'='1` cũng thành injection hợp lệ và trả toàn bộ bảng.
+8. **Tham số lặp** (`search=a&search=b`) khiến Express tạo mảng, ghép thành `"a,b"` và trả `[]` im lặng. Mỗi request chỉ gửi một `search`.
+9. **Khoảng trắng và tiếng Việt** cần URL-encode. JMeter không tự encode thay bạn nếu đặt trong path. Dùng keyword một từ để tránh.
+
+### C. Bẫy về dữ liệu và state
+10. **Seed chỉ có 5 sản phẩm.** Muốn full scan có ý nghĩa phải nhồi thêm. Hiện DB có 505 sản phẩm (id 1–505). `browse.csv` đang dùng id trong khoảng 1–505, khớp.
+11. **Backend reseed mỗi lần restart**, nên 500 sản phẩm đã nhồi sẽ mất. Sau `scripts/start-sut.sh` phải seed lại trước khi chạy, nếu không `product_id` > 5 sẽ trả `200 {}`. Nếu không assert nội dung thì kết quả vẫn "xanh".
+12. **Id trong CSV phải được đọc lại từ server**, không phải giá trị định gửi (quy tắc skill bước 3). Nếu ai đó gọi `DELETE /api/products/:id` hoặc nhồi thêm thì khoảng id sẽ lệch.
+13. **Endpoint ghi không cần auth** (`POST/PUT/DELETE /api/products`). Trong lúc chạy read-heavy, không để tool hay người khác ghi vào bảng, nếu không dataset bị đổi giữa chừng.
+
+### D. Bẫy về đo lường và diễn giải
+14. **Kích thước response của search chênh nhau rất lớn.** Đo trên `browse.csv`: `headphone` (6 row) chỉ 1,790 B, còn `samsung` (79 row) tới 21,506 B, trung bình có trọng số 8,462 B. Latency và throughput phụ thuộc phân bố keyword, nên phải dùng cùng CSV và cùng thứ tự giữa các lần chạy khi so sánh.
+15. **Hai endpoint rất khác tải nhau.** Search tốn hơn nhiều so với `/:id`, trong khi workflow gọi xen kẽ cả hai (`test-design.md` §2: 2 search + 2 detail). Khi phân tích phải **tách theo label sampler**, không gộp thành một con số trung bình. Số tổng sẽ che mất việc search mới là điểm nghẽn.
+16. **Ở độ trễ vài ms, máy phát tải dễ thành nút cổ chai.** Lần đo thủ công cho 2–9 ms mỗi request, nên think time mới là thứ quyết định req/s (`req/s ≈ N/(R+Z)`). Phải theo dõi CPU của JMeter, không chỉ của `node`.
+17. **Không có cache hay phân trang**, nên bộ nhớ và CPU của `node` tăng theo kích thước JSON. Xem RSS và CPU trong `resources.csv`, nhất là ở Endurance.
+18. **Percentile phải lấy từ `.jtl` thô**, không lấy từ Summary/Aggregate Report. Đây là bẫy rule 1 mà bạn đã tái hiện ở run-2 (median 21 vs 65 ms).
+
+## Kết luận ngắn
+Hai điểm dễ gây **kết luận sai nhất** là bẫy #1 (`200 {}`) và #11 (quên seed lại sau restart). Cả hai khiến test "xanh" mà không đo gì thật. Hai điểm dễ gây **số liệu méo nhất** là #14 và #15 (phân bố keyword và việc gộp hai endpoint).
+
+## Những gì tôi chưa kiểm tra
+- Chưa đọc lại plan hiện tại để xem các bẫy trên đã được xử lý hết chưa. Nếu muốn, bước sau tôi có thể đối chiếu từng bẫy với `gen_jmx.py` hoặc các `.jmx`.
+- Chưa chạy tải nên chưa có số liệu về ảnh hưởng của các bẫy đến latency.
+
+## Ghi chú
+- `testplans/23120264_Spike_20261120.jmx` vẫn đang ở trạng thái modified do JMeter GUI re-save (đã ghi ở audit row 30). Tôi không commit file này.
+- Audit row 31 ghi **PENDING / Student review: pending**. Bạn cần tự quyết bẫy nào đưa vào phần anti-misreading của báo cáo.
 ````
+
+---
+
+### #48 — 2026-12-01 14:29 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+Bước 2: tạo CSV và seed data cho nhóm read-heavy
+````
+- **Output (verbatim, text only):**
+````text
+Tôi đọc `seed_data.py` và `start-sut.sh` hiện có trước, để biết nên tái dùng hay viết mới.
+
+Cả hai chế độ đều đúng. Giờ làm audit (prompt-log, row 32, thống kê §4) và commit đúng 2 script cùng 2 file audit, không commit file Spike `.jmx`.
+````
+- **Files written/edited by AI:** `scripts/verify_browse.py`
 
 ---

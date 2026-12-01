@@ -13,6 +13,12 @@ Outputs (default ./data):
                 total_amount,shipping_address                       500 rows   (transactional)
 
 Usage: python3 scripts/seed_data.py [--base http://localhost:3000] [--out data] [--force]
+                                    [--group all|read-heavy]
+
+--group read-heavy seeds only the 500 products and writes only browse.csv (no users, no
+lockout accounts, no order.csv). The random stream is kept identical to --group all, so the
+browse.csv it writes is byte-identical to the one from a full seed. Verify it afterwards with
+scripts/verify_browse.py.
 """
 import argparse
 import csv
@@ -130,7 +136,10 @@ def main():
     ap.add_argument("--base", default="http://localhost:3000")
     ap.add_argument("--out", default="data")
     ap.add_argument("--force", action="store_true", help="seed even if the DB does not look fresh")
+    ap.add_argument("--group", choices=["all", "read-heavy"], default="all",
+                    help="read-heavy: products + browse.csv only (default: everything)")
     args = ap.parse_args()
+    full = args.group == "all"
     rng = random.Random(SEED)
     os.makedirs(args.out, exist_ok=True)
 
@@ -148,8 +157,10 @@ def main():
         if s != 200:
             sys.exit(f"product insert failed: HTTP {s} {r}")
 
-    # 2. users + lockout users
-    print(f"seeding {N_USERS} users and {N_LOCK} lockout users ...")
+    # 2. users + lockout users (only for the full seed; the lists are still built so the
+    #    random stream below stays the same in both modes)
+    if full:
+        print(f"seeding {N_USERS} users and {N_LOCK} lockout users ...")
     users = [(f"perf{i:04d}@eshop.test", PASSWORD) for i in range(1, N_USERS + 1)]
     locks = [(f"lock{i:04d}@eshop.test", LOCK_PASSWORD, WRONG_PASSWORD) for i in range(1, N_LOCK + 1)]
 
@@ -158,11 +169,12 @@ def main():
                     {"name": u[0].split("@")[0], "email": u[0], "password": u[1]})
         return s
 
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        codes = list(ex.map(register, users + [(e, p) for e, p, _ in locks]))
-    bad = [c for c in codes if c != 200]
-    if bad:
-        sys.exit(f"{len(bad)} registrations failed (first status {bad[0]})")
+    if full:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            codes = list(ex.map(register, users + [(e, p) for e, p, _ in locks]))
+        bad = [c for c in codes if c != 200]
+        if bad:
+            sys.exit(f"{len(bad)} registrations failed (first status {bad[0]})")
 
     # 3. read back what the server really stored
     s, stored = call(args.base, "GET", "/api/products")
@@ -183,18 +195,24 @@ def main():
     print(f"  {len(keywords)} keywords with 5-80 hits: {', '.join(keywords)}")
 
     # 5. spot-check logins
-    for email, password in rng.sample(users, 20) + [(e, p) for e, p, _ in rng.sample(locks, 3)]:
-        s, r = call(args.base, "POST", "/api/login", {"email": email, "password": password})
-        if s != 200 or "token" not in r:
-            sys.exit(f"login check failed for {email}: HTTP {s}")
-    print("  login spot-check OK (23 accounts)")
+    check_accounts = rng.sample(users, 20) + [(e, p) for e, p, _ in rng.sample(locks, 3)]  # always draw
+    if full:
+        for email, password in check_accounts:
+            s, r = call(args.base, "POST", "/api/login", {"email": email, "password": password})
+            if s != 200 or "token" not in r:
+                sys.exit(f"login check failed for {email}: HTTP {s}")
+        print("  login spot-check OK (23 accounts)")
 
     # 6. CSVs
     print(f"writing CSVs to {args.out}/ ...")
-    write_csv(f"{args.out}/users.csv", ["email", "password"], users)
-    write_csv(f"{args.out}/lockout.csv", ["email", "password", "wrong_password"], locks)
+    if full:
+        write_csv(f"{args.out}/users.csv", ["email", "password"], users)
+        write_csv(f"{args.out}/lockout.csv", ["email", "password", "wrong_password"], locks)
     write_csv(f"{args.out}/browse.csv", ["keyword1", "product_id1", "keyword2", "product_id2"],
               [(rng.choice(keywords), rng.choice(ids), rng.choice(keywords), rng.choice(ids)) for _ in range(N_ROWS)])
+    if not full:
+        print("done (read-heavy only; run scripts/verify_browse.py next)")
+        return
     orders = []
     for _ in range(N_ROWS):
         pid = rng.choice(cart_ids)
