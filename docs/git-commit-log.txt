@@ -1,3 +1,15 @@
+4314056 | 2026-12-01 15:55:00 +0700 | Hoang Nguyen Phuc | chore: allow-list make-zip.sh with size check, README self-assessment and package notes, audit row 38
+ CHECKLIST.md            |  2 +-
+ README.md               | 19 +++++++-----
+ docs/ai-audit-report.md |  6 ++--
+ docs/ai/prompt-log.md   | 77 +++++++++++++++++++++++++++++++++++++++++++++++++
+ scripts/make-zip.sh     | 40 ++++++++++++++++++-------
+ 5 files changed, 122 insertions(+), 22 deletions(-)
+
+51040e1 | 2026-12-01 15:44:25 +0700 | Hoang Nguyen Phuc | docs: refresh git commit log
+ docs/git-commit-log.txt | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
 fc33d7d | 2026-12-01 15:44:24 +0700 | Hoang Nguyen Phuc | docs: GitHub Issues #1-#8 created and linked, GitHub page screenshots, audit row 37
  CHECKLIST.md                           |   8 ++--
  README.md                              |   2 +-
