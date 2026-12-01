@@ -1,3 +1,29 @@
+8ccfd40 | 2026-12-01 15:37:26 +0700 | Hoang Nguyen Phuc | fix: second grading - cropped CI chart, perf_gate fails on missing labels, CI YAML Tier 2/baseline/retry, zip size, small numeric corrections, audit row 36
+ .claude/skills/perf-testing/SKILL.md    |   2 +-
+ docs/ai-audit-report.md                 |   7 ++---
+ docs/ai-audit-report.pdf                | Bin 429506 -> 440601 bytes
+ docs/ai/chore-turns.md                  |   2 +-
+ docs/ai/prompt-log.md                   |  46 ++++++++++++++++++++++++++++++++
+ docs/analysis/run-summary.md            |   2 +-
+ docs/ci-proposal.md                     |  45 ++++++++++++++++++++++++-------
+ docs/figures/ci-flow.png                | Bin 136917 -> 111231 bytes
+ docs/issues/07-perf-connection-reset.md |   4 +--
+ docs/report.md                          |  16 +++++------
+ docs/report.pdf                         | Bin 4217411 -> 4226398 bytes
+ scripts/make-zip.sh                     |   4 ++-
+ scripts/md2pdf.sh                       |   2 +-
+ scripts/perf_gate.py                    |   4 +++
+ 14 files changed, 107 insertions(+), 27 deletions(-)
+
+add69f4 | 2026-12-01 15:24:50 +0700 | Hoang Nguyen Phuc | docs: audit rows 9-11 review status
+ docs/ai-audit-report.md  |   6 +++---
+ docs/ai-audit-report.pdf | Bin 429345 -> 429506 bytes
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+d30bc37 | 2026-12-01 15:24:44 +0700 | Hoang Nguyen Phuc | docs: refresh git commit log
+ docs/git-commit-log.txt | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 bbf3191 | 2026-12-01 15:24:40 +0700 | Hoang Nguyen Phuc | docs: record the student's stated review and authorship in the audit (row 33 keeps the original prompt fact), task2/plan-review status
  docs/ai-audit-report.md            |  52 +++++++++++++++---------------
  docs/ai-audit-report.pdf           | Bin 425879 -> 429345 bytes
