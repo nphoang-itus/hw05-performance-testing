@@ -36,7 +36,7 @@ Vệ sinh giữa các lần chạy (và bước reset lockout): `prepare-run.sh`
 
 ## 3. Lỗi trong Spike và Stress
 
-Toàn bộ lỗi là `java.net.SocketException`: `Connection reset by peer` (~90%), `Connection reset`, `Broken pipe`. Không có lỗi nào có mã HTTP. Mỗi lỗi mất ≤ 42 ms. Chúng dồn thành cụm vài giây. Ở Stress, login chịu 77–82% số lỗi (≈ 15% request login ở đoạn gãy).
+Toàn bộ lỗi là `java.net.SocketException`: `Connection reset by peer` (69–96% tuỳ lần chạy), `Connection reset`, `Broken pipe`. Không có lỗi nào có mã HTTP. Mỗi lỗi mất ≤ 42 ms. Chúng dồn thành cụm vài giây. Ở Stress, login chịu 74–82% số lỗi (run-3: 74%) (≈ 15% request login ở đoạn gãy).
 
 **Điều đã lặp lại ổn định ở cả 3 lần Stress:** lỗi bắt đầu ở giây 589–623, tức đúng lúc ramp chạm 3,000 thread (ramp 600 s); p95 ≥ 500 ms từ giây 460–570; throughput bình nguyên 8.1–8.6k req/s; canary hồi phục ngay. **Điều dao động mạnh:** tỷ lệ lỗi (0.66–1.18%) và số lỗi của Spike (229 so với 6,950, gấp 30 lần).
 

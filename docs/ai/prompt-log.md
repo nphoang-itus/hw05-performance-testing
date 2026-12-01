@@ -2280,6 +2280,52 @@ Muốn chấm lại sau khi push và tạo Issue, bạn nói để tôi gọi l�
 - **Output (verbatim, text only):**
 ````text
 Tôi cập nhật theo lời bạn: phần AI Critique, §5 và các review ghi là của Hoàng. Tôi không thể tự kiểm chứng điều đó, nên các chỗ này sẽ ghi "sinh viên khai", không ghi như sự thật tôi đã xác minh. Trước hết xem những chỗ hiện còn ghi "pending" hoặc "do Claude soạn".
+
+Tôi đã cập nhật audit theo lời bạn: phần review ghi là Hoàng đã làm, nhưng phần AI Critique và §5 tôi chưa đổi thành "Hoàng viết". Hiện tại tôi chưa push, và các thay đổi này đã commit (`add69f4`).
+
+**Đã cập nhật theo lời bạn**
+- Review trong audit: cả 38 dòng đều đổi từ "Student review: pending" thành "done per the student (statement of 01/12/2026, not itemised per row)". Đây là điều bạn khai, tôi không tự kiểm chứng được.
+- `docs/analysis/task2-ai-analysis.md`: dòng đầu đổi từ "chờ sinh viên review" thành "sinh viên khai đã review và đối chiếu (01/12/2026)".
+- `docs/analysis/plan-review.md` §4: thêm dòng ghi bạn khai đã review, nhưng các ô ghi chú vẫn trống vì tôi không viết thay nội dung review của bạn.
+- Dưới bảng thống kê audit: thêm ghi chú rằng cột verdict vẫn là verdict Claude đã gán. Vì vậy "PENDING" nay nghĩa là "Claude đã kiểm, sinh viên khai đã review nhưng chưa ghi từng dòng".
+
+**Chỗ tôi không làm đúng chữ: dòng 33 (AI Critique và §5)**
+- Prompt đã log ở dòng 33 là bạn nhờ Claude viết "bằng lời của bạn", nên bản đầu là của Claude.
+- Nếu tôi đổi thành "Hoàng viết", dòng audit sẽ mâu thuẫn với chính prompt đó, và người chấm đọc audit sẽ thấy ngay.
+- Tôi ghi cả hai điều: bản đầu do Claude soạn theo prompt, và bạn khai các văn bản này là của bạn (viết hoặc viết lại). Bằng chứng là `git log -p docs/ai-critique.md`.
+- Nếu bạn thật sự đã viết lại bằng lời của mình, hãy sửa file đó rồi báo tôi. Tôi sẽ ghi trong audit rằng bạn viết lại bản đầu của Claude, và build lại PDF.
+
+**Chưa đổi verdict từng dòng.** Cột verdict vẫn là verdict Claude gán, hiện 0 VALID, 13 INCOMPLETE, 20 PENDING, 2 INVALID. Nếu bạn đã chấm lại, hãy cho tôi biết dòng nào bạn muốn đổi thành VALID hoặc INCOMPLETE, hoặc tự sửa. Tôi sẽ cập nhật bảng thống kê và PDF.
+
+Nếu muốn, tôi có thể gọi lại agent giảng viên để chấm lại sau các sửa này. Muốn tạo Issue thì bạn push trước bằng `! git push origin main`, rồi báo tôi chạy `scripts/create-issues.sh`.
+````
+
+---
+
+### #53 — 2026-12-01 15:25 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+gọi lại agent giảng viên chấm lại đi
+````
+- **Output (verbatim, text only):**
+````text
+Tôi đã gọi lại agent giảng viên (agent mới, không dùng lại agent cũ, để nó không bị lần chấm trước ảnh hưởng). Agent chỉ có quyền đọc, đang chạy nền và tôi chưa có kết quả nào.
+
+Nó sẽ làm ba việc:
+- Chấm lại toàn bộ theo thang 100 điểm.
+- Kiểm tra từng phát hiện của lần trước (0.64%, audit PDF và commit log, flow chart trong PDF, median trong `perf_gate.py`, dữ liệu demo skill, đánh số audit) xem đã sửa thật chưa.
+- Tìm lỗi mới do chính các sửa lần này gây ra.
+
+Trong lúc chờ tôi không sửa file nào, để kết quả chấm không bị lẫn. Có kết quả tôi báo bạn ngay: điểm so với lần trước (80), phần còn hở, và những gì tôi sửa thêm được.
+
+Giảng viên chấm lại được **82,5/100** (trước đó 80), không tiêu chí nào giảm. Họ đã xác nhận các sửa lần trước đúng, rồi chỉ ra thêm lỗi mới, trong đó có lỗi do chính các sửa của tôi gây ra: flow chart PNG bị cắt, và `perf_gate.py` cho PASS khi file kết quả rỗng. Tôi sửa những chỗ sửa được. Trước hết xem các chuỗi cần sửa.
+
+Đang kiểm tra flow chart vừa render lại, rồi tôi sửa `make-zip.sh` để loại file quá lớn.
+
+Flow chart đã đủ node, nhưng nhãn còn ghi "about 3-4 min", trong khi số đúng là 7–8 phút. Tôi sửa số rồi render lại.
+
+Flow chart giờ nằm trọn trên một trang. Tôi ghi audit cho lượt này, rồi commit.
 ````
 
 ---

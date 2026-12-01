@@ -33,8 +33,8 @@ flowchart TD
 | Điều kiện commit | Hành động | Lý do |
 |---|---|---|
 | Chỉ đổi `docs/`, `*.md`, test, format | Skip | Không ảnh hưởng runtime |
-| Đổi `server.js`, `database.js`, `package*.json` | Tier 1 (Load-lite, ~3–4 phút) | Chứa toàn bộ hot path: login full-scan, `LIKE '%kw%'`, checkout INSERT |
-| Nightly hoặc gắn tag release | Tier 2 (Stress 13 phút, Spike ~3 phút, Endurance 14 phút) | Tốn thời gian, tìm knee và rò rỉ bộ nhớ, không phù hợp chạy mỗi commit |
+| Đổi `server.js`, `database.js`, `package*.json` | Tier 1 (Load-lite, 3 lần × 120 s + 17 s khởi động backend mỗi lần ≈ 7–8 phút) | Chứa toàn bộ hot path: login full-scan, `LIKE '%kw%'`, checkout INSERT |
+| Nightly hoặc gắn tag release | Tier 2 (Stress 13 phút, Spike ~5,5 phút (330 s), Endurance 14 phút) | Tốn thời gian, tìm knee và rò rỉ bộ nhớ, không phù hợp chạy mỗi commit |
 
 **Khi nào gọi là hồi quy (Tier 1)**, tính theo từng label `01`–`07` và toàn luồng, bằng median của 3 lần chạy:
 
@@ -72,32 +72,59 @@ name: perf-gate
 on:
   pull_request:
     paths: ['backend/server.js', 'backend/database.js', 'backend/package*.json']
+  push:
+    branches: [main]                   # after a merge: refresh the baseline
+    paths: ['backend/server.js', 'backend/database.js', 'backend/package*.json']
   schedule: [{ cron: '0 18 * * *' }]   # nightly: Tier 2
 jobs:
   load-lite:
     if: github.event_name == 'pull_request'
-    runs-on: self-hosted-perf          # runner cố định, tránh nhiễu máy chia sẻ
+    runs-on: self-hosted-perf          # fixed runner, avoids noise from shared machines
     steps:
       - uses: actions/checkout@v4
-      - run: scripts/prepare-run.sh    # restart backend, reseed (reset lockout)
-      - run: |
+      - run: |                         # 3 shortened Load runs (the plan and scripts come from the HW05 repo, checked out beside the SUT)
           for i in 1 2 3; do
+            scripts/prepare-run.sh     # restart backend, reseed (reset lockout)
             jmeter -n -t testplans/23120264_Load_20261120.jmx -l cand/run-$i/results.jtl \
               -Jduration=120 -Jramp=20
-            scripts/prepare-run.sh
           done
-      - run: python3 scripts/perf_gate.py baseline/ cand/run-1 cand/run-2 cand/run-3   # gate dùng MEDIAN p95 / lỗi của 3 lần
+      - id: gate
+        run: python3 scripts/perf_gate.py baseline/ cand/run-1 cand/run-2 cand/run-3   # median p95 / error rate of 3 runs
+        continue-on-error: true
+      - if: steps.gate.outcome == 'failure'   # first failure: re-run 3 more times before blocking (noise filter)
+        run: |
+          for i in 4 5 6; do scripts/prepare-run.sh; jmeter -n -t testplans/23120264_Load_20261120.jmx -l cand/run-$i/results.jtl -Jduration=120 -Jramp=20; done
+          python3 scripts/perf_gate.py baseline/ cand/run-4 cand/run-5 cand/run-6
       - uses: actions/upload-artifact@v4
         with: { name: perf-report, path: cand/ }
+  update-baseline:
+    if: github.event_name == 'push'
+    runs-on: self-hosted-perf
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/prepare-run.sh && jmeter -n -t testplans/23120264_Load_20261120.jmx -l baseline/results.jtl -Jduration=120 -Jramp=20
+      - uses: actions/upload-artifact@v4
+        with: { name: perf-baseline, path: baseline/ }
+  nightly-tier2:
+    if: github.event_name == 'schedule'
+    runs-on: self-hosted-perf
+    steps:
+      - uses: actions/checkout@v4
+      - run: |                         # Stress, Spike, Endurance; alert only, never blocks a merge
+          for s in Stress Spike Endurance; do
+            scripts/prepare-run.sh
+            scripts/run-test.sh testplans/23120264_${s}_20261120.jmx results/nightly/$s
+          done
+      - run: python3 scripts/analyze_jtl.py results/nightly/Stress   # then compare knee / error rate / RSS drift with the stored trend
 ```
 
-Chưa chạy workflow này trên GitHub Actions (SUT là repo khác và ta không sửa SUT). Phần đã kiểm chứng là script `perf_gate.py` trên dữ liệu thật ở §3, gồm chế độ nhiều candidate (median): `load/run-1` làm baseline, `load/run-2` + `load/run-3` làm candidate cho `GATE: PASS` (exit 0).
+Bước so sánh Tier 2 với trend đã lưu chưa có script (chỉ có `analyze_jtl.py`). Chưa chạy workflow này trên GitHub Actions (SUT là repo khác và ta không sửa SUT). Phần đã kiểm chứng là script `perf_gate.py` trên dữ liệu thật ở §3, gồm chế độ nhiều candidate (median) và việc FAIL khi candidate thiếu label (file rỗng hoặc run bị crash): `load/run-1` làm baseline, `load/run-2` + `load/run-3` làm candidate cho `GATE: PASS` (exit 0).
 
 ## 5. Trade-off
 
 | Chiều | Chạy mỗi commit | Chạy theo gating (đề xuất) |
 |---|---|---|
-| Chi phí | ~4 phút CPU × mọi commit, kể cả commit docs | Chỉ commit chạm hot path; Stress/Endurance (~27 phút) chuyển sang nightly |
+| Chi phí | ~7–8 phút máy × mọi commit, kể cả commit docs | Chỉ commit chạm hot path; Stress/Endurance (~27 phút) chuyển sang nightly |
 | Độ trễ phản hồi | Phát hiện sớm nhất | Lỗi chỉ ở tải cao (knee, rò RAM) bị phát hiện chậm tới nightly |
 | False alarm | Cao nếu ngưỡng quá chặt: p95 3 ms nên 1 ms nhiễu = +33 % | Sàn +5 ms, median 3 lần, chạy lại khi vượt giúp giảm |
 | False negative | Thấp | Load-lite 100 VU không thấy lỗi `Connection reset` (chỉ xuất hiện từ ~3000 thread), nên hồi quy ở tải cao chỉ nightly mới bắt được |

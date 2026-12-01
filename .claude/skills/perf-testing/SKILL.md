@@ -27,7 +27,7 @@ Workflow for HW05 (HCMUS Software Testing), tool = JMeter 5.x. Scripts live in `
    bash scripts/run-test.sh <plan.jmx> <out-dir> -Jdatadir=<abs path to data> [-Jthreads=.. -Jramp=.. -Jduration=..]
    ```
    It restarts the backend (resets lockout/DB), records CPU/RSS (`resources.csv`), runs JMeter CLI with `-e -o report` and writes `results.jtl`. Never reuse an output dir. Repeat at least 3 times before drawing conclusions.
-6. **Analyse the raw `.jtl`** with `python3 scripts/analyze_jtl.py <run-dir>` and apply `reference/analysis-rules.md`. For regression checks use `python3 scripts/perf_gate.py <baseline-dir> <candidate-dir>`.
+6. **Analyse the raw `.jtl`** with `python3 scripts/analyze_jtl.py <run-dir>` and apply `reference/analysis-rules.md`. For regression checks use `python3 scripts/perf_gate.py <baseline-dir> <candidate-dir> [<candidate-dir> ...]`; with several candidate runs the gate uses the median p95 and error rate per label, and fails if a baseline label is missing from the candidate (a crashed or empty run must not pass).
 7. **Log AI use:** `python3 scripts/ailog.py`, then add one row per turn to the audit table (prompt, output summary, verdict VALID/INVALID/INCOMPLETE/PENDING, reasoning, student fix) and refresh the statistics. Never invent a verdict about the student's review.
 
 ## Spec schema (`templates/*.json`)

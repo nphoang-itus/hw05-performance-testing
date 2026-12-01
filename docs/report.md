@@ -80,9 +80,9 @@ Resource-monitor evidence: JMeter console on the left, `htop` (node and java onl
 | Plateau throughput | 8,132 req/s | 8,646 | 8,611 |
 
 - **Knee** at about **2,100 threads / 7,700 req/s** (run-1 per 30 s bucket: 4,448 req/s at 1,203 threads, 7,664 at 2,103, 8,208 at 2,855). The whole-run average (4,911 req/s) is *not* a ceiling; it includes the 10-minute ramp.
-- All errors are `java.net.SocketException` (`Connection reset by peer`, `Connection reset`, `Broken pipe`), none has an HTTP status, and 77–82% are on `POST /api/login`.
+- All errors are `java.net.SocketException` (`Connection reset by peer`, `Connection reset`, `Broken pipe`), none has an HTTP status, and 74–82% of them (run-3: 74%, run-1: 77%, run-2: 82%) are on `POST /api/login`; `Connection reset by peer` is the largest type (69–96%, depending on the run).
 - **Recovery:** the canary (20 threads, started after the load ends) gives p95 3 ms and 0 errors in all 3 runs.
-- Resources: only the Stress run-3 CPU figures are trustworthy (see §3.5): node averaged 101% (max 140%) of one core, java 129% (max 211%) on a 10-core machine. Node RSS peaked at 462 / 303 / 560 MB.
+- Resources: only the Stress run-3 CPU figures are trustworthy (see §3.5): node averaged 101% (max 140%) of one core, java 129% (max 211%) in the window 480–720 s on a 10-core machine. Node RSS peaked at 462 / 303 / 560 MB.
 - **Cause of the resets is not established.** The hypothesis "errors start when node RSS passes about 300 MB" was contradicted by the repeat runs (run-2 had the most errors with the lowest RSS), and `listen queue overflow` was 0. Untested: listen backlog (`somaxconn` = 128), event-loop lag, JMeter itself.
 
 ### 3.3 Spike
@@ -91,7 +91,7 @@ Resource-monitor evidence: JMeter console on the left, `htop` (node and java onl
 
 ### 3.4 Endurance threshold (12 minutes)
 
-2 runs at 1,200 threads (`results/endurance/run-1`, `run-2`): **4,721 / 4,741 req/s**, p95 2 ms, **0 errors**. That is about 61% of the ≈ 7,700 req/s stable maximum from the Stress knee (the target was 70%; the thread count was estimated, not measured). Node RSS grew from about 150–160 MB to **193–194 MB** (maximum) in 12 minutes in both runs, not monotonically (run-2: 149, 162 at 200 s, 181 at 400 s, 175 at 600 s). This correlates with carts kept in memory but is **not enough to conclude a leak**; a longer run is needed.
+2 runs at 1,200 threads (`results/endurance/run-1`, `run-2`): **4,721 / 4,741 req/s**, p95 2 ms, **0 errors**. That is about 61% of the ≈ 7,700 req/s stable maximum from the Stress knee (the target was 70%; the thread count was estimated, not measured). Node RSS is about 150–175 MB after the ramp and peaks at **193–194 MB** in both runs, then stays around 191–193 MB; it is not monotonic (run-2: 149, 162 at 200 s, 181 at 400 s, 175 at 600 s; run-1: 161 MB at 400 s). This correlates with carts kept in memory but is **not enough to conclude a leak**; a longer run is needed.
 
 Endurance was run at a single level (about 61% of the capacity), so it did **not** find the threshold by itself: the throughput threshold comes from the Stress knee, and the Endurance run shows that a load well below it is stable for 12 minutes (0 errors, RSS ≤ 194 MB, the memory ceiling observed, not a proven limit). A second Endurance run at 85–90% of the knee was not done.
 
@@ -124,12 +124,12 @@ Method (`docs/analysis/task2-ai-analysis.md`): a second Claude instance with **n
 | M5 | Checkout reads the cart, decrements stock (heaviest step) | `server.js`: one `INSERT INTO orders`, trusts the client total, **no stock column** | hallucinated business logic |
 | M6 | Index `cart_items(user_id)`, use `better-sqlite3` | the cart is a global in-memory `userCarts`; the library is `sqlite3` | hallucinated schema and library |
 | M7 | Spike absorbs the burst with 0.64% errors; SLO ≤ 1% | the 0.64% is correct for run-1 (6,950 of 1,082,419 samples), but run-2 has only **229** (0.02%) | the number is right, the *conclusion* is wrong: it was drawn from one run, and two runs of the same plan differ 30×, so an SLO built on run-1 is unreliable |
-| M8 | Endurance has no memory leak because latency is flat | RSS about 150–160 → 193–194 MB in both runs, not monotonic (`resources.csv`) | latency says nothing about memory; the AI had no memory data |
+| M8 | Endurance has no memory leak because latency is flat | RSS about 150–175 MB after the ramp, peak 193–194 MB in both runs, not monotonic (`resources.csv`) | latency says nothing about memory; the AI had no memory data |
 | M9 | Max 6.4 s is TCP SYN retransmission | traffic is loopback, no external network | unverifiable guess presented as strong support |
 
 What the AI got right: 100% of the Spike run-1 errors are `SocketException` (6,950 of 6,950), so the failure is at connection level, not HTTP 5xx; and Load is a healthy baseline.
 
-**Proposed thresholds (recalibrated from correct data):** Load PASS if p95 < 500 ms per label and error < 1% (measured 3 ms, 0%); Stress is descriptive (knee ≈ 2,100 threads, resets from about 3,000); Spike needs at least 3 runs before an SLO; Endurance 0 errors, p95 2 ms, RSS about 150–160 → 194 MB over 12 min (watch on longer runs); CI regression alarm p95 > max(1.5× baseline, baseline + 5 ms).
+**Proposed thresholds (recalibrated from correct data):** Load PASS if p95 < 500 ms per label and error < 1% (measured 3 ms, 0%); Stress is descriptive (knee ≈ 2,100 threads, resets from about 3,000); Spike needs at least 3 runs before an SLO; Endurance 0 errors, p95 2 ms, RSS peak 193–194 MB over 12 min (about 150–175 MB after the ramp) (watch on longer runs); CI regression alarm p95 > max(1.5× baseline, baseline + 5 ms).
 
 **AI optimisation proposals, classified** (none was applied; the SUT must not be modified, so every promised gain is *unverified*): feasible – SQLite WAL + `busy_timeout` (#2), raise the listen backlog (#3, the cheapest test of the reset hypothesis), cache product reads (#7), move JMeter to another machine (#10); feasible with conditions – Node cluster (#1, the in-memory cart is per process), indexes (#6, `users(email)` helps, `LIKE '%kw%'` cannot use a normal index, `cart_items` does not exist), load shedding (#9); mostly meaningless – JMeter keep-alive (#4, already enabled in all 18 samplers); **hallucinated** – move password hashing off the event loop (#5) and shorten the checkout stock transaction (#8).
 
@@ -145,7 +145,7 @@ Full proposal: `docs/ci-proposal.md`. The model watches commits of the SUT, deci
 
 - **Why a 5 ms floor:** the baseline p95 is 3 ms with 1 ms resolution, so a pure ratio would fire on a 3 → 5 ms jitter. Over 3 Load runs p95 was 3, 3, 3 ms while `max` varied 6× (265, 177, 45 ms), so the gate uses p95 and never `max`; Stress p99 varies more than 3× (298–1,127 ms), so it is not used as a gate either.
 - **Gate checked on real data** (not real regressions, only to show it discriminates): `load/run-1` vs `run-2` → PASS (3 vs 3 ms); `load/run-1` vs `run-3` → PASS; `endurance/run-2` vs `stress/run-3` → **FAIL** (p95 2 → 209 ms, login errors 4.69%). `perf_gate.py` exits 0 on PASS and 1 on FAIL.
-- **Trade-offs:** running on every commit costs about 4 CPU-minutes per commit (including docs-only commits) and gives the earliest feedback; gating on hot-path files plus a nightly Tier 2 cuts the cost, but a regression that only shows at high load (the `Connection reset` errors appear only from about 3,000 threads) is caught only by the nightly job. A too-tight threshold gives false alarms (1 ms of noise is +33% at 3 ms); the floor, the median of 3 runs and an automatic re-run reduce them.
+- **Trade-offs:** running on every commit costs about 7–8 minutes of machine time per commit (3 runs of 120 s plus a 17 s backend start each) (including docs-only commits) and gives the earliest feedback; gating on hot-path files plus a nightly Tier 2 cuts the cost, but a regression that only shows at high load (the `Connection reset` errors appear only from about 3,000 threads) is caught only by the nightly job. A too-tight threshold gives false alarms (1 ms of noise is +33% at 3 ms); the floor, the median of 3 runs and an automatic re-run reduce them.
 - **Limits, stated plainly:** the GitHub Actions workflow in the proposal was **never run** (the SUT is another repository and was not modified); only `perf_gate.py` was verified, on the data above. The baseline must be re-measured on the CI runner, and the 1.5× / +5 ms values come from 3 Load runs on one machine.
 
 ## 6. Bugs and performance issues
@@ -165,12 +165,12 @@ Found while preparing and running the tests, each reproduced on a fresh backend 
 
 ## 7. Agent Skill (`.claude/skills/perf-testing/`)
 
-The skill packages the workflow in 7 steps: analyse the endpoint group, write a JSON spec, seed data, generate the plans, run with monitoring, analyse the raw `.jtl` with anti-misreading rules, gate regressions and log AI use for the audit. It was demonstrated end-to-end on the **read-heavy** group (`GET /api/products?search=` and `/api/products/:id`): the four plans generated from `templates/read-heavy.json` are checked against the committed plans byte for byte, a 2-minute Load run (rehearsal, raw data in `docs/skill-demo/results/load-run-2min/`) gave 5,474 samples, 0 errors, p95 3 ms, and a 3-minute run (`results/load-run-1`, 8,189 samples) gave p95 2 ms, and `perf_gate.py` returned PASS (exit 0) and, on a deliberately different run, FAIL (exit 1) (`docs/skill-demo/README.md`, video above). The skill's rule 1 (recompute percentiles from the `.jtl`) found a real gap on Stress run-2: exact median 21 / p95 132 / p99 298 ms against 65 / 131 / 156 ms in the HTML report; on a light run there is no gap.
+The skill packages the workflow in 7 steps: analyse the endpoint group, write a JSON spec, seed data, generate the plans, run with monitoring, analyse the raw `.jtl` with anti-misreading rules, gate regressions and log AI use for the audit. It was demonstrated end-to-end on the **read-heavy** group (`GET /api/products?search=` and `/api/products/:id`): the four plans generated from `templates/read-heavy.json` are checked against the committed plans byte for byte, a 2-minute Load run (rehearsal, raw data in `docs/skill-demo/results/load-run-2min/`) gave 5,474 samples, 0 errors, p95 3 ms, and a 3-minute run (`results/load-run-1`, 8,189 samples) gave p95 2 ms, and `perf_gate.py` returned PASS (exit 0) and, on a deliberately different run, FAIL (exit 1) (shown in the demo video; commands in `docs/skill-demo-full-script.md`, Part 6). The skill's rule 1 (recompute percentiles from the `.jtl`) found a real gap on Stress run-2: exact median 21 / p95 132 / p99 298 ms against 65 / 131 / 156 ms in the HTML report; on a light run there is no gap.
 
 ## 8. Limitations
 
 - JMeter and the SUT share one machine, so the plateau may be partly a generator limit; the closed model underestimates queueing delay under overload (coordinated omission).
-- 2–3 runs per scenario; Spike varies 30× between runs.
+- 2–3 runs per scenario; Spike varies 30× between runs, and although the text says at least 3 Spike runs are needed before an SLO, only 2 were done.
 - The cause of `Connection reset`, of the report-versus-raw percentile gap and of the 8.5 k req/s plateau were **not** established.
 - Endurance (12 min) is too short to prove or exclude a memory leak.
 - Synthetic data; the SUT reseeds on every restart.

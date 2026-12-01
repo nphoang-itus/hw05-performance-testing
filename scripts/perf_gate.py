@@ -6,6 +6,7 @@ Both arguments are directories holding a JMeter results.jtl (CSV). Only the main
 
 Rule per label (and for the whole main flow), p95 in ms:
     regress if  cand_p95 > max(base_p95 * REL, base_p95 + ABS_MS)
+A baseline label missing from the candidate (empty file, crashed run) is a regression.
 Error rate: regress if cand_err > base_err + ERR_PP (percentage points) or cand_err > ERR_CEIL.
 REL/ABS_MS/ERR_PP/ERR_CEIL are chosen from the run-to-run noise measured in results/ (see docs/ci-proposal.md).
 
@@ -73,6 +74,9 @@ def main():
     print(f"{'label':6} {'base p95':>9} {'cand p95':>9} {'limit':>7} {'base err%':>9} {'cand err%':>9}  verdict")
     for k in sorted(base):
         if k not in cand:
+            # a label that the baseline has but the candidate lacks means a crashed, empty or truncated run: never a PASS
+            bad += 1
+            print(f"{k:6} {base[k]['p95']:>9} {'-':>9} {'-':>7} {base[k]['err']:>9.2f} {'-':>9}  REGRESSION (missing in candidate)")
             continue
         b, c = base[k], cand[k]
         limit = max(b["p95"] * a.rel, b["p95"] + a.abs_ms)

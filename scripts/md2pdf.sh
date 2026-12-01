@@ -11,7 +11,7 @@ css=$(mktemp -t md2pdf).css
 cat > "$css" <<'CSS'
 body{font:12px/1.5 -apple-system,Helvetica,Arial,sans-serif;max-width:none;margin:0;padding:0 8px}
 table{border-collapse:collapse;width:100%;font-size:10px}th,td{border:1px solid #bbb;padding:3px 5px;vertical-align:top;word-break:break-word}
-th{background:#eee}code{font-size:10px}pre{white-space:pre-wrap}img{max-width:100%}
+th{background:#eee}code{font-size:10px}pre{white-space:pre-wrap}img{max-width:100%;max-height:235mm;page-break-inside:avoid}
 CSS
 for f in "${files[@]}"; do
   base=$(basename "$f" .md); html="$(mktemp -t md2pdf).html"
