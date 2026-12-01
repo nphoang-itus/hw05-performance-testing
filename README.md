@@ -34,12 +34,17 @@
 | Videos | Test demo https://youtu.be/pHvcusCc0Z8, skill demo https://youtu.be/Ol-nkiwkq5A |
 
 ## Self-assessment
+Self-assessed total: **90 / 100** (set by the student; it is also the number in the zip name `23120264_HW05_AI_Performance_090.zip`). The split per criterion below sums to 90 and is a proposal for the student to adjust.
+
 | No. | Criteria | Grade | Self-Assessed Grade |
 |---|---|---|---|
-| 1 | Task 1 – Load testing | 30 | |
-| 2 | Task 1 – Stress testing | 20 | |
-| 3 | Task 1 – Spike testing | 20 | |
-| 4 | Task 2 – AI analysis + misinterpretation hunt (correct values from raw logs) | 10 | |
-| 5 | Task 3 – Continuous Performance Testing proposal (G9.6) | 10 | |
-| 6 | Agent Skills | 10 | |
-| | **Total** | **100** | |
+| 1 | Task 1 – Load testing | 30 | 27 |
+| 2 | Task 1 – Stress testing | 20 | 18 |
+| 3 | Task 1 – Spike testing | 20 | 18 |
+| 4 | Task 2 – AI analysis + misinterpretation hunt (correct values from raw logs) | 10 | 9 |
+| 5 | Task 3 – Continuous Performance Testing proposal (G9.6) | 10 | 9 |
+| 6 | Agent Skills | 10 | 9 |
+| | **Total** | **100** | **90** |
+
+## Submission package (zip under 20 MB)
+The zip holds the reports, the plans, the data, the scripts, the Agent Skill, the HTML reports and analysis of the runs, the screenshots and the documents listed in the assignment. Because of the 20 MB limit it does **not** contain the large raw files; they are in the public repository: `results/spike/run-1/results.jtl.gz` (12 MB), `results/stress/run-1/results.jtl.gz` (42 MB), `results/endurance/run-1/results.jtl.gz` (35 MB) at https://github.com/nphoang-itus/hw05-performance-testing. In the zip: the full raw `results/load/run-1/results.jtl`, the Spike error rows (`results/spike/run-1-errors.jtl`), and for every scenario the HTML report (`report/`), `analysis.txt` and `resources.csv`. The original full-size screenshots are also only in the repository (`evidence/screenshots/`); the zip has resized copies in `docs/figures/`.

@@ -106,7 +106,7 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 - [ ] Bug report + screenshot Issues (nếu có)
 - [ ] `README.md` (self-assessment + test summary)
 - [ ] Tài liệu hỗ trợ khác
-- [ ] Đặt tên zip đúng, nộp Moodle trước deadline
+- [x] Đặt tên zip đúng (`23120264_HW05_AI_Performance_090.zip`, < 20 MB); [ ] nộp Moodle trước deadline (sinh viên)
 
 ## 8. Bảng tự chấm điểm (đưa vào README.md)
 
