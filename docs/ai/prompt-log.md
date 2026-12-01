@@ -1939,3 +1939,54 @@ Audit đã thêm row 29 (PENDING). Quay xong, bạn gửi link YouTube của vid
 - **Files written/edited by AI:** `docs/skill-demo-full-script.md`
 
 ---
+
+### #46 — 2026-12-01 14:20 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+thay cái link demo cũ bằng link https://youtu.be/pHvcusCc0Z8 đi, hiện tôi mới đổi (ko phải skill đâu nha
+````
+- **Output (verbatim, text only):**
+````text
+Tôi đã thay link demo cũ bằng https://youtu.be/pHvcusCc0Z8 và commit (`d458020`, chưa push). Link demo skill vẫn để trống.
+
+**Các file đã đổi link**
+- `README.md`, dòng Demo video.
+- `CHECKLIST.md`, §2.3 và §7.
+- `docs/analysis/run-summary.md`, §6.
+
+Tôi giữ link cũ trong `ai-audit-report.md` (row 28) và `prompt-log.md`, vì hai file này ghi lại lời bạn nói lúc đó. Ngoài các chỗ này, không còn file nào chứa link cũ.
+
+**Chưa kiểm chứng**
+- Link mới có tồn tại: tiêu đề video là "Software Testing - HW05 - Demo Performance Testing", cùng kênh với bạn.
+- Tôi chưa xem nội dung video. Thời lượng ≥ 6 phút, JMeter và monitor cùng khung hình, giọng tiếng Việt và chế độ unlisted vẫn là bạn tự xác nhận. CHECKLIST ghi đúng như vậy.
+
+**Việc khác**
+- Audit có thêm row 30 (PENDING), thống kê là 30 mục.
+- `testplans/23120264_Spike_20261120.jmx` đang hiện là đã sửa. Nguyên nhân là JMeter GUI đã lưu đè file này lúc 14:10 hôm nay, chỉ khác định dạng, giống vụ Load trước đây. Tôi không commit file này. Muốn khôi phục về bản sinh ra từ generator thì bạn bảo tôi, tôi sẽ chạy `git checkout` file đó. Bạn có đang mở file này trong GUI không? Nếu có thì đóng GUI và chọn **No** khi nó hỏi lưu, để nó không ghi đè lại.
+
+Khi quay xong video skill, bạn gửi link để tôi gắn vào README và CHECKLIST.
+````
+
+---
+
+### #47 — 2026-12-01 14:27 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+/perf-testing Bước 1: đọc ../eshop-sut-fithcmus/backend/server.js, phân tích nhóm read-heavy gồm GET /api/products?search= và GET /api/products/:id. Liệt kê các bẫy cần xử lý khi viết test hiệu năng. Chỉ phân tích, chưa tạo file.
+````
+- **Output (verbatim, text only):**
+````text
+Tôi sẽ đọc source của SUT trước, rồi đối chiếu với các tài liệu đã có trong repo.
+
+Tôi đối chiếu với các tài liệu đã có để không mâu thuẫn với design decisions, đồng thời xem SUT có đang chạy để kiểm chứng vài bẫy bằng request thật.
+
+SUT đang chạy. Tôi kiểm chứng các bẫy bằng request GET (chỉ đọc, không đổi state).
+
+Thêm một phép đo nhỏ: độ chọn lọc (selectivity) của các keyword trong `browse.csv` ảnh hưởng thế nào đến kích thước response.
+
+Phân tích xong, giờ làm bước audit bắt buộc theo CLAUDE.md.
+````
+
+---
