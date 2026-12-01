@@ -15,7 +15,7 @@ th{background:#eee}code{font-size:10px}pre{white-space:pre-wrap}img{max-width:10
 CSS
 for f in "${files[@]}"; do
   base=$(basename "$f" .md); html="$(mktemp -t md2pdf).html"
-  pandoc "$f" -f gfm -s --metadata pagetitle="$base" -c "$css" --self-contained -o "$html" 2>/dev/null || pandoc "$f" -f gfm -s --metadata pagetitle="$base" -c "$css" --embed-resources -o "$html"
+  pandoc "$f" -f gfm -s --resource-path=.:docs --metadata pagetitle="$base" -c "$css" --self-contained -o "$html" 2>/dev/null || pandoc "$f" -f gfm -s --resource-path=.:docs --metadata pagetitle="$base" -c "$css" --embed-resources -o "$html"
   "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="$out/$base.pdf" "file://$html" >/dev/null 2>&1
   echo "Wrote $out/$base.pdf"
 done

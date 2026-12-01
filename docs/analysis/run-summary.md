@@ -16,7 +16,7 @@ Vệ sinh giữa các lần chạy (và bước reset lockout): `prepare-run.sh`
 | Số lần chạy | 3 | 2 | 3 | 2 |
 | Throughput | 49.5, 49.5, 49.7 req/s | trong burst: 8,458 / 8,974 req/s | bình nguyên (giây 480–570): 8,132 / 8,646 / 8,611 req/s | 4,721 / 4,741 req/s |
 | p95 | 3 ms (mọi lần) | trong burst: 110 / 76 ms; trước và sau: 2–3 ms | p95 ≥ 500 ms đầu tiên ở giây 570 / 460 / 570 | 2 ms (mọi lần) |
-| Lỗi | 0 (mọi lần) | **6,950 (0.68%)** / **229 (0.02%)** | **26,427 (0.66%) / 49,947 (1.18%) / 37,297 (0.94%)** | 0 (mọi lần) |
+| Lỗi | 0 (mọi lần) | **6,950 (0.64%)** / **229 (0.02%)** | **26,427 (0.66%) / 49,947 (1.18%) / 37,297 (0.94%)** | 0 (mọi lần) |
 | Lỗi đầu tiên | — | giây ~119 / ~180 | giây 623 / 612 / 589 | — |
 | Phán quyết D7 (chỉ Load phán PASS/FAIL) | **PASS** (3/3) | mô tả | mô tả | mô tả |
 
@@ -32,7 +32,7 @@ Vệ sinh giữa các lần chạy (và bước reset lockout): `prepare-run.sh`
 - **Các cột `node_cpu` và `java_cpu` trong `resources.csv` của các lần chạy trước khi sửa (probe, Load run-1/2, Spike run-1/2, Stress run-1/2, Endurance run-1/2) không đáng tin.** Cột RSS và mọi số liệu từ `.jtl` không bị ảnh hưởng. Các con số "`node` CPU tối đa 72–80%" đã ghi ở các bản trước là sai (thấp).
 - **Số CPU đáng tin duy nhất ở tải bão hoà** đến từ Stress run-3 (monitor đã sửa), giây 480–720: `node` trung bình **101%** (tối đa 140%) của một core, `java` trung bình **129%** (tối đa 211%), trên máy 10 core. `htop` ở Spike run-2 (ảnh `spike-t140s.png`) cũng cho `node` ≈ 128%, `java` ≈ 155%.
 - **Diễn giải thận trọng:** `node` dùng ~1.0–1.4 core khi throughput chạm bình nguyên ~8,000–8,600 req/s, phù hợp với việc event loop của `node` (cùng thread pool của SQLite) là nút cổ chai. Đây vẫn chỉ là giả thuyết: JMeter cũng dùng 1.3–2 core và chưa tách được ảnh hưởng của loopback.
-- **RSS `node` (đáng tin):** Load 110–132 MB; Spike 225 MB; Endurance 149 → 193 MB (cả 2 lần); Stress **462 / 303 / 560 MB** (run-1/2/3), tăng dần theo tải và không về mức đầu ngay sau khi hạ tải.
+- **RSS `node` (đáng tin):** Load 110–132 MB; Spike 225 MB; Endurance run-2 149 → 193 MB, run-1 khoảng 157 → 194 MB (tối đa; cả hai không đơn điệu); Stress **462 / 303 / 560 MB** (run-1/2/3), tăng dần theo tải và không về mức đầu ngay sau khi hạ tải.
 
 ## 3. Lỗi trong Spike và Stress
 
@@ -46,7 +46,7 @@ Toàn bộ lỗi là `java.net.SocketException`: `Connection reset by peer` (~90
 
 - "Điểm gãy" của Stress: knee của latency (~2,100 thread, ~7,700 req/s), bình nguyên throughput ~8,000–8,600 req/s, rồi suy giảm khi giữ 3,000 thread (p95 tới ~1 s, lỗi reset 0.66–1.18%, throughput giảm ~25%).
 - Load chỉ dùng ~0.6% công suất đo được; kết quả PASS là tầm thường, đây là tải "dự kiến", không phải tải tối đa.
-- Endurance 12 phút ở ~4,730 req/s: RSS tăng 149 → 193 MB (tương quan với giỏ hàng nằm trong RAM) nhưng 12 phút chưa đủ để kết luận rò rỉ bộ nhớ.
+- Endurance 12 phút ở ~4,730 req/s: RSS tăng 149 → 193 MB ở run-2 và ~157 → 194 MB ở run-1 (tương quan với giỏ hàng nằm trong RAM) nhưng 12 phút chưa đủ để kết luận rò rỉ bộ nhớ.
 - Có những đợt chậm ngắn chưa giải thích được (p99 vài trăm ms trong một bucket, mọi label cùng chậm).
 - Hạn chế: 2–3 lần chạy mỗi kịch bản, cùng một máy, closed model (coordinated omission), dữ liệu tổng hợp, SUT reseed khi restart.
 

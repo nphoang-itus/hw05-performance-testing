@@ -84,13 +84,13 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 
 ## 6. Tài liệu bắt buộc
 
-- [ ] **Main report** (MD + PDF): performance-testing report và AI-analysis critique.
-- [ ] **AI Audit Report** (MD + PDF, phụ lục). Mỗi lượt ghi tên tool, ngày giờ, prompt, output (có thể tái dùng `scripts/ailog.py` của HW04).
+- [x] **Main report** (MD + PDF: `docs/report.md`, `docs/report.pdf`, with figures; Claude drafted, student to review): performance-testing report và AI-analysis critique.
+- [x] **AI Audit Report** (MD + PDF: `docs/ai-audit-report.md`, `.pdf`; §5 do sinh viên viết, §6 do Claude soạn theo sự thật, sinh viên cần xác nhận). Mỗi lượt ghi tên tool, ngày giờ, prompt, output (có thể tái dùng `scripts/ailog.py` của HW04).
 - [ ] **AI Critique** 200–300 từ (MD + PDF), **do bạn tự viết**: AI sai/thiên lệch/thiếu ở đâu, vì sao không phát hiện, nguyên tắc rút ra.
 - [ ] **Git commit log** (file text). Mỗi bước một commit: từng test plan, AI analysis, đề xuất CI.
 - [ ] Repo public chứa test plan và data file.
 - [ ] Bug report kèm screenshot Issues (nếu có).
-- [ ] **README.md** gồm bảng tự chấm điểm và test summary: scenario đã chạy, nhóm endpoint phủ, ngưỡng endurance (kèm số), số bug/perf issue, link video demo.
+- [~] **README.md** (đã có test summary; cột tự chấm còn trống) gồm bảng tự chấm điểm và test summary: scenario đã chạy, nhóm endpoint phủ, ngưỡng endurance (kèm số), số bug/perf issue, link video demo.
 
 ## 7. Đóng gói và nộp
 

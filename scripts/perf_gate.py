@@ -9,11 +9,15 @@ Rule per label (and for the whole main flow), p95 in ms:
 Error rate: regress if cand_err > base_err + ERR_PP (percentage points) or cand_err > ERR_CEIL.
 REL/ABS_MS/ERR_PP/ERR_CEIL are chosen from the run-to-run noise measured in results/ (see docs/ci-proposal.md).
 
-Usage: python3 scripts/perf_gate.py <baseline-run-dir> <candidate-run-dir> [--rel 1.5 --abs-ms 5 --err-pp 0.5 --err-ceil 2]
+Several candidate dirs may be given (e.g. 3 repeated runs): the gate then uses the MEDIAN p95 and the MEDIAN error
+rate per label across them, which is what docs/ci-proposal.md calls "median of 3 runs".
+
+Usage: python3 scripts/perf_gate.py <baseline-run-dir> <candidate-run-dir> [<candidate-run-dir> ...] [--rel 1.5 --abs-ms 5 --err-pp 0.5 --err-ceil 2]
 """
 import argparse
 import csv
 import math
+import statistics
 import sys
 from collections import defaultdict
 
@@ -41,16 +45,30 @@ def load(run_dir):
     return out
 
 
+def median_runs(runs):
+    """Per label: median p95 / p99 / error rate over several candidate runs (a single run is returned unchanged)."""
+    if len(runs) == 1:
+        return runs[0]
+    out = {}
+    for k in runs[0]:
+        rs = [r[k] for r in runs if k in r]
+        out[k] = {m: statistics.median(x[m] for x in rs) for m in ("n", "p95", "p99", "err")}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("baseline")
-    ap.add_argument("candidate")
+    ap.add_argument("candidate", nargs="+", help="one or more candidate run dirs (median is used when several)")
     ap.add_argument("--rel", type=float, default=1.5)
     ap.add_argument("--abs-ms", type=float, default=5)
     ap.add_argument("--err-pp", type=float, default=0.5)
     ap.add_argument("--err-ceil", type=float, default=2.0)
     a = ap.parse_args()
-    base, cand = load(a.baseline), load(a.candidate)
+    base = load(a.baseline)
+    cand = median_runs([load(d) for d in a.candidate])
+    if len(a.candidate) > 1:
+        print(f"candidate = median of {len(a.candidate)} runs")
     bad = 0
     print(f"{'label':6} {'base p95':>9} {'cand p95':>9} {'limit':>7} {'base err%':>9} {'cand err%':>9}  verdict")
     for k in sorted(base):

@@ -86,12 +86,12 @@ jobs:
               -Jduration=120 -Jramp=20
             scripts/prepare-run.sh
           done
-      - run: python3 scripts/perf_gate.py baseline/ cand/run-2   # run-2 = median của 3 lần
+      - run: python3 scripts/perf_gate.py baseline/ cand/run-1 cand/run-2 cand/run-3   # gate dùng MEDIAN p95 / lỗi của 3 lần
       - uses: actions/upload-artifact@v4
         with: { name: perf-report, path: cand/ }
 ```
 
-Chưa chạy workflow này trên GitHub Actions (SUT là repo khác và ta không sửa SUT). Phần đã kiểm chứng là script `perf_gate.py` trên dữ liệu thật ở §3.
+Chưa chạy workflow này trên GitHub Actions (SUT là repo khác và ta không sửa SUT). Phần đã kiểm chứng là script `perf_gate.py` trên dữ liệu thật ở §3, gồm chế độ nhiều candidate (median): `load/run-1` làm baseline, `load/run-2` + `load/run-3` làm candidate cho `GATE: PASS` (exit 0).
 
 ## 5. Trade-off
 

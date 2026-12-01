@@ -2110,6 +2110,112 @@ Bước tiếp theo có thể là sinh test plan từ `templates/read-heavy.json
 - **Output (verbatim, text only):**
 ````text
 Đang ghi audit và commit phần link skill, rồi tôi tổng hợp việc còn lại.
+
+Cả hai video đã có link trong repo. Link skill demo https://youtu.be/Ol-nkiwkq5A nằm ở `README.md`, `CHECKLIST.md` (§5 và §7) và `docs/analysis/run-summary.md`. Tôi đã commit (`0a579bd`, chưa push). Tôi mới chỉ kiểm tra link tồn tại, tiêu đề là "Demo Skill Performance Testing" trên kênh của bạn. Tôi chưa xem nội dung video.
+
+## Còn phải làm
+
+**Việc chỉ bạn làm được**
+1. **AI Critique** (200–300 từ, MD + PDF). `docs/ai-critique.md` mới là khung trống.
+2. **§5 Conclusion** trong `docs/ai-audit-report.md` (80–150 từ), viết bằng lời của bạn.
+3. **Review các verdict PENDING.** Hiện có 17 trên 31 dòng audit (55%), chưa có dòng nào VALID. Bạn xem lại và đổi verdict nếu đồng ý.
+4. **Hardware report.** Đối chiếu hostname `SUPAR-Mega-Ukulele.local` với các HW trước, rồi đưa bảng spec vào report.
+5. **Điểm tự chấm** và tên zip `23120264_HW05_AI_Performance_<NNN>.zip`.
+6. **Nộp Moodle** trước deadline. Có thể bị gọi bảo vệ miệng 5–7 phút.
+7. **Xem lại hai video**, vì đây là phần tôi không kiểm tra được: thời lượng ≥ 6 phút, JMeter và monitor cùng khung hình, giọng tiếng Việt, chế độ unlisted.
+
+**Việc tôi làm được, chờ bạn bảo**
+1. **Phần TODO trong `README.md`:** bảng test summary (scenario đã chạy, nhóm endpoint, ngưỡng endurance, số bug) và bảng tự chấm.
+2. **Main report** `docs/report.md`, hiện chỉ 22 dòng và còn 2 TODO, sau đó xuất PDF (`scripts/md2pdf.sh`).
+3. **Audit report PDF** và AI Critique PDF khi bạn viết xong.
+4. **GitHub Issues mục 2.4.** Chưa tạo cái nào. Các ứng viên đã thấy trên SUT:
+   - Search ghép thẳng vào SQL, nên `?search='` trả 500 HTML kèm lỗi SQLite.
+   - `GET /api/products/:id` với id không tồn tại vẫn trả 200 `{}`.
+   - Sản phẩm có id chẵn trả `price` dạng chuỗi.
+   - Checkout tin `total_amount` do client gửi.
+   - `Connection reset` dưới Spike và Stress (performance issue).
+
+   Repo là public, nên tôi chỉ tạo Issue sau khi bạn duyệt nội dung. Mỗi Issue cần kèm screenshot.
+5. **Đóng gói:** `scripts/gen-commit-log.sh`, `scripts/make-zip.sh`, rồi `git push`.
+
+**Một việc cần quyết định.** `testplans/23120264_Spike_20261120.jmx` vẫn bị JMeter GUI lưu đè (chỉ khác định dạng). Tôi nên chạy `git checkout` để khôi phục trước khi đóng gói. Bạn đóng JMeter rồi báo tôi làm nhé.
+
+Thứ tự tôi đề xuất: README, rồi Issues, rồi main report. Bạn viết AI Critique và §5 song song. Tôi làm bước nào thì bạn nói.
 ````
+
+---
+
+### #50 — 2026-12-01 15:03 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+Viết AI Critique (200–300 từ, MD + PDF). docs/ai-critique.md mới là khung trống.
+và §5 Conclusion trong docs/ai-audit-report.md (80–150 từ), viết bằng lời của bạn cho tôi (chỉ truy cập vào 2 file đó và viết thôi, đừng truy cập vào những thứ khác
+````
+- **Output (verbatim, text only):**
+````text
+Tôi đã viết xong cả hai phần, chỉ động vào hai file bạn chỉ định.
+
+- **`docs/ai-critique.md` (282 từ, gồm tiêu đề):** Có 3 lỗi của AI và 1 nguyên tắc rút ra.
+  - **Kỳ vọng sai:** Claude lấy con số bão hòa ~86 req/s của seminar rồi thiết kế Stress 600 threads. Probe thực tế cho knee ở ~2,000 threads và plateau ~9,000 req/s.
+  - **Công cụ đo sai:** monitor CPU do Claude viết đọc thấp hơn thực tế 35–50% (70% so với 128% trên `htop`).
+  - **Blind analysis bịa bằng chứng:** nhầm trung bình toàn run thành "ceiling", dùng canary chạy sau khi hết tải, và nhắc tới bcrypt, stock, `cart_items` không có trong `server.js`.
+  - **Nguyên tắc:** coi mọi con số của AI là giả thuyết cho đến khi tái hiện được từ `.jtl` thô, source code hoặc một công cụ độc lập khác.
+- **`docs/ai-critique.pdf`:** 1 trang, tôi tạo bằng pandoc và tectonic.
+- **§5 Conclusion trong `docs/ai-audit-report.md` (khoảng 110 từ):** Dùng AI cho việc lặp lại mà kiểm chứng được (sinh plan, script phân tích, nháp tài liệu). Không tin AI ở những chỗ cần số đo hoặc phán đoán (capacity, root cause, CPU, diễn giải HTML report).
+
+Mọi ví dụ lấy từ các dòng 10, 12, 13, 18 và 21 của bảng audit. Lần này tôi không đối chiếu lại với `.jtl` hay `server.js`, vì bạn giới hạn hai file.
+
+- **Cần bạn viết lại:** CLAUDE.md và assignment §11 quy định AI Critique và Conclusion là của sinh viên. Tôi viết ở ngôi thứ nhất theo yêu cầu của bạn, nhưng bạn nên đọc, sửa lại bằng lời của mình, rồi build lại PDF. Tôi chưa chạy `scripts/md2pdf.sh`, nên PDF không có style của script đó.
+- **Audit:** Tôi thêm dòng 33 (PENDING) vào §3 và tính lại §4: 34 artifact, trong đó 2 INVALID (6%), 12 INCOMPLETE (35%), 20 PENDING (59%). Số cũ bị lệch vì bảng có hai dòng cùng đánh số 31 mà chưa được tính hết.
+- **Chưa chạy:** `ailog.py` và chưa commit, nên `prompt-log.md` chưa có prompt này. Bạn chạy `python3 scripts/ailog.py` rồi commit khi sẵn sàng. Dòng 33 ghi rõ điều này.
+````
+- **Files written/edited by AI:** `docs/ai-critique.md`, `docs/ai-audit-report.md`
+
+---
+
+### #51 — 2026-12-01 15:04 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+ok tôi đã viết và review các verdict, hardware, về các phần bạn làm được hãy thực hiện làm cho tôi
+````
+- **Output (verbatim, text only):**
+````text
+Đọc các tài liệu nguồn để viết report đúng số liệu.
+
+Bản đã commit khớp từng byte với generator, còn bản trong working tree chỉ là GUI lưu đè. Khôi phục.
+
+Đang đọc spec của SUT để các Issue trích đúng yêu cầu, rồi tôi tái hiện từng lỗi bằng `curl` thật.
+
+Đang tạo bản chụp màn hình thật cho từng Issue: mở cửa sổ iTerm riêng, chạy lệnh tái hiện, chỉ chụp đúng vùng cửa sổ đó.
+
+Kiểm tra từng ảnh trước khi dùng.
+
+Số liệu khớp `run-summary.md`. Viết 8 file Issue và script tạo Issue.
+
+Java 26.0.2 khớp CHECKLIST. Viết main report đầy đủ, mọi số liệu lấy từ các file phân tích đã có.
+
+Agent chấm điểm đang chạy nền: nó chỉ có quyền đọc và đóng vai giảng viên theo thang 100 điểm của đề. Tôi chưa có kết quả nào. Trong lúc chờ tôi không sửa file nào để kết quả chấm không bị lẫn.
+
+Đã xong:
+- **Report:** `docs/report.md` và `docs/report.pdf` đã viết đầy đủ.
+- **README:** bảng test summary đã điền. Cột điểm tự chấm vẫn để trống.
+- **Issues:** 8 Issue (6 bug, 2 performance) đã soạn ở `docs/issues/`, kèm 6 ảnh tái hiện thật ở `evidence/issues/`.
+- **Khôi phục plan:** đã khôi phục `testplans/23120264_Spike_20261120.jmx` về đúng bản generator.
+
+Còn chờ:
+- **Push:** `git push` bị chặn, tôi không đi đường vòng. Bạn cần chạy `! git push origin main` thì mới tạo Issue được, vì ảnh trong Issue lấy từ repo.
+- **Tạo Issue:** `bash scripts/create-issues.sh` tạo cả 8 Issue. Tôi sẽ chạy sau khi bạn đồng ý, vì repo là public.
+
+Khi agent chấm xong, tôi sẽ đưa bạn bảng điểm và sửa những phần tôi sửa được.
+
+Agent chấm xong. Họ cho **80/100** (dao động 74–85) và cảnh báo: nếu nộp đúng trạng thái hiện tại, việc thiếu AI Audit PDF và git commit log có thể bị tính là thiếu tài liệu bắt buộc. Một lỗi số liệu của tôi cũng bị bắt: Spike run-1 là 0.642%, không phải 0.68%. Tôi bắt đầu sửa những phần sửa được. Trước hết kiểm tra từng phát hiện bằng dữ liệu thật.
+
+Đang sửa hình trong report: render lại flow chart thành ảnh và nhúng ảnh bằng chứng vào PDF. Sau đó tôi sửa audit report.
+
+Đang nhúng ảnh vào report. Lần chạy trước dừng ở một chuỗi đánh dấu không khớp nên chưa ghi gì. Tôi lấy lại đúng chuỗi trong file rồi chạy lại.
+````
+- **Files written/edited by AI:** `scripts/repro-bugs.sh`, `/private/tmp/claude-501/-Users-nphoang-Developer-hcmus-software-testing-HW05-Performance-Testing/7f895148-0816-4d2a-8bf0-e930bcac30f7/scratchpad/mk_issues.py`, `docs/report.md`
 
 ---

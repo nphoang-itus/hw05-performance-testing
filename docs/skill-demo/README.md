@@ -44,7 +44,7 @@ Kiểm tra lại ngày 30/11/2026 bằng `python3 scripts/demo_helpers.py percen
 
 | Run | Nguồn | median | p90 | p95 | p99 |
 |---|---|---|---|---|---|
-| read-heavy Load (demo, 5.474 mẫu) | tính từ `.jtl` / HTML report | 1 / 1,0 | 2 / 2,0 | 3 / 3,0 | 5 / 5,0 |
+| read-heavy Load 2 phút (5.474 mẫu, `results/load-run-2min/`, chạy tập dượt 30/11/2026 trước khi quay video) | tính từ `.jtl` / HTML report | 1 / 1,0 | 2 / 2,0 | 3 / 3,0 | 5 / 5,0 |
 | EShop Stress run-2 (4.235.055 mẫu) | tính từ `.jtl` | 21 | 100 | 132 | 298 |
 | EShop Stress run-2 | HTML report | 65,0 | 119,0 | 131,0 | 156,0 |
 
@@ -55,3 +55,5 @@ Chênh lệch tái hiện ở run lớn (median 21 so với 65, p99 298 so với
 - Chỉ chạy Load cho nhóm read-heavy; plan Stress/Spike/Endurance của nhóm được sinh ra nhưng **chưa chạy**.
 - Skill mới kiểm thử trên SUT EShop, chỉ JMeter.
 - `seed_data.py` vẫn dành riêng cho EShop (dữ liệu của SUT khác phải tự viết).
+
+Dữ liệu thô của lần chạy 2 phút (`results.jtl`, `resources.csv`, `cmd.txt`, `report/statistics.json`) nằm ở `docs/skill-demo/results/load-run-2min/`, để các con số 5.474 mẫu / p95 3 ms / `perf_gate` PASS kiểm lại được từ repo (`python3 scripts/perf_gate.py docs/skill-demo/results/load-run-1 docs/skill-demo/results/load-run-2min`). Đây là lần chạy tập dượt; video demo do sinh viên quay có thể dùng lần chạy khác.
