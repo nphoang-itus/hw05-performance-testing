@@ -24,10 +24,13 @@
 ## Test summary
 | Metric | Value |
 |---|---|
-| Scenarios run | TODO |
-| Endpoint groups covered | TODO |
-| Endurance threshold | TODO (max stable RPS / memory ceiling) |
-| Bugs / performance issues | TODO |
+| Scenarios run | Load (3 runs), Stress (3), Spike (2), Endurance (2, 12 min) + a lockout probe inside every run; plus 2 exploratory Stress probes. Plans: `testplans/23120264_{Load,Stress,Spike,Endurance}_20261120.jmx`. Raw `.jtl` and HTML reports in `results/` (files over 100 MB stored as `.jtl.gz`) |
+| Endpoint groups covered | auth-heavy (`POST /api/login`), read-heavy (`GET /api/products?search=`, `GET /api/products/:id`), transactional (`POST /api/cart`, `POST /api/checkout`), all in one 7-request workflow |
+| Key results | Load: 49.5 req/s, p95 3 ms, 0 errors (PASS). Stress: knee about 2,100 threads, plateau 8.1-8.6k req/s, 0.66-1.18% `Connection reset` errors from about 3,000 threads. Spike: 6,950 and 229 errors in two runs of the same plan, baseline recovers at once |
+| Endurance threshold | max stable about 7,700 req/s (Stress knee); 12 min at 1,200 threads = 4,730 req/s (about 61% of it): 0 errors, p95 2 ms, node RSS 149 -> 193 MB (not monotonic, not enough to call a leak) |
+| Bugs / performance issues | 6 functional bugs (2 of them security) + 2 performance issues, bodies in `docs/issues/`, screenshots in `evidence/issues/`, details in report section 6 |
+| AI work | Task 2 (9 misinterpretations with correct values from the `.jtl`): `docs/analysis/task2-ai-analysis.md`; Task 3: `docs/ci-proposal.md`; Agent Skill: `.claude/skills/perf-testing/`; audit: `docs/ai-audit-report.md` |
+| Videos | Test demo https://youtu.be/pHvcusCc0Z8, skill demo https://youtu.be/Ol-nkiwkq5A |
 
 ## Self-assessment
 | No. | Criteria | Grade | Self-Assessed Grade |
