@@ -80,7 +80,7 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 ## 5. Agent Skill (10đ)
 
 - [x] Skill đóng gói workflow performance testing và phân tích log, để tái dùng cho endpoint khác. Vị trí gợi ý: `.claude/skills/perf-testing/`.
-- [ ] Video demo (YouTube) dùng skill trên **một nhóm endpoint hoàn chỉnh**, quay end-to-end.
+- [x] Video demo (YouTube) dùng skill trên **một nhóm endpoint hoàn chỉnh** (read-heavy), quay end-to-end. Link: https://youtu.be/Ol-nkiwkq5A (sinh viên báo đã quay; Claude chỉ kiểm tra link tồn tại qua oEmbed, **chưa xem nội dung**, nên thời lượng và chế độ unlisted do bạn tự xác nhận).
 
 ## 6. Tài liệu bắt buộc
 
@@ -100,7 +100,7 @@ Tên test plan: `{StudentID}_{ScenarioType}_{YYYYMMDD}`
 - [ ] 3 test plan đúng quy ước tên
 - [ ] 3 `.jtl` thô + 3 thư mục HTML report
 - [ ] Screenshot resource monitor và hardware spec
-- [ ] Link YouTube unlisted (demo + skill demo). Demo test: https://youtu.be/pHvcusCc0Z8 (đã có). Skill demo: chưa có
+- [x] Link YouTube unlisted (demo + skill demo). Demo test: https://youtu.be/pHvcusCc0Z8. Skill demo: https://youtu.be/Ol-nkiwkq5A. Cả hai do sinh viên báo, chưa xem nội dung.
 - [ ] AI Critique + AI Audit Report (MD + PDF)
 - [ ] Git commit log (txt)
 - [ ] Bug report + screenshot Issues (nếu có)

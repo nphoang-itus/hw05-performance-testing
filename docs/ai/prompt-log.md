@@ -2056,7 +2056,60 @@ Bước 2: tạo CSV và seed data cho nhóm read-heavy
 Tôi đọc `seed_data.py` và `start-sut.sh` hiện có trước, để biết nên tái dùng hay viết mới.
 
 Cả hai chế độ đều đúng. Giờ làm audit (prompt-log, row 32, thống kê §4) và commit đúng 2 script cùng 2 file audit, không commit file Spike `.jmx`.
+
+# Bước 2: CSV và seed data cho nhóm read-heavy
+
+Dữ liệu read-heavy đã sẵn sàng. `data/browse.csv` (500 dòng) đã có từ trước, nên tôi không tạo CSV mới. Tôi chỉ thêm cách seed riêng cho nhóm này và một script kiểm tra CSV với server thật.
+
+## Thay đổi (commit `495ad8c`)
+
+| File | Thay đổi |
+|---|---|
+| `scripts/seed_data.py` | Thêm `--group read-heavy`. Chế độ này chỉ seed 500 sản phẩm và chỉ ghi `browse.csv`, không tạo users, lockout hay order. Chế độ mặc định không đổi. |
+| `scripts/verify_browse.py` (mới) | Chỉ gửi GET. Kiểm từng dòng CSV với server đang chạy, in `PASS` hoặc `FAIL` kèm exit code 0 hoặc 1. |
+
+`verify_browse.py` kiểm các điểm sau:
+- **Định dạng CSV:** keyword chỉ gồm `[a-z0-9]`, không có `'`, `%`, khoảng trắng hay tiếng Việt (bẫy #6–#9 ở Bước 1).
+- **Từng `product_id`:** HTTP 200 và `$.id == product_id`, giống assertion trong plan (bẫy #1).
+- **Từng keyword:** trả mảng JSON có ít nhất 5 phần tử, mỗi phần tử có `id`.
+- **Báo cáo:** kiểu `price` theo id chẵn lẻ (bẫy #2) và kích thước response theo keyword (bẫy #14).
+
+## Kết quả kiểm chứng (chạy thật)
+
+1. **Kiểm chứng script bắt được lỗi:** restart SUT nhưng chưa seed thì `verify_browse.py` báo **FAIL** với 457 lỗi. Đây chính là bẫy #11 (id > 5 trả `200 {}`), và test sẽ "xanh" giả nếu không có bước này.
+2. **Seed đúng:** đầu ra của `--group read-heavy` **giống hệt từng byte** `data/browse.csv` đã commit (`cmp`). Tôi giữ nguyên chuỗi random nên các kết quả `results/` cũ vẫn tái lập được.
+3. **Kiểm tra với server thật:** `verify_browse.py` báo **PASS**.
+   - 24 keyword, mỗi keyword trả 6–79 sản phẩm.
+   - 438 id khác nhau trong khoảng 1–505.
+   - `price` là int với id lẻ (220 id) và string với id chẵn (218 id).
+   - Response search từ 1,790 B đến 21,506 B, trung bình có trọng số 8,462 B.
+4. **Không hỏng chế độ cũ:** chạy `seed_data.py` mặc định, cả 4 CSV (users, lockout, browse, order) vẫn giống hệt bản đã commit.
+
+## Lưu ý
+- Tôi đã restart backend 2 lần (reset DB theo quy trình đã ghi trong CLAUDE.md). SUT hiện đang có 505 sản phẩm và đầy đủ users, nên chạy được ngay.
+- Phân bố keyword lệch: response search chênh nhau khoảng 12 lần (`headphone` 1,790 B so với `samsung` 21,506 B). Tôi giữ nguyên vì đây là thiết kế đã chốt trong `test-design.md` §4. Bạn nên quyết có giữ hay làm đều lại.
+- Mỗi lần restart backend phải seed lại, rồi chạy `python3 scripts/verify_browse.py` trước khi chạy test.
+- Chưa chạy tải, nên chưa biết dữ liệu này ảnh hưởng latency ra sao.
+
+## Audit
+- Ghi row 32 (PENDING, Student review: pending), thống kê §4 hiện là 32 artifacts.
+- Không commit `testplans/23120264_Spike_20261120.jmx` (vẫn là bản JMeter GUI re-save).
+
+Bước tiếp theo có thể là sinh test plan từ `templates/read-heavy.json` bằng `gen_jmx.py`.
 ````
 - **Files written/edited by AI:** `scripts/verify_browse.py`
+
+---
+
+### #49 — 2026-12-01 14:33 (ICT)
+- **Tool / model:** Claude Code · `claude-sonnet-5-5`
+- **Prompt (verbatim):**
+````text
+đây là link https://youtu.be/Ol-nkiwkq5A thực hiện gắn và xem xem còn phải làm những nội dung gì nữa?
+````
+- **Output (verbatim, text only):**
+````text
+Đang ghi audit và commit phần link skill, rồi tôi tổng hợp việc còn lại.
+````
 
 ---

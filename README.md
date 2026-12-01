@@ -5,7 +5,7 @@
 - **Tools:** Apache JMeter, AI: Claude Code (claude-sonnet-5-5), resource monitor: Activity Monitor / htop
 - **GitHub repo (public):** https://github.com/nphoang-itus/hw05-performance-testing
 - **Demo video (unlisted YouTube):** https://youtu.be/pHvcusCc0Z8
-- **Skill demo video:** `TODO`
+- **Skill demo video (unlisted YouTube):** https://youtu.be/Ol-nkiwkq5A
 
 ## Workflow under test (endpoint option A)
 `POST /api/login` (auth-heavy) → `GET /api/products?search=` and `GET /api/products/:id` (read-heavy) → `POST /api/cart` and `POST /api/checkout` (transactional). See `docs/endpoint-proposal.md`.
